@@ -44,10 +44,14 @@ describe('Percurso curto API Node, React e Tailwind', () => {
         name: /API Node, requisições no React, integração e Tailwind na prática/,
       }),
     ).toBeInTheDocument();
-    const list = screen.getByRole('heading', { name: /Etapas do percurso/ }).closest('section') as HTMLElement;
+    const list = screen
+      .getByRole('heading', { name: /Etapas do percurso/ })
+      .closest('section') as HTMLElement;
     expect(within(list).getByRole('link', { name: /Node\.js e Express/ })).toBeInTheDocument();
     expect(within(list).getByRole('link', { name: /Requisições no React/ })).toBeInTheDocument();
-    expect(within(list).getByRole('link', { name: /Integração entre frontend e API/ })).toBeInTheDocument();
+    expect(
+      within(list).getByRole('link', { name: /Integração entre frontend e API/ }),
+    ).toBeInTheDocument();
     expect(within(list).getByRole('link', { name: /Tailwind na prática/ })).toBeInTheDocument();
     expect(within(list).getByRole('link', { name: /Missão final/ })).toBeInTheDocument();
   });
@@ -57,7 +61,9 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     expect(
       await screen.findByRole('heading', { name: /Buscar dados quando a tela abre/ }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: /Rotas com React Router/ })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: /Rotas com React Router/ }),
+    ).not.toBeInTheDocument();
 
     const toc = screen.getByRole('navigation', { name: 'Nesta etapa' });
     fireEvent.click(within(toc).getByText('Fechamento'));
@@ -66,6 +72,7 @@ describe('Percurso curto API Node, React e Tailwind', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Continuar: Respostas fora de ordem/ }));
     expect(screen.getByRole('heading', { name: /Respostas fora de ordem/ })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Buscar dados quando a tela abre/ })).toBeNull();
     expect(screen.getByText('25% da etapa')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Mostrar todas as seções' }));
@@ -74,7 +81,7 @@ describe('Percurso curto API Node, React e Tailwind', () => {
       screen.getByRole('heading', { name: /Quando usar uma biblioteca de dados/ }),
     ).toBeInTheDocument();
     fireEvent.click(within(toc).getByRole('link', { name: 'Fechamento' }));
-    expect(screen.getByRole('heading', { name: 'Fechamento' })).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Fechamento' })).toHaveFocus());
     expect(screen.getByText('25% da etapa')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Concluir etapa' }));
@@ -103,14 +110,19 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     firstView.unmount();
 
     const resumed = renderPercurso(path);
-    expect(await screen.findByRole('heading', { name: /Respostas fora de ordem/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: /Respostas fora de ordem/ }),
+    ).toBeInTheDocument();
     expect(screen.getByText('25% da etapa')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Continuar: Quando usar uma biblioteca de dados/ }));
+    fireEvent.click(
+      screen.getByRole('button', { name: /Continuar: Quando usar uma biblioteca de dados/ }),
+    );
     expect(screen.getByText('50% da etapa')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Ir para o fechamento' }));
     fireEvent.click(screen.getByRole('button', { name: 'Concluir etapa' }));
-    expect(JSON.parse(localStorage.getItem(percursoStoreKey) || '{}').completed['api-react-tailwind'])
-      .toEqual(['node-e-express', 'requisicoes-react']);
+    expect(
+      JSON.parse(localStorage.getItem(percursoStoreKey) || '{}').completed['api-react-tailwind'],
+    ).toEqual(['node-e-express', 'requisicoes-react']);
     resumed.unmount();
 
     renderPercurso(path);
@@ -123,20 +135,26 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     const firstView = renderPercurso(path);
     await screen.findByRole('heading', { name: /Buscar dados quando a tela abre/ });
     fireEvent.click(screen.getByRole('button', { name: 'Mostrar todas as seções' }));
-    expect(screen.getByRole('heading', { name: /Quando usar uma biblioteca de dados/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Quando usar uma biblioteca de dados/ }),
+    ).toBeInTheDocument();
     expect(screen.getByText('0% da etapa')).toBeInTheDocument();
     expect(localStorage.getItem(percursoStoreKey)).toBeNull();
     firstView.unmount();
 
     const directView = renderPercurso(`${path}#bibliotecas-de-dados`);
-    expect(await screen.findByRole('heading', { name: /Quando usar uma biblioteca de dados/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: /Quando usar uma biblioteca de dados/ }),
+    ).toBeInTheDocument();
     expect(screen.getByText('0% da etapa')).toBeInTheDocument();
     expect(localStorage.getItem(percursoStoreKey)).toBeNull();
     directView.unmount();
 
     renderPercurso(path);
     await screen.findByRole('heading', { name: /Buscar dados quando a tela abre/ });
-    expect(screen.queryByRole('heading', { name: /Quando usar uma biblioteca de dados/ })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: /Quando usar uma biblioteca de dados/ }),
+    ).not.toBeInTheDocument();
     expect(screen.getByText('0% da etapa')).toBeInTheDocument();
   });
 
@@ -163,9 +181,7 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/Pergunta inicial:/)).toBeInTheDocument();
 
-    const quiz = screen
-      .getByText(/é melhor do que colocar/i)
-      .closest('section') as HTMLElement;
+    const quiz = screen.getByText(/é melhor do que colocar/i).closest('section') as HTMLElement;
     fireEvent.click(within(quiz).getByRole('button', { name: /não existe no Tailwind/i }));
     expect(within(quiz).getByRole('status')).toHaveTextContent(/Ainda não/);
 
@@ -217,7 +233,10 @@ describe('Percurso curto API Node, React e Tailwind', () => {
   });
 
   it('oferece diagnóstico opcional sem mudar o progresso salvo', () => {
-    const saved = JSON.stringify({ schemaVersion: 1, completed: { 'api-react-tailwind': ['integracao-front-api', 'tailwind-na-pratica'] } });
+    const saved = JSON.stringify({
+      schemaVersion: 1,
+      completed: { 'api-react-tailwind': ['integracao-front-api', 'tailwind-na-pratica'] },
+    });
     localStorage.setItem(percursoStoreKey, saved);
     const view = renderPercurso('/percurso/api-react-tailwind');
     expect(screen.getByText('2 de 5 etapas concluídas')).toBeInTheDocument();
@@ -226,7 +245,9 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     expect(screen.getByRole('heading', { name: 'Cadastro rejeitado (400)' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'API inacessível' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'CORS após o cadastro' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Lista desatualizada após o cadastro' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Lista desatualizada após o cadastro' }),
+    ).toBeInTheDocument();
     const solutions = screen.getAllByText('Solução — abra depois de tentar');
     expect(solutions).toHaveLength(5);
     expect(solutions.every((summary) => !summary.closest('details')?.open)).toBe(true);
@@ -234,5 +255,4 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     expect(localStorage.getItem(percursoStoreKey)).toBe(saved);
     view.unmount();
   });
-
 });

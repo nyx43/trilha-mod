@@ -7,10 +7,9 @@ import {
   PiBookmarkSimpleFill,
   PiCheckBold,
   PiClock,
-  PiLockSimple,
   PiTarget,
 } from 'react-icons/pi';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { activityKey, LessonPlace, lessonUrl } from '../../lessons';
 import publishedSectionOrder from '../../lessons/publishedSectionOrder.json';
 import { resolveSectionPosition, sectionPosition } from '../../lessons/sectionPosition';
@@ -34,11 +33,15 @@ import { LessonContext } from './context';
 import { Flashcards } from './Flashcards';
 import { LessonBlockView } from './LessonBlock';
 import { PersistencePilot } from './PersistencePilot';
-import { safeDecodeHash } from '../../support/hash';
+import {
+  closingId,
+  LessonSectionLinks,
+  LessonSectionPager,
+  useLessonSection,
+} from './LessonSectionNavigation';
 import '../Guide/guide.css';
 import './lesson.css';
 
-const closingId = 'fechamento';
 const legacySectionOrder: Record<string, string[]> = publishedSectionOrder;
 const LazyLessonTutor = OFFLINE_APP_BUILD
   ? null
@@ -51,9 +54,7 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
   const bookmarks = useBookmarks();
   const isSaved = Boolean(bookmarks.savedLessons[lesson.id]);
   const [showAll, setShowAll] = useState(false);
-  const focusTarget = useRef<string>();
   const lessonContainerRef = useRef<HTMLElement>(null);
-  const { hash } = useLocation();
   const { course, previous, next } = place;
   const trailGroup = course.groups[lesson.id] || lesson.groupIds[0];
   const hasPersistencePilot = lesson.id === persistenceLessonId;
@@ -82,9 +83,6 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
   const originalIds = legacySectionOrder[lesson.id];
   const legacyIds = originalIds && [...originalIds, closingId];
   const reached = resolveSectionPosition(ids, record?.position, record?.reached, legacyIds);
-  const visible = showAll || record?.done ? total : reached + 1;
-  const visibleRef = useRef(visible);
-  visibleRef.current = visible;
   const done = !!record?.done;
   const activityIds = useMemo(
     () =>
@@ -97,51 +95,23 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
   );
   const score = lessonScore(record, activityIds);
   const percent = done ? 100 : Math.round((reached / total) * 100);
+  const pages = [...sections, { id: closingId, title: 'Fechamento' }];
+  const navigation = useLessonSection(content ? ids : [], reached, showAll);
+  const includeIntro = showAll || navigation.index === 0;
+  const showClosing = showAll || navigation.id === closingId;
+  const displayedSections = showAll
+    ? sections
+    : sections.slice(navigation.index, navigation.index + 1);
 
-  function scheduleFocusHeading(targetId: string) {
-    return requestAnimationFrame(() => {
-      const heading = document.getElementById(`${targetId}-title`);
-      heading?.focus({ preventScroll: true });
-      heading?.scrollIntoView?.({
-        block: 'start',
-        behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-          ? 'auto'
-          : 'smooth',
-      });
-    });
-  }
-
-  useEffect(() => {
-    const target = focusTarget.current;
-    if (!target) return;
-    focusTarget.current = undefined;
-    const frame = scheduleFocusHeading(target);
-    return () => cancelAnimationFrame(frame);
-  }, [visible, reached]);
-
-  useEffect(() => {
-    if (!content || !hash) return;
-    const targetId = safeDecodeHash(hash);
-    const targetIndex = ids.indexOf(targetId);
-    if (targetIndex < 0) return;
-    if (targetIndex >= visibleRef.current) {
-      focusTarget.current = targetId;
-      setShowAll(true);
-      return;
+  function openSection(index: number) {
+    if (index > navigation.index && index > reached && !done) {
+      update((previous) =>
+        resolveSectionPosition(ids, previous.position, previous.reached, legacyIds) >= index
+          ? previous
+          : { ...previous, reached: index, position: sectionPosition(ids, index) },
+      );
     }
-    focusTarget.current = undefined;
-    const frame = scheduleFocusHeading(targetId);
-    return () => cancelAnimationFrame(frame);
-  }, [content, hash, ids]);
-
-  function advance(index: number) {
-    if (index !== reached + 1 || index >= total) return;
-    focusTarget.current = ids[index];
-    update((previous) =>
-      resolveSectionPosition(ids, previous.position, previous.reached, legacyIds) >= index
-        ? previous
-        : { ...previous, reached: index, position: sectionPosition(ids, index) },
-    );
+    navigation.openSection(index);
   }
 
   function complete() {
@@ -166,7 +136,7 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
       content={content}
       containerRef={lessonContainerRef}
       scopeKey={lesson.id}
-      hasMoreHiddenSections={Boolean(content && !showAll && visible < total)}
+      hasMoreHiddenSections={!showAll && navigation.index < total - 1}
     >
       <LessonContext.Provider value={{ lessonId: lesson.id, revision: content?.revision }}>
         <article
@@ -174,7 +144,10 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
           className="guide-page lesson-page"
           aria-labelledby="lesson-title"
         >
-          <header className="guide-hero lesson-hero" data-narration-clip="header">
+          <header
+            className="guide-hero lesson-hero"
+            data-narration-clip={includeIntro ? 'header' : undefined}
+          >
             <nav className="guide-crumbs" aria-label="Você está em">
               <ol>
                 <li>
@@ -196,7 +169,7 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
               {lesson.summary}
             </p>
             <div className="lesson-header-tools">
-              {content && (
+              {content && includeIntro && (
                 <div className="narration-clip-controls">
                   <NarrationBlockButton clipId="header" label="Ouvir apresentação" />
                 </div>
@@ -221,7 +194,7 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                 lessonTitle={lesson.title}
                 courseId={course.id}
                 courseTitle={course.title}
-                sectionId={sections[reached]?.id}
+                sectionId={sections[navigation.index]?.id}
               />
             </div>
             <ul className="guide-facts">
@@ -273,59 +246,23 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                 Nesta aula
               </p>
               {content && (
-                <ol>
-                  {ids.map((id, index) => {
-                    const title = index < sections.length ? sections[index].title : 'Fechamento';
-                    const locked = index >= visible;
-                    return (
-                      <li key={id}>
-                        {locked ? (
-                          <span data-locked aria-disabled="true">
-                            <span aria-hidden="true">
-                              <PiLockSimple />
-                            </span>
-                            {title}
-                            <span className="sr-only"> (ainda não aberta)</span>
-                          </span>
-                        ) : (
-                          <a
-                            href={`#${id}`}
-                            data-done={index < reached || done || undefined}
-                            aria-current={
-                              index === Math.min(reached, visible - 1) && !done ? 'step' : undefined
-                            }
-                            onClick={(event) => {
-                              event.preventDefault();
-                              document
-                                .getElementById(`${id}-title`)
-                                ?.focus({ preventScroll: true });
-                              document.getElementById(id)?.scrollIntoView?.({ block: 'start' });
-                            }}
-                          >
-                            <span aria-hidden="true">
-                              {index < reached || done ? (
-                                <PiCheckBold />
-                              ) : (
-                                String(index + 1).padStart(2, '0')
-                              )}
-                            </span>
-                            {title}
-                          </a>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-              )}
-              {!done && (
-                <label className="option-check lesson-show-all">
-                  <input
-                    type="checkbox"
-                    checked={showAll}
-                    onChange={(event) => setShowAll(event.target.checked)}
+                <>
+                  <LessonSectionLinks
+                    sections={pages}
+                    navigation={navigation}
+                    reached={reached}
+                    showAll={showAll}
+                    done={done}
                   />
-                  Mostrar a aula inteira
-                </label>
+                  <label className="option-check lesson-show-all">
+                    <input
+                      type="checkbox"
+                      checked={showAll}
+                      onChange={(event) => setShowAll(event.target.checked)}
+                    />
+                    Mostrar a aula inteira
+                  </label>
+                </>
               )}
             </nav>
 
@@ -344,15 +281,20 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                 </div>
               ) : (
                 <>
-                  <NarrationPlayer />
-                  {hasPersistencePilot && <PersistencePilot id="diagnostico" />}
-                  <p className="lesson-hook" data-narration-clip="hook">
-                    <span data-narration-field="text">
-                      <Inline text={content.hook} />
-                    </span>{' '}
-                    <NarrationBlockButton clipId="hook" label="Ouvir abertura" />
-                  </p>
-                  {sections.slice(0, visible).map((section, index) => (
+                  <NarrationPlayer
+                    sectionId={showAll ? undefined : navigation.id}
+                    includeIntro={includeIntro}
+                  />
+                  {includeIntro && hasPersistencePilot && <PersistencePilot id="diagnostico" />}
+                  {includeIntro && (
+                    <p className="lesson-hook" data-narration-clip="hook">
+                      <span data-narration-field="text">
+                        <Inline text={content.hook} />
+                      </span>{' '}
+                      <NarrationBlockButton clipId="hook" label="Ouvir abertura" />
+                    </p>
+                  )}
+                  {displayedSections.map((section, offset) => (
                     <section
                       key={section.id}
                       id={section.id}
@@ -364,7 +306,9 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                         tabIndex={-1}
                         data-narration-clip={`${section.id}:heading`}
                       >
-                        <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                        <span aria-hidden="true">
+                          {String((showAll ? offset : navigation.index) + 1).padStart(2, '0')}
+                        </span>
                         <span data-narration-field="title">{section.title}</span>
                       </h2>
                       <div className="narration-clip-controls">
@@ -387,26 +331,9 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                       {hasPersistencePilot && section.id === persistencePracticeSection && (
                         <PersistencePilot id="livros" />
                       )}
-                      {index === visible - 1 && (
-                        <div className="lesson-continue">
-                          <button
-                            type="button"
-                            className="lesson-button"
-                            onClick={() => advance(index + 1)}
-                          >
-                            {index + 1 < sections.length
-                              ? `Continuar: ${sections[index + 1].title}`
-                              : 'Ir para o fechamento'}
-                            <PiArrowRight aria-hidden="true" />
-                          </button>
-                          <span>
-                            Seção {index + 1} de {sections.length}
-                          </span>
-                        </div>
-                      )}
                     </section>
                   ))}
-                  {visible === total && (
+                  {showClosing && (
                     <section
                       id={closingId}
                       className="guide-section lesson-section lesson-closing"
@@ -506,7 +433,7 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                       </div>
                     </section>
                   )}
-                  {content.sources && content.sources.length > 0 && visible === total && (
+                  {content.sources && content.sources.length > 0 && showClosing && (
                     <section className="guide-sources" aria-labelledby="lesson-sources-title">
                       <h2 id="lesson-sources-title">Para ir além</h2>
                       <p className="guide-text">
@@ -524,6 +451,14 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                         ))}
                       </ul>
                     </section>
+                  )}
+                  {!showAll && (
+                    <LessonSectionPager
+                      index={navigation.index}
+                      sectionCount={sections.length}
+                      nextTitle={sections[navigation.index + 1]?.title}
+                      onOpen={openSection}
+                    />
                   )}
                 </>
               )}
@@ -558,14 +493,12 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
         {content && LazyLessonTutor && isTutorEnabled() && (
           <Suspense fallback={null}>
             <LazyLessonTutor
+              key={showAll ? 'all' : navigation.id}
               title={lesson.title}
               summary={lesson.summary}
               hook={content.hook}
-              sections={sections.slice(0, visible)}
-              suggestedSection={
-                sections.slice(0, visible).find(({ id }) => hash === `#${id}`)?.id ??
-                sections[reached]?.id
-              }
+              sections={displayedSections}
+              suggestedSection={sections[navigation.index]?.id}
             />
           </Suspense>
         )}
