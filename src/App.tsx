@@ -35,6 +35,7 @@ const LessonsPage = lazy(() => import('./pages/LessonsPage'));
 const StudyingPage = lazy(() => import('./pages/StudyingPage'));
 const LessonCoursePage = lazy(() => import('./pages/LessonCoursePage'));
 const StudyRecommenderPage = lazy(() => import('./pages/StudyRecommenderPage'));
+const FreelancerPage = lazy(() => import('./pages/FreelancerPage'));
 const PercursoPage = lazy(() => import('./pages/PercursoPage'));
 const HorizontalRoadmapPage = lazy(() => import('./pages/HorizontalRoadmapPage'));
 
@@ -266,6 +267,8 @@ function App() {
             <Route path="/aulas" element={<LessonsPage />} />
             <Route path="/estudando" element={<StudyingPage />} />
             <Route path="/aulas/o-que-estudar" element={<StudyRecommenderPage />} />
+            <Route path="/aulas/freelancer/reservas" element={<FreelancerPage />} />
+            <Route path="/aulas/freelancer/reservas/:etapa" element={<FreelancerPage />} />
             <Route path="/aulas/:trilha" element={<LessonCoursePage />} />
             <Route path="/aula/:lesson" element={<LessonPage />} />
             <Route path={reservationsPracticeUrl} element={<ReservationsPracticePage />} />

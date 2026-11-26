@@ -23,6 +23,7 @@ export function computeContentFingerprint(rootDir) {
     path.join(rootDir, 'src/guides'),
     path.join(rootDir, 'src/roadmaps'),
     path.join(rootDir, 'src/percurso'),
+    path.join(rootDir, 'src/freelancer'),
     path.join(rootDir, 'public/posts'),
   ];
 

@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { BOOKING_STORAGE_KEY } from '../freelancer/progress';
 import { downloadBlob } from '../learning/downloads';
 import { getContentVersion } from '../runtime/mode';
 import {
@@ -25,6 +26,7 @@ const EXACT_BACKUP_KEYS = new Set<string>([
   'trilha:narration:prefs:v1',
   'trilha:narration:pos:v1',
   BOOKMARKS_STORAGE_KEY,
+  BOOKING_STORAGE_KEY,
   FEEDBACK_STORAGE_KEY,
   LOCAL_PROFILE_KEY,
   LOCAL_NOTES_KEY,
