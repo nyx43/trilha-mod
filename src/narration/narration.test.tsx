@@ -352,7 +352,7 @@ describe('Narração sincronizada — extrator, manifesto e player piloto', () =
     });
     expect(document.getElementById('caminho-da-requisicao')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Ouvir esta seção' }));
-    expect(getActiveAudio().src).toContain('cors__heading.mp3');
+    await waitFor(() => expect(getActiveAudio().src).toContain('cors__heading.mp3'));
     fireEvent.click(screen.getByRole('button', { name: 'Parar' }));
     fireEvent.click(screen.getByLabelText('Mostrar a aula inteira'));
 
@@ -438,8 +438,8 @@ describe('Narração sincronizada — extrator, manifesto e player piloto', () =
     await screen.findByRole('region', { name: 'Controles de narração da aula' });
     fireEvent.click(screen.getByRole('button', { name: 'Ouvir esta seção' }));
     const audio = getActiveAudio();
+    await waitFor(() => expect(audio.src).toContain('header.mp3'));
     expect(audio.paused).toBe(false);
-    expect(audio.src).toContain('header.mp3');
     fireEvent.click(screen.getByRole('button', { name: /^Continuar:/ }));
     await waitFor(() => expect(audio.paused).toBe(true));
     expect(audio.src).toBe('');
@@ -675,7 +675,7 @@ describe('Narração sincronizada — extrator, manifesto e player piloto', () =
     });
     expect(screen.getByRole('button', { name: 'Ouvir esta seção' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Ouvir esta seção' }));
-    expect(getActiveAudio().src).toContain('cors__heading.mp3');
+    await waitFor(() => expect(getActiveAudio().src).toContain('cors__heading.mp3'));
   });
 
   it('para a narração imediatamente ao trocar para outra aula sem buscar manifesto inexistente', async () => {

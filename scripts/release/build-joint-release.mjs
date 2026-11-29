@@ -86,6 +86,8 @@ function main() {
   const versionName = `${contentVersion}-v${nextVersionCode}`;
   const stagingDir = path.join(releasesDir, `.staging-${versionName}`);
   const finalReleaseDir = path.join(releasesDir, versionName);
+  const webDir = path.join(rootDir, 'dist');
+  const stagedWebDir = path.join(stagingDir, 'web');
 
   const env = resolveAndroidEnv({
     ...process.env,
@@ -105,7 +107,10 @@ function main() {
 
     // 2. Build Web (dist/)
     if (!opts.skipWebBuild) {
-      run('npx', ['vite', 'build'], { cwd: rootDir, env: { ...env, VITE_APP_TARGET: 'web' } });
+      run('npx', ['vite', 'build', '--outDir', stagedWebDir], {
+        cwd: rootDir,
+        env: { ...env, VITE_APP_TARGET: 'web' },
+      });
     }
 
     // 3. Build Android Offline Web Bundle (dist-android/)
@@ -117,7 +122,7 @@ function main() {
 
     // 4. Verify Web + Android parity and offline security BEFORE compiling APK
     const parity = verifyJointRelease({
-      webDir: path.join(rootDir, 'dist'),
+      webDir: opts.skipWebBuild ? webDir : stagedWebDir,
       androidWebDir: path.join(rootDir, 'dist-android'),
       expectedContentVersion: contentVersion,
       audioMode: opts.audioMode,
@@ -212,6 +217,19 @@ function main() {
     // 8. Atomic promotion: only update releases/current and version-state AFTER everything passed
     fs.rmSync(finalReleaseDir, { recursive: true, force: true });
     fs.renameSync(stagingDir, finalReleaseDir);
+
+    if (!opts.skipWebBuild) {
+      const previousWebDir = path.join(finalReleaseDir, 'previous-web');
+      const hasPreviousWeb = fs.existsSync(webDir);
+      if (hasPreviousWeb) fs.renameSync(webDir, previousWebDir);
+      try {
+        fs.renameSync(path.join(finalReleaseDir, 'web'), webDir);
+      } catch (err) {
+        if (hasPreviousWeb) fs.renameSync(previousWebDir, webDir);
+        throw err;
+      }
+      if (hasPreviousWeb) fs.rmSync(previousWebDir, { recursive: true });
+    }
 
     const currentLink = path.join(releasesDir, 'current');
     fs.rmSync(currentLink, { recursive: true, force: true });

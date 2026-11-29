@@ -117,7 +117,8 @@ it('preserva histórico e retomada nos dois caminhos após mover uma seção e d
     expect(readPercursoStore().completed[percursoId]).toEqual(['node-e-express']);
 
     const view = openStage();
-    await screen.findByText('Exemplo novo antes das atividades.');
+    await screen.findByRole('heading', { name: second.title });
+    expect(screen.queryByText('Exemplo novo antes das atividades.')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /objeto virou o texto/ }));
     expect(readLessons().lessons[lessonId].answerRevisions).toEqual({ 'fetch-com-corpo:2': 2 });
     const showAll = screen.getByRole('button', { name: 'Mostrar todas as seções' });

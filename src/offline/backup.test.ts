@@ -10,6 +10,7 @@ import {
   saveLocalProfile,
   saveLocalRoadmap,
 } from './localStore';
+import { BOOKING_STORAGE_KEY } from '../freelancer/progress';
 import { RoadmapModel } from '../entity/RoadmapModel';
 
 describe('Backup e restauração offline (Frente 2 · item 6)', () => {
@@ -46,6 +47,13 @@ describe('Backup e restauração offline (Frente 2 · item 6)', () => {
       JSON.stringify({ 'onde-o-dado-mora': { clipId: 'header', timeSec: 4.5, updatedAt: 1 } }),
     );
     localStorage.setItem('selectedItems-frontend', JSON.stringify([{ id: '1', read: true }]));
+    const bookingDraft = JSON.stringify({
+      schemaVersion: 1,
+      current: 'primeira-entrega',
+      completed: 1,
+      agreement: 'Reservas sem sobreposição de horários',
+    });
+    localStorage.setItem(BOOKING_STORAGE_KEY, bookingDraft);
     // Transient cache should NOT be included
     localStorage.setItem('trilha:github-stars', JSON.stringify({ stars: 999, at: Date.now() }));
 
@@ -78,6 +86,7 @@ describe('Backup e restauração offline (Frente 2 · item 6)', () => {
     expect(listLocalRoadmaps()).toHaveLength(1);
     expect(listContributionDrafts()).toHaveLength(1);
     expect(localStorage.getItem('trilha:narration:pos:v1')).toContain('onde-o-dado-mora');
+    expect(localStorage.getItem(BOOKING_STORAGE_KEY)).toBe(bookingDraft);
     expect(localStorage.getItem('selectedItems-frontend')).toContain('"read":true');
   });
 
