@@ -1,31 +1,33 @@
-# Narração das aulas do Trilha Mod
+# Manutenção da narração das aulas
 
-O objetivo é oferecer leitura sincronizada nas 77 aulas do catálogo atual. A prévia já demonstrou três vozes do Kokoro em português, destaque da palavra, rastro que desaparece, reprodução por parágrafo e velocidade de 0,75× a 2× em passos de 0,05×. O primeiro passo dentro do Trilha Mod é aplicar essa experiência a uma aula real.
+O Trilha Mod usa clipes estáticos em português nas vozes **Santa** e **Dora**. A aula oferece reprodução por trecho e **Ouvir esta seção** no modo de navegação por seção. O player solicita o manifesto da aula sob demanda e usa os tempos das palavras para acompanhar o texto. No Android, o áudio vem no APK completo ou em um pacote local da mesma versão. [Manual Android](frente-2-instalacao-android.md)
 
-## 1. Integrar uma aula piloto
+## Regenerar após editar conteúdo
 
-Use **Integração entre front e API** (`integracao-front-e-api`), que já aparece como aula avulsa e no percurso de Web. Importe o conteúdo do catálogo existente e conecte um player compartilhado aos blocos que a aula já renderiza. O percurso usa os mesmos clipes da aula de origem, na ordem das seções selecionadas.
+Na raiz do projeto, com o ambiente local do Kokoro configurado:
 
-- Oferecer **Ouvir parágrafo** e **Ouvir seções abertas**. Ao usar **Mostrar a aula inteira**, a pessoa pode ouvir todas as seções. Se houver uma atividade no caminho, oferecer pausa até que ela decida retomar. A leitura tem posição própria e segue as regras de progresso que a aula já usa.
-- Usar os controles da prévia. Palavra atual em destaque, rastro desligável de 1 a 3 segundos e painel de velocidade com barra, botões de 0,05× e atalhos. Configurações de leitura ficam salvas no navegador.
-- Usar as marcações que o Kokoro fornece para o áudio sintético. Na tela, destacar palavras sobre o texto já formatado. Quando o navegador só suportar destaque por bloco, a leitura continua disponível.
-- Começar por títulos, abertura, explicações, listas, observações, legendas e fechamento. Em exemplos de código, ler a explicação e a legenda disponíveis. Nos diagramas interativos, tocar as etapas conforme forem exibidas. Separar enunciados e orientações de atividades do gabarito, feedback oculto e verso de cartões.
+```sh
+# Gerar ou atualizar uma aula pelo seu ID
+npm run narration:batch -- --lesson integracao-front-e-api
 
-O piloto fica pronto quando a aula avulsa e o percurso tocam os blocos corretos e a palavra acompanha a voz a 0,75×, 1,35× e 2×. Abrir uma seção por link, pausar numa atividade, trocar de aula e editar um parágrafo são cenários de teste. Conferir a pronúncia e a sincronia com uma amostra de termos como `fetch`, `JSON` e `201`. Conferir que o progresso e as respostas registrados permanecem corretos após usar o player.
+# Atualizar aulas registradas com clipes ausentes ou desatualizados
+npm run narration:batch -- --stale
 
-## 2. Gerar arquivos a partir do catálogo
+# Gerar aulas que ainda não estão no catálogo de narração
+npm run narration:batch -- --remaining
 
-1. Um exportador lê as aulas já registradas e extrai texto, ordem, identificadores dos blocos e marcações visíveis. Um léxico permite corrigir a fala de siglas, números e nomes técnicos. `201`, por exemplo, ganha uma única marcação visual para toda a pronúncia de “duzentos e um”. Dividir blocos longos em frases durante a síntese para preservar o texto dentro do limite do Kokoro.
-2. O Kokoro roda fora do site e gera **um MP3 por bloco** com os tempos das palavras. A ferramenta produz um índice por aula com os clipes e as marcações. O site carrega o índice sob demanda e toca os arquivos prontos sem chave ou serviço de IA.
-3. Cada trecho é identificado por seção e texto. O clipe recebe uma chave calculada com o roteiro, a voz e a versão do gerador. Ao atualizar um parágrafo ou uma pronúncia, só os clipes afetados precisam ser refeitos. Se texto e áudio estiverem em revisões diferentes, o botão daquele trecho fica indisponível até a regeneração.
-4. O verificador confere os arquivos, a cobertura e a ordem dos tempos. O relatório indica o que já tem áudio, quais tipos de bloco precisam de uma regra e quais pronúncias precisam de escuta.
+# Conferir o catálogo e os arquivos sem gerar clipes
+npm run narration:check
+```
 
-## 3. Expandir em lotes
+O comando em lote extrai o texto narrável, reutiliza clipes válidos e atualiza o manifesto e os arquivos em `public/narration/<id-da-aula>/`. O índice usado pelo app fica em [catalog.json](../src/narration/catalog.json). Os MP3 e os tempos por palavra acompanham a revisão do texto. Confira o relatório ao remover ou alterar seções, exemplos, atividades e gabaritos.
 
-Depois do piloto, gerar primeiro o percurso de Web. Incluir no próximo lote aulas representativas de Python, SQL e outros formatos para testar laboratórios, diagramas, tabelas e atividades. Dar a cada tipo de bloco uma regra clara de leitura e usar o relatório para acompanhar a cobertura. Uma aula entra como pronta quando suas seções narráveis têm clipes coerentes com o texto atual e os termos mais difíceis foram revisados.
+O padrão usa o Python em `.cache/narration/kokoro/venv/bin/python3`. Em outra instalação, configure `KOKORO_PYTHON` para um ambiente com `kokoro-onnx`, `numpy` e `soundfile` e `KOKORO_MODEL_DIR` para a pasta de `kokoro-v1.0.onnx` e `voices-v1.0.bin`. Tenha `ffmpeg` e `ffprobe` disponíveis. [Gerador](../scripts/narration/generate_narration.py) · [Processamento em lote](../scripts/narration/build_catalog.py)
 
-Completar o catálogo com uma voz padrão inicial. Usar a prévia para comparar Dora, Alex e Santa. Medir duração e tamanho ao final do lote de Web e decidir onde hospedar os clipes. A estimativa inicial de 6 a 7 horas a 64 kbps equivale a cerca de **173 a 202 MB por voz**, antes do índice. A conclusão da rodada é ter as 77 aulas cobertas e um comando documentado para atualizar apenas uma aula ou os trechos que mudaram.
+## Conferir o resultado
 
-## Ordem de implementação do piloto
+- Ouça uma amostra dos clipes alterados nas duas vozes. Confira termos técnicos, marcação de palavras e a leitura das atividades quando as respostas estiverem visíveis.
+- Em uma aula alterada, teste os controles de seção, a pausa e a retomada. Se a aula fizer parte do Percurso Web, confira a reprodução das seções usadas nele.
+- Para distribuir o conteúdo atualizado na web e no Android, use a [entrega conjunta](frente-2-instalacao-android.md#3-atualização-conjunta-web-local--android).
 
-Integrar apenas a narração da aula **Integração entre front e API** à aula avulsa e à etapa correspondente do percurso. Reaproveitar o gerador e o comportamento da [prévia isolada](../../previa-narracao-trilha/index.html). Entregar um pequeno conjunto de MP3s e marcações estáticas, o player compartilhado e os testes da seção 1. Registrar limitações de pronúncia, blocos ainda sem cobertura e o que foi verificado no navegador. Os demais lotes começam a partir do resultado desse piloto.
+As medições e decisões da primeira integração permanecem no [relatório do piloto](RELATORIO_PILOTO_NARRACAO.md).

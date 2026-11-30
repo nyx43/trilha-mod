@@ -1,5 +1,7 @@
 # Ordem de trabalho para o agente — correção do Trilha Mod
 
+> Ordem de trabalho histórica vinculada ao relatório de 23 de novembro. Revalide no checkout atual antes de retomar um item. [Plano de melhorias](../ideias%20futuras.md)
+
 Implemente e valide os 21 itens abaixo no repositório do Trilha Mod. Os números correspondem aos do relatório de 23/11/2026. Entregue as alterações locais com os resultados por item. Publicação, configuração de contas externas e envio de contribuições reais ficam para uma decisão do responsável pelo projeto. [Relatório com evidências e arquivos](./revisao-site-2026-11-23.md)
 
 ## Antes da primeira alteração

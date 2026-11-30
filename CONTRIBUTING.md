@@ -1,27 +1,27 @@
-# Contribuindo com a Trilha Info
+# Contribuindo com o Trilha Mod
 
-A Trilha Info está sempre aberta a contribuições da [comunidade](https://github.com/flaviojmendes/trilhainfo/graphs/contributors). Ok, mas se eu quiser contribuir, o que eu devo saber antes?
+Envie sugestões, issues e pull requests pelo [repositório do Trilha Mod](https://github.com/nyx43/trilha-mod). O projeto tem origem na [Trilha Info](https://github.com/flaviojmendes/trilhainfo).
 
 ## Contribuindo com conteúdo nas trilhas
 
-Para contribuir com conteúdo nas trilhas, você pode fazer um fork do projeto e abrir um pull request com as alterações que deseja fazer. As trilhas estão localizadas na pasta `[src/roadmaps](https://github.com/flaviojmendes/trilhainfo/tree/main/src/roadmaps)`.
+Para contribuir com conteúdo nas trilhas, você pode fazer um fork do projeto e abrir um pull request com as alterações que deseja fazer. As trilhas estão localizadas na pasta [src/roadmaps](src/roadmaps).
 
-Atualmente as trilhas são:
+O catálogo de trilhas é definido em [roadmaps.ts](src/roadmaps/roadmaps.ts).
 
-- [Frontend](https://github.com/flaviojmendes/trilhainfo/blob/main/src/roadmaps/frontend.ts)
-- [Backend](https://github.com/flaviojmendes/trilhainfo/blob/main/src/roadmaps/backend.ts)
-- [DevOps](https://github.com/flaviojmendes/trilhainfo/blob/main/src/roadmaps/devops.ts)
-- [Teste/QA](https://github.com/flaviojmendes/trilhainfo/blob/main/src/roadmaps/test.ts)
-- [React](https://github.com/flaviojmendes/trilhainfo/blob/main/src/roadmaps/react.ts)
-- [Fullstack](https://github.com/flaviojmendes/trilhainfo/blob/main/src/roadmaps/fullstack.ts)
-- [Engenharia de Dados](https://github.com/flaviojmendes/trilhainfo/blob/main/src/roadmaps/dataEngineering.ts)
-- [Entrevistas](https://github.com/flaviojmendes/trilhainfo/blob/main/src/roadmaps/entrevistas.ts)
-
-O currículo ativo foi [revisado em outubro de 2026](docs/revisao-trilhas-2026-10.md). Ao contribuir, mantenha a ordem dos pré-requisitos, acrescente uma prática verificável e indique os critérios dos projetos. Separe aprofundamentos opcionais da preparação inicial para oportunidades. Use fontes gratuitas, identifique o idioma e confira o link. Os helpers estão em `src/roadmaps/curriculum.ts`, os materiais em `src/roadmaps/resources.ts` e as orientações de entrada em `src/roadmaps/guides.ts`.
+Ao contribuir, mantenha a ordem dos pré-requisitos, acrescente uma prática verificável e indique os critérios dos projetos. Separe aprofundamentos opcionais da preparação inicial para oportunidades. Use fontes gratuitas, identifique o idioma e confira o link. Os helpers estão em `src/roadmaps/curriculum.ts`, os materiais em `src/roadmaps/resources.ts` e as orientações de entrada em `src/roadmaps/guides.ts`.
 
 As práticas de IA devem acompanhar a etapa e a carreira, com contexto, critérios de verificação e uma tarefa pequena. Cursor, Claude e Codex são opções, sem exigir acesso a todos. Consulte [Aprender programação com auxílio de IA](docs/aprender-com-ia.md) e `src/roadmaps/aiLearning.ts`. Um prompt de exemplo pode ser definido no campo `prompt` de uma seção.
 
 Preserve os IDs editoriais ao renomear ou mover conteúdo. Os helpers `topic` e `project` recebem o ID no quinto argumento. Consulte [Trilhas adaptativas e contratos para agentes](docs/aplicativo-adaptativo.md) e sua [versão em inglês](docs/adaptive-learning.en.md) para personalização, migração e arquivos gerados.
+
+### Qualidade pedagógica e verificação de aulas (Trilha Mod)
+
+Ao criar ou revisar aulas interativas em `src/lessons/`:
+
+- Siga integralmente o [Guia de projeto de aulas](docs/GUIA_PROJETO_DE_AULAS.md): **ensinar antes de exigir** (decompor cada símbolo, comando, flag e tipo antes de exibir código ou pedir prática), incluir previsão antes da resposta (`reveal`), nomear subobjetivos, explicar o porquê nos feedbacks e apresentar variação inédita ao fim.
+- Conecte novos pré-requisitos na base comum (`src/roadmaps/fundamentos.ts`) e em `src/lessons/prerequisites.ts` sem criar ciclos e sem exigir programação antes de módulos introdutórios não programadores. Preserve `section.id`, `activityId` e `card.id` em edições e incremente `revision`.
+- Todo bloco `code`/`codeTabs` exige `caption` não vazio e linguagem suportada; exercícios interativos com layout/foco precisam funcionar em telas estreitas (`320px`/`360px`) e em `@media (forced-colors: active)` sem depender de `outline-none`.
+- Use `npm run aula` para revisar e pré-visualizar alterações editoriais (`revisar`, `verificar`, `previa`), valide exemplos no compilador/interpretador real da tecnologia e rode `npm run check && npm run lint && npm run test:run` além de `npm run narration:check` antes de propor a entrega.
 
 ## Contribuindo com o código
 

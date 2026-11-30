@@ -1,5 +1,7 @@
 # Relatório do piloto de narração sincronizada
 
+> Registro histórico do piloto. Para gerar, conferir e distribuir áudio no catálogo atual, consulte a [manutenção da narração](PLANO_NARRACAO.md).
+
 A revisão posterior disponibilizou **Santa (masculina)** e **Dora (feminina)** no piloto e acrescentou os seis itens da primeira atividade de classificação à narração. As medições abaixo registram a primeira entrega. A expansão usa `npm run narration:batch -- --jobs 4`, verifica cada aula e registra as aprovadas em `src/narration/catalog.json`. A auditoria atual inclui tabelas, glossários e enunciados de laboratórios de Python e SQL.
 
 Nesta máquina, o ambiente e os pesos do Kokoro ficam em `.cache/narration/kokoro`. Em outra instalação, aponte `KOKORO_PYTHON` para o Python de um ambiente com `kokoro-onnx`, `numpy` e `soundfile`, e `KOKORO_MODEL_DIR` para a pasta com `kokoro-v1.0.onnx` e `voices-v1.0.bin`. A geração também usa `ffmpeg` e `ffprobe`.

@@ -1,5 +1,7 @@
 # Estabilização do estudo com terminal e narração
 
+> Registro histórico da rodada de estabilização. Para atualizar aulas ou vozes hoje, siga o [fluxo editorial](PLANO_EVOLUCAO_DAS_AULAS.md) e a [manutenção da narração](PLANO_NARRACAO.md).
+
 ## Ponto de partida — 17/11/2026
 
 - O trabalho partiu da branch `feat/percurso-api-tailwind`, com alterações e áudios de sessões anteriores.

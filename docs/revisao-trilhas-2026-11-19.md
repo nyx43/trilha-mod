@@ -1,5 +1,7 @@
 # Revisão das alterações do Neon nas trilhas
 
+> Registro histórico dos testes e das correções da rodada de 19 de novembro. A [auditoria pedagógica](AUDITORIA_PEDAGOGICA_TRILHA_MOD.md) registra rodadas posteriores de revisão das aulas.
+
 Em 19 de novembro de 2026, a revisão da branch `feat/percurso-api-tailwind` confirmou as quatro correções solicitadas na rodada anterior. Também identificou três falhas reproduzíveis no Chromium. A de maior impacto permite perder um rascunho ao percorrer o histórico do navegador.
 
 ## Resultado após as correções

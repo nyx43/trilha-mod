@@ -2,7 +2,7 @@
 
 As rotas `/roadmap/:name` e `/hroadmap/:name` usam a mesma interface e progresso. Mapa, Estudar e Lista compartilham um catálogo produzido a partir de `src/roadmaps`; os leitores anteriores continuam disponíveis para trilhas personalizadas e previews.
 
-O download da visualização em PNG permanece disponível, com limite de tamanho e carregamento do exportador sob demanda. A exportação de anotações continua disponível para pessoas autenticadas, usando a API existente.
+O download da visualização em PNG permanece disponível, com limite de tamanho e carregamento do exportador sob demanda. Na web com conta configurada, a exportação de anotações usa a API. No Android offline, exporte as notas locais em **Meu espaço**. [Manual Android](frente-2-instalacao-android.md)
 
 ## Visão do trajeto
 
@@ -51,7 +51,7 @@ Um assistente externo pode devolver um plano conforme o schema. A importação v
 
 ## Validação
 
-Execute `yarn test --run` e `yarn build`. Os testes cobrem nove catálogos, migração, projeções, contratos de agentes e foco/progresso na interface. `TRILHA_ENV_DIR` pode apontar para uma pasta vazia durante uma validação isolada; sem a variável, o Vite mantém sua resolução usual de configuração. Nenhuma nova dependência de runtime foi necessária.
+Execute `yarn test:run` e `yarn build`. Os testes cobrem os catálogos, a migração, as projeções, os contratos para agentes, o foco e o progresso na interface. `TRILHA_ENV_DIR` pode apontar para uma pasta vazia durante uma validação isolada; sem a variável, o Vite mantém sua resolução usual de configuração.
 
 Confira também desktop, tablet, largura de 320px, teclado, movimento reduzido, persistência após recarregar e leitura com JavaScript desativado. Limites de desempenho em campo devem ser medidos após a publicação.
 

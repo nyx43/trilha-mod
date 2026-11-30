@@ -2,7 +2,7 @@
 
 `/roadmap/:name` and `/hroadmap/:name` share the learning interface and progress. Map, Study and List use a catalog produced from `src/roadmaps`. Existing readers remain available for custom roadmaps and previews.
 
-PNG export remains available with size limits and an on-demand image exporter. Authenticated users retain note export through the existing API.
+PNG export remains available with size limits and an on-demand image exporter. On the web with an account configured, note export uses the API. On Android offline, export local notes from **Meu espaço**. [Android guide](frente-2-instalacao-android.md)
 
 ## Content and identity
 
@@ -47,7 +47,7 @@ An external assistant can return a plan conforming to the schema. Import validat
 
 ## Validation
 
-Run `yarn test --run` and `yarn build`. Tests cover nine catalogs, migration, projections, agent contracts and UI focus/progress. `TRILHA_ENV_DIR` may point to an empty directory for isolated validation; otherwise Vite retains its usual configuration resolution. No new runtime dependency was required.
+Run `yarn test:run` and `yarn build`. Tests cover catalogs, migration, projections, agent contracts, focus, and progress in the interface. `TRILHA_ENV_DIR` may point to an empty directory for isolated validation; otherwise Vite retains its usual configuration resolution.
 
 Also verify desktop, tablet, 320px width, keyboard navigation, reduced motion, persistence after reload and reading with JavaScript disabled. Field performance limits require measurement after deployment.
 

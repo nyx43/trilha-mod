@@ -1,5 +1,7 @@
 # Plano de entrega do Trilha Mod pessoal e das matérias 26.2
 
+> Plano original. O comando de entrega conjunta, o APK offline e o backup manual já estão disponíveis. As matérias 26.2 ficam em **Personalizado**. Permanecem em aberto a conferência no aparelho físico e a cobertura de APTA – Direitos Humanos quando houver fonte. [Manual Android](frente-2-instalacao-android.md) · [Mapa de cobertura](frente-1-mapa-cobertura-26-2.md)
+
 O objetivo é estudar no celular desde a primeira abertura em modo avião, inclusive praticar, ouvir as aulas e retomar o progresso. O tutor conversacional fica fora da primeira versão. As aulas existentes sobre IA continuam no catálogo. Este plano assume Android e distribuição direta de um APK. Confirmar o sistema do aparelho antes de iniciar o empacotamento. O conteúdo desenvolvido entra na mesma base de aulas usada no computador.
 
 ## Frente 1 — Desenvolver as matérias

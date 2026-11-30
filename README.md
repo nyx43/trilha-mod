@@ -1,12 +1,12 @@
-# Trilha Info
+# Trilha Mod
 
-[Acesse a plataforma](https://trilha.info) · [English](translation/readme-en.md) · [Como contribuir](CONTRIBUTING.md) · [Discord](https://discord.gg/TmneeHgTBp)
+[Plataforma original](https://trilha.info) · [English](translation/readme-en.md) · [Como contribuir](CONTRIBUTING.md) · [Discord](https://discord.gg/TmneeHgTBp)
 
-A **Trilha Info** é uma plataforma open source para aprender tecnologia com conteúdo gratuito, em português e organizado em percursos práticos. Criada em junho de 2022, reúne trilhas de carreira, aulas próprias e interativas, guias rápidos e projetos para o portfólio.
+O **Trilha Mod** é uma versão da Trilha Info para estudo pessoal na web local e em um app Android offline. Reúne trilhas de carreira, aulas interativas, guias em português e projetos para o portfólio.
 
-O catálogo atual tem **10 trilhas, 10 cursos, 119 aulas e 34 guias**. Você pode começar sem cadastro e continuar de onde parou, com o progresso salvo no navegador.
+O catálogo e os totais podem ser consultados no aplicativo. Você pode começar sem cadastro e retomar de onde parou no mesmo dispositivo. Para transferir o progresso entre computador e celular, use o backup manual. [Documentação](docs/README.md) · [Manual Android](docs/frente-2-instalacao-android.md)
 
-![Página inicial da Trilha Info, com a interface atual e as trilhas de aprendizado](public/preview.png)
+![Página inicial em outubro de 2026 com as trilhas de aprendizado](public/preview.png)
 
 _Captura da versão local em 19 de outubro de 2026._
 
@@ -17,7 +17,7 @@ _Captura da versão local em 19 de outubro de 2026._
 - **Aulas interativas em todas as trilhas:** explicações, diagramas, execução passo a passo, perguntas com feedback, ordenação, classificação e exercícios de completar código.
 - **Laboratórios no navegador:** HTML, CSS, JavaScript e React com preview; consultas SQLite; Python com Pyodide; e um terminal guiado com comandos e saídas simulados. Os ambientes React e Python carregam dependências externas sob demanda.
 - **Revisão espaçada:** cartões de revisão entram no seu baralho ao concluir as aulas. Aulas compartilhadas entre cursos aproveitam o mesmo progresso.
-- **Guias rápidos:** 34 referências com exemplos e diagramas sobre web, APIs, segurança, dados, testes, operação, carreira e colaboração.
+- **Guias rápidos:** Referências com exemplos e diagramas sobre web, APIs, segurança, dados, testes, operação, carreira e colaboração.
 - **IA ao longo do aprendizado:** tutoria, prompting, depuração, programação em parceria e tarefas pequenas para agentes, com prompts adaptáveis e verificação do resultado.
 - **Planos de estudo:** organização local por objetivo e disponibilidade, exportação do contexto para um assistente externo e importação de planos com validação, revisão e opção de desfazer.
 - **Participação da comunidade:** o botão “Sugerir conteúdo” envia materiais ou novos passos para revisão por pull request quando a integração está configurada.
@@ -27,29 +27,31 @@ O progresso de estudo, as preferências, os planos e as revisões ficam em `loca
 
 ## Trilhas disponíveis
 
-O currículo foi revisado em outubro de 2026, com materiais em português na base e indicação de idioma nas referências especializadas.
+Os links abaixo abrem as trilhas na web local com o servidor de desenvolvimento em execução. A base usa materiais em português. Referências especializadas indicam o idioma.
 
 | Trilha                                                           | Percurso                                                                                 |
 | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Frontend](https://trilha.info/roadmap/frontend)                 | Web, HTML, CSS, acessibilidade, JavaScript, TypeScript, interfaces, testes e publicação. |
-| [Backend](https://trilha.info/roadmap/backend)                   | HTTP, programação, SQL, APIs, autenticação, testes e operação.                           |
-| [Fullstack](https://trilha.info/roadmap/fullstack)               | Interface, servidor e banco integrados em um produto, com segurança e entrega.           |
-| [Testes / QA](https://trilha.info/roadmap/test)                  | Riscos, exploração, relato de bugs, API, SQL, automação e CI.                            |
-| [DevOps](https://trilha.info/roadmap/devops)                     | Linux, redes, scripts, containers, CI/CD, infraestrutura e observabilidade.              |
-| [Engenharia de Dados](https://trilha.info/roadmap/data-engineer) | Python, SQL, modelagem, pipelines, transformação, orquestração e governança.             |
-| [React](https://trilha.info/roadmap/react)                       | Especialização com componentes, estado, Effects, rotas, dados, testes e desempenho.      |
-| [Rust](https://trilha.info/roadmap/rust)                          | Cargo, memória, testes, concorrência e APIs, com seis missões dentro da trilha.          |
-| [Entrevistas](https://trilha.info/roadmap/entrevistas)           | Apresentação de projetos, código, depuração, algoritmos e simulações por carreira.       |
+| [Fundamentos](http://localhost:5173/roadmap/fundamentos) | Terminal, arquivos, execução, programação inicial e leitura de erros. |
+| [Frontend](http://localhost:5173/roadmap/frontend)                 | Web, HTML, CSS, acessibilidade, JavaScript, TypeScript, interfaces, testes e publicação. |
+| [Backend](http://localhost:5173/roadmap/backend)                   | HTTP, programação, SQL, APIs, autenticação, testes e operação.                           |
+| [Fullstack](http://localhost:5173/roadmap/fullstack)               | Interface, servidor e banco integrados em um produto, com segurança e entrega.           |
+| [Testes / QA](http://localhost:5173/roadmap/test)                  | Riscos, exploração, relato de bugs, API, SQL, automação e CI.                            |
+| [DevOps](http://localhost:5173/roadmap/devops)                     | Linux, redes, scripts, containers, CI/CD, infraestrutura e observabilidade.              |
+| [Engenharia de Dados](http://localhost:5173/roadmap/data-engineer) | Python, SQL, modelagem, pipelines, transformação, orquestração e governança.             |
+| [React](http://localhost:5173/roadmap/react)                       | Especialização com componentes, estado, Effects, rotas, dados, testes e desempenho.      |
+| [Rust](http://localhost:5173/roadmap/rust)                          | Cargo, memória, testes, concorrência e APIs, com seis missões dentro da trilha.          |
+| [Entrevistas](http://localhost:5173/roadmap/entrevistas)           | Apresentação de projetos, código, depuração, algoritmos e simulações por carreira.       |
+| [Engenharia de Software 26.2](http://localhost:5173/roadmap/es-26-2) | Matérias da faculdade, também acessíveis pela aba Personalizado. |
 
-Para começar, escolha uma [trilha](https://trilha.info/#trilhas), abra os [cursos e aulas](https://trilha.info/aulas) ou consulte os [guias](https://trilha.info/guias). Os projetos e exercícios acompanham o conteúdo; concluir uma referência e demonstrar uma prática são registros distintos.
+Para começar, abra [Aulas](http://localhost:5173/aulas) ou [Guias](http://localhost:5173/guias). Em **Personalizado** ficam o Percurso Web, a aula avulsa de Tailwind e as matérias 26.2. A aba **Em desenvolvimento** reúne o recomendador, a simulação de trabalho com cliente e outras práticas experimentais.
 
 ## Executar localmente
 
 Use **Node.js 24** e **Yarn Classic 1.x** ou npm. O repositório contém `yarn.lock` e `package-lock.json`; use o gerenciador escolhido de forma consistente. A validação desta atualização usa Node.js 24.
 
 ```sh
-git clone https://github.com/flaviojmendes/trilhainfo.git
-cd trilhainfo
+git clone --branch feat/percurso-api-tailwind https://github.com/nyx43/trilha-mod.git
+cd trilha-mod
 yarn install --frozen-lockfile
 yarn dev
 ```
@@ -177,7 +179,7 @@ O conteúdo editorial é mantido em `src/roadmaps/`. O build gera os formatos ab
 | `/schemas/study-plan.v1.schema.json`       | Contrato dos planos que podem ser importados.             |
 | `/llms.txt`, `/robots.txt`, `/sitemap.xml` | Descoberta por agentes e mecanismos de busca.             |
 
-### SEO, respostas e descoberta por IA
+### Metadados gerados para hospedagem opcional
 
 O build gera HTML legível sem JavaScript para a página inicial, trilhas, guias, cursos, aulas, blog, recomendador e etapas do Percurso Web. As seções, exemplos e referências vêm das mesmas fontes editoriais usadas pelo aplicativo. `src/seo/` mantém títulos, descrições, URLs canônicas, prévias sociais e JSON-LD de organização, site, navegação e conteúdo educativo. O FAQ visível da página inicial e seus dados estruturados compartilham as mesmas perguntas e respostas.
 
@@ -187,13 +189,13 @@ Na Vercel, `vercel.json` mantém os arquivos estáticos e os handlers de `/api/`
 
 Ao publicar em outra hospedagem, preserve esse comportamento: arquivos existentes primeiro, fallback com `noindex` somente para as rotas pessoais conhecidas e HTTP 404 para o restante. `yarn preview` serve os arquivos do build, mas seu fallback de desenvolvimento não reproduz as regras da Vercel.
 
-Depois do deploy, envie `https://trilha.info/sitemap.xml` ao Google Search Console e ao Bing Webmaster Tools. Inspecione a home, um guia, uma aula e uma URL inexistente; confira status HTTP, HTML inicial, canonical e dados estruturados. Acompanhe indexação, consultas e cliques antes de avaliar resultados. O `llms.txt` é um índice auxiliar; não garante inclusão ou citações em respostas de IA.
+Para uma eventual hospedagem pública, configure `SITE_URL` com a origem do fork e use o `/sitemap.xml` gerado nessa origem. Confira status HTTP, HTML inicial, URL canônica e dados estruturados na página inicial, em um guia, em uma aula e em uma URL inexistente.
 
 Referências: [SEO para recursos de IA do Google](https://developers.google.com/search/docs/appearance/ai-features), [SEO para JavaScript](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) e [configuração de rotas da Vercel](https://vercel.com/docs/project-configuration/vercel-json).
 
 ## Contribuir
 
-Você pode sugerir materiais pelo aplicativo, [relatar um problema](https://github.com/flaviojmendes/trilhainfo/issues) ou enviar um pull request. Para mudanças maiores, abra uma issue para discutir a proposta. Consulte o [guia de contribuição](CONTRIBUTING.md).
+Você pode sugerir materiais pelo aplicativo, [relatar um problema](https://github.com/nyx43/trilha-mod/issues) ou enviar um pull request. Para mudanças maiores, abra uma issue para discutir a proposta. Consulte o [guia de contribuição](CONTRIBUTING.md).
 
 Ao editar o currículo, preserve os IDs editoriais, a ordem dos pré-requisitos, a prática verificável e os critérios de conclusão dos projetos. Indique idioma e gratuidade dos materiais. Aulas ficam em `src/lessons/` e guias em `src/guides/`.
 
@@ -203,14 +205,9 @@ Os cursos são derivados das trilhas. Ao alterar o mapeamento de aulas e assunto
 UPDATE_COURSES=1 yarn test:run src/lessons/courses.test.ts
 ```
 
-Documentação de apoio:
+Consulte o [índice de documentação](docs/README.md) para autoria de aulas, narração, Android e histórico de auditorias.
 
-- [Revisão das trilhas de outubro de 2026](docs/revisao-trilhas-2026-10.md).
-- [Aprender programação com auxílio de IA](docs/aprender-com-ia.md).
-- [Trilhas adaptativas e contratos para agentes](docs/aplicativo-adaptativo.md), com [versão em inglês](docs/adaptive-learning.en.md).
-- [Formato e revisão das sugestões da comunidade](src/contributions/entries/README.md).
-
-Conheça [quem já contribuiu](https://github.com/flaviojmendes/trilhainfo/graphs/contributors) e participe da [comunidade no Discord](https://discord.gg/TmneeHgTBp).
+O Trilha Mod deriva da Trilha Info, idealizada por Flávio Mendes. [Projeto original](https://github.com/flaviojmendes/trilhainfo) · [Créditos da Trilha Info](https://github.com/flaviojmendes/trilhainfo/graphs/contributors)
 
 ## Licença
 

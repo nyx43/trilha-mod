@@ -1,12 +1,12 @@
-# Trilha Info
+# Trilha Mod
 
-[Visit the platform](https://trilha.info) · [Português](../README.md) · [How to contribute](../CONTRIBUTING.md) · [Discord](https://discord.gg/TmneeHgTBp)
+[Original platform](https://trilha.info) · [Português](../README.md) · [How to contribute](../CONTRIBUTING.md) · [Discord](https://discord.gg/TmneeHgTBp)
 
-**Trilha Info** is an open source platform for learning technology through free content in Portuguese, organized into practical learning paths. Created in June 2022, it brings together career roadmaps, original interactive lessons, quick guides, and portfolio projects.
+**Trilha Mod** is a version of Trilha Info for personal study on a local website and in an offline Android app. It includes career roadmaps, interactive lessons, guides in Portuguese, and portfolio projects.
 
-The current catalog includes **10 roadmaps, 10 courses, 119 lessons, and 34 guides**. You can start without an account and pick up where you left off, with progress saved in your browser.
+See the application for the current catalog and totals. You can start without an account and resume on the same device. Use a manual backup to transfer progress between your computer and phone. [Documentation](../docs/README.md) · [Android guide](../docs/frente-2-instalacao-android.md)
 
-![Trilha Info homepage, showing the current interface and learning paths](../public/preview.png)
+![Homepage with learning paths in October 2026](../public/preview.png)
 
 _Screenshot of the local version taken on October 19, 2026._
 
@@ -17,7 +17,7 @@ _Screenshot of the local version taken on October 19, 2026._
 - **Interactive lessons in every roadmap:** explanations, diagrams, step-by-step execution, questions with feedback, ordering, classification, and code completion exercises.
 - **Browser labs:** HTML, CSS, JavaScript, and React with a preview; SQLite queries; Python with Pyodide; and a guided terminal with simulated commands and output. The React and Python environments load external dependencies on demand.
 - **Spaced repetition:** review cards are added to your deck as you complete lessons. Lessons shared across courses reuse the same progress.
-- **Quick guides:** 34 references with examples and diagrams covering the web, APIs, security, data, testing, operations, careers, and collaboration.
+- **Quick guides:** References with examples and diagrams covering the web, APIs, security, data, testing, operations, careers, and collaboration.
 - **AI throughout learning:** tutoring, prompting, debugging, pair programming, and small tasks for agents, with adaptable prompts and result verification.
 - **Study plans:** local planning based on your goals and availability, context export for an external assistant, and plan import with validation, review, and an undo option.
 - **Community participation:** the “Suggest content” (Sugerir conteúdo) button submits resources or new steps for review through a pull request when the integration is configured.
@@ -27,29 +27,31 @@ Study progress, preferences, plans, and reviews are stored in `localStorage` in 
 
 ## Available roadmaps
 
-The curriculum was revised in October 2026, with Portuguese resources as the foundation and language labels on specialized references.
+These links open the roadmaps on the local site while the development server is running. Introductory material is in Portuguese. Specialized references have language labels.
 
 | Roadmap                                                       | Path                                                                                        |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [Frontend](https://trilha.info/roadmap/frontend)              | Web, HTML, CSS, accessibility, JavaScript, TypeScript, interfaces, testing, and deployment. |
-| [Backend](https://trilha.info/roadmap/backend)                | HTTP, programming, SQL, APIs, authentication, testing, and operations.                      |
-| [Fullstack](https://trilha.info/roadmap/fullstack)            | Interface, server, and database integrated into a product, with security and delivery.      |
-| [Testing / QA](https://trilha.info/roadmap/test)              | Risks, exploration, bug reporting, APIs, SQL, automation, and CI.                           |
-| [DevOps](https://trilha.info/roadmap/devops)                  | Linux, networking, scripts, containers, CI/CD, infrastructure, and observability.           |
-| [Data Engineering](https://trilha.info/roadmap/data-engineer) | Python, SQL, modeling, pipelines, transformation, orchestration, and governance.            |
-| [React](https://trilha.info/roadmap/react)                    | Specialization in components, state, Effects, routing, data, testing, and performance.      |
-| [Rust](https://trilha.info/roadmap/rust)                      | Cargo, memory, testing, concurrency, and APIs, with six missions inside the roadmap.       |
-| [Interviews](https://trilha.info/roadmap/entrevistas)         | Project presentations, coding, debugging, algorithms, and career-specific mock interviews.  |
+| [Foundations](http://localhost:5173/roadmap/fundamentos) | Terminal, files, program execution, introductory programming, and reading errors. |
+| [Frontend](http://localhost:5173/roadmap/frontend)              | Web, HTML, CSS, accessibility, JavaScript, TypeScript, interfaces, testing, and deployment. |
+| [Backend](http://localhost:5173/roadmap/backend)                | HTTP, programming, SQL, APIs, authentication, testing, and operations.                      |
+| [Fullstack](http://localhost:5173/roadmap/fullstack)            | Interface, server, and database integrated into a product, with security and delivery.      |
+| [Testing / QA](http://localhost:5173/roadmap/test)              | Risks, exploration, bug reporting, APIs, SQL, automation, and CI.                           |
+| [DevOps](http://localhost:5173/roadmap/devops)                  | Linux, networking, scripts, containers, CI/CD, infrastructure, and observability.           |
+| [Data Engineering](http://localhost:5173/roadmap/data-engineer) | Python, SQL, modeling, pipelines, transformation, orchestration, and governance.            |
+| [React](http://localhost:5173/roadmap/react)                    | Specialization in components, state, Effects, routing, data, testing, and performance.      |
+| [Rust](http://localhost:5173/roadmap/rust)                      | Cargo, memory, testing, concurrency, and APIs, with six missions inside the roadmap.       |
+| [Interviews](http://localhost:5173/roadmap/entrevistas)         | Project presentations, coding, debugging, algorithms, and career-specific mock interviews.  |
+| [Software Engineering 26.2](http://localhost:5173/roadmap/es-26-2) | College subjects also accessible from the Personalizado tab. |
 
-To get started, choose a [roadmap](https://trilha.info/#trilhas), open the [courses and lessons](https://trilha.info/aulas), or browse the [guides](https://trilha.info/guias). Projects and exercises accompany the content; completing a reference and demonstrating a skill are tracked separately.
+Start with [Lessons](http://localhost:5173/aulas) or [Guides](http://localhost:5173/guias). **Personalizado** includes the Web path, the standalone Tailwind lesson, and the 26.2 subjects. **Em desenvolvimento** includes the study planner, the client-work simulation, and other experimental exercises.
 
 ## Run locally
 
 Use **Node.js 24** and **Yarn Classic 1.x** or npm. The repository contains both `yarn.lock` and `package-lock.json`; use your chosen package manager consistently. This update is validated with Node.js 24.
 
 ```sh
-git clone https://github.com/flaviojmendes/trilhainfo.git
-cd trilhainfo
+git clone --branch feat/percurso-api-tailwind https://github.com/nyx43/trilha-mod.git
+cd trilha-mod
 yarn install --frozen-lockfile
 yarn dev
 ```
@@ -159,7 +161,7 @@ When hosting, serve existing files before the SPA fallback and keep the `/api/` 
 
 ## Contributing
 
-You can suggest resources through the application, [report an issue](https://github.com/flaviojmendes/trilhainfo/issues), or submit a pull request. For larger changes, open an issue to discuss your proposal. See the [contribution guide](../CONTRIBUTING.md).
+You can suggest resources through the application, [report an issue](https://github.com/nyx43/trilha-mod/issues), or submit a pull request. For larger changes, open an issue to discuss your proposal. See the [contribution guide](../CONTRIBUTING.md).
 
 When editing the curriculum, preserve editorial IDs, prerequisite order, verifiable practice, and project completion criteria. Indicate the language of resources and whether they are free. Lessons live in `src/lessons/` and guides in `src/guides/`.
 
@@ -169,14 +171,9 @@ Courses are derived from the roadmaps. When changing the mapping between lessons
 UPDATE_COURSES=1 yarn test:run src/lessons/courses.test.ts
 ```
 
-Supporting documentation:
+See the [documentation index](../docs/README.md) for lesson authoring, narration, Android, and past reviews.
 
-- [October 2026 roadmap review](../docs/revisao-trilhas-2026-10.md).
-- [Learning programming with AI assistance](../docs/aprender-com-ia.md).
-- [Adaptive roadmaps and agent contracts](../docs/aplicativo-adaptativo.md), with an [English version](../docs/adaptive-learning.en.md).
-- [Community suggestion format and review](../src/contributions/entries/README.md).
-
-Meet [the contributors](https://github.com/flaviojmendes/trilhainfo/graphs/contributors) and join the [Discord community](https://discord.gg/TmneeHgTBp).
+Trilha Mod is based on Trilha Info, created by Flávio Mendes. [Original project](https://github.com/flaviojmendes/trilhainfo) · [Trilha Info contributors](https://github.com/flaviojmendes/trilhainfo/graphs/contributors)
 
 ## License
 

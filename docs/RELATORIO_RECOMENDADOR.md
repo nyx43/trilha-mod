@@ -1,5 +1,7 @@
 # Relatório — “O que preciso estudar?”
 
+> Registro da primeira entrega. No aplicativo atual, abra **Em desenvolvimento → O que estudar** em `/em-desenvolvimento`.
+
 ## O que foi entregue
 
 - **Motor local de recomendação Web** ([webRules.ts](../src/recommender/webRules.ts) e [studyRecommender.ts](../src/recommender/studyRecommender.ts)):

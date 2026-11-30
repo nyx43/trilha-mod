@@ -1,5 +1,7 @@
 # Revisão das trilhas, outubro de 2026
 
+> Registro histórico. Consulte o [catálogo atual](../src/roadmaps/roadmaps.ts) e o [guia de contribuição](../CONTRIBUTING.md) ao editar uma trilha.
+
 Revisão editorial realizada em 12 de outubro de 2026. A sequência proposta é uma decisão pedagógica baseada em fundamentos, documentação oficial e entregas práticas. Não representa uma pesquisa quantitativa de vagas nem garante contratação. A escolha de stack deve considerar a região, o nível e os requisitos das oportunidades pretendidas.
 
 ## Diagnóstico e mudanças

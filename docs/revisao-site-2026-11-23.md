@@ -1,5 +1,7 @@
 # Trilha Mod — achados por ordem de prioridade
 
+> Registro histórico dos achados de 22 e 23 de novembro. Reproduza cada caso na versão em uso antes de reabrir um item. [Plano de melhorias](../ideias%20futuras.md)
+
 **Revisão de 22 e 23 de novembro de 2026.** O relatório cobre a versão publicada e a cópia local da branch `feat/percurso-api-tailwind`, no commit de base `399316b` com as alterações de trabalho presentes na revisão. O catálogo publicado apresentava 78 aulas, oito cursos e 34 guias. [Site publicado](https://trilha-mod.vercel.app/)
 
 A numeração indica a ordem sugerida de correção. Os primeiros itens tratam de exposição de dados, confiabilidade da avaliação, acesso aos controles principais e descoberta do site. Dentro de cada faixa, pesam o impacto para o estudante, o alcance e a frequência esperada. Cada achado informa como foi identificado e como conferir a correção.
