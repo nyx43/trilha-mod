@@ -18,6 +18,7 @@ import { developmentPath } from './lessons/development';
 import { personalizedPath } from './lessons/personalized';
 import { careerProblemSolvingPath } from './freelancer/careerSkillsMap';
 import { reservationsPracticeUrl } from './lessons/persistencePilot';
+import { webExamPath } from './simuladoWeb/route';
 import { safeDecodeHash } from './support/hash';
 import { buildPageviewEvent } from './analytics/routeTracking';
 import { isAnalyticsEnabled, isOfflineApp, OFFLINE_APP_BUILD } from './runtime/mode';
@@ -36,6 +37,7 @@ const LessonPage = lazy(() => import('./pages/LessonPage'));
 const ReservationsPracticePage = lazy(() => import('./pages/ReservationsPracticePage'));
 const LessonsPage = lazy(() => import('./pages/LessonsPage'));
 const PersonalizedPage = lazy(() => import('./pages/PersonalizedPage'));
+const WebExamPage = lazy(() => import('./pages/WebExamPage'));
 const DevelopmentPage = lazy(() => import('./pages/DevelopmentPage'));
 const StudyingPage = lazy(() => import('./pages/StudyingPage'));
 const LessonCoursePage = lazy(() => import('./pages/LessonCoursePage'));
@@ -272,6 +274,7 @@ function App() {
             <Route path="/guide/:guide" element={<GuidePage />} />
             <Route path="/aulas" element={<LessonsPage />} />
             <Route path={personalizedPath} element={<PersonalizedPage />} />
+            <Route path={webExamPath} element={<WebExamPage />} />
             <Route path={developmentPath} element={<DevelopmentPage />} />
             <Route path="/estudando" element={<StudyingPage />} />
             <Route path="/aulas/o-que-estudar" element={<StudyRecommenderPage />} />

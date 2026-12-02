@@ -2674,6 +2674,7 @@
 /* Entry path panel & prerequisite banner */
 .entry-path-panel,
 .lesson-prereq-banner {
+  scroll-margin-top: calc(var(--site-header) + 24px);
   margin: 18px 0 22px;
   padding: 16px 18px;
   border-radius: 16px;

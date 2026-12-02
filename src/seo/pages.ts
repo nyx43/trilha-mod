@@ -6,6 +6,7 @@ import { reservationsPracticeUrl } from '../lessons/persistencePilot';
 import type { RoadmapCatalog } from '../learning/types';
 import { diagnosticoWebSlug, percursos } from '../percurso/apiReactTailwind';
 import { siteUrl } from '../config/site';
+import { webExamPath, webExamTitle } from '../simuladoWeb/route';
 
 export { siteUrl };
 export const cardSize = { width: 1200, height: 630 };
@@ -253,6 +254,13 @@ export function socialPages(catalogs: RoadmapCatalog[], posts: BlogPost[]): Soci
       'Aulas e matérias do seu percurso pessoal no Trilha Mod.',
       'Estudo pessoal',
       [],
+    ),
+    studyPage(
+      webExamPath,
+      webExamTitle,
+      'Pratique com questões de Desenvolvimento Web baseadas no Kahoot e nos slides e confira o gabarito comentado.',
+      'Revisão para a prova',
+      ['Múltipla escolha', 'Gabarito comentado'],
     ),
     studyPage(
       developmentPath,

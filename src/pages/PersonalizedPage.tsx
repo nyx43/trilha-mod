@@ -7,6 +7,7 @@ import {
   personalizedSemesterId,
   personalizedTailwindId,
 } from '../lessons/personalized';
+import { webExamPath, webExamTitle } from '../simuladoWeb/route';
 import '../components/Guide/guide.css';
 import '../components/Lesson/lesson.css';
 
@@ -17,6 +18,13 @@ const entries = [
     summary: 'Revise Node e Express, React, integração com API e Tailwind para preparar a entrega.',
     action: 'Abrir Percurso Web',
     url: '/percurso/api-react-tailwind',
+  },
+  {
+    id: 'simulado-desenvolvimento-web',
+    title: webExamTitle,
+    summary: 'Responda às questões baseadas no Kahoot e nos slides e confira o gabarito comentado.',
+    action: 'Fazer o simulado',
+    url: webExamPath,
   },
   {
     id: personalizedTailwindId,

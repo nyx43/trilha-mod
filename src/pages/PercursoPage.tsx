@@ -27,6 +27,7 @@ import {
 import { LessonContext } from '../components/Lesson/context';
 import { activityKey, findLesson, lessonUrl } from '../lessons';
 import { personalizedPath } from '../lessons/personalized';
+import { webExamPath, webExamReviewId } from '../simuladoWeb/route';
 import { NarrationProvider } from '../narration/controller';
 import { NarrationBlockButton, NarrationPlayer } from '../narration/NarrationPlayer';
 import { isTutorEnabled, OFFLINE_APP_BUILD } from '../runtime/mode';
@@ -62,9 +63,17 @@ const LazyLessonTutor = OFFLINE_APP_BUILD
   ? null
   : lazy(() => import('../tutor/LessonTutor').then((m) => ({ default: m.LessonTutor })));
 
-function PercursoLessonLinks({ title, links }: { title: string; links: PercursoLessonLink[] }) {
+function PercursoLessonLinks({
+  id,
+  title,
+  links,
+}: {
+  id?: string;
+  title: string;
+  links: PercursoLessonLink[];
+}) {
   return (
-    <nav className="lesson-prereq-banner" aria-label={title}>
+    <nav id={id} className="lesson-prereq-banner" aria-label={title}>
       <h2>{title}</h2>
       <ul className="guide-list">
         {links.map(({ label, lessonId, sectionId, courseId }) => (
@@ -161,11 +170,20 @@ function PercursoOverview({ percurso }: { percurso: Percurso }) {
           <Link className="lesson-button-quiet" to={`/percurso/${percurso.id}/missao-final`}>
             <PiFlagCheckered aria-hidden="true" /> Ir direto para a missão final
           </Link>
+          {percurso.id === 'api-react-tailwind' && (
+            <Link className="lesson-button-quiet" to={webExamPath}>
+              Fazer o simulado <PiArrowRight aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </header>
 
       {percurso.id === 'api-react-tailwind' && (
-        <PercursoLessonLinks title="Revisão para a prova" links={webExamLinks} />
+        <PercursoLessonLinks
+          id={webExamReviewId}
+          title="Revisão para a prova"
+          links={webExamLinks}
+        />
       )}
       <section aria-labelledby="percurso-etapas-title">
         <h2 id="percurso-etapas-title" className="lessons-modules-title">
