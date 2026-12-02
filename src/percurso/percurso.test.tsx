@@ -2,8 +2,9 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { reviewStoreKey } from '../lessons/progress';
 import { studyInterfaceKey } from '../learning/useStudyInterface';
+import { findLesson, lessonPlace } from '../lessons';
 import PercursoPage from '../pages/PercursoPage';
-import { apiReactTailwindPercurso } from './apiReactTailwind';
+import { apiReactTailwindPercurso, webExamLinks } from './apiReactTailwind';
 import { percursoStoreKey } from './progress';
 
 function renderPercurso(path: string) {
@@ -88,11 +89,43 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     expect(within(list).getByRole('link', { name: /Missão final/ })).toBeInTheDocument();
   });
 
+  it('aponta a revisão da prova para seções das trilhas individuais de 26.2', async () => {
+    renderPercurso('/percurso/api-react-tailwind');
+    const revisao = within(screen.getByRole('navigation', { name: 'Revisão para a prova' }));
+    for (const link of webExamLinks) {
+      const lesson = findLesson(link.lessonId);
+      expect(lessonPlace(link.lessonId, link.courseId)?.course.id).toBe(`es-26-2-${link.lessonId}`);
+      expect((await lesson?.load())?.content.sections.some(({ id }) => id === link.sectionId)).toBe(
+        true,
+      );
+      expect(revisao.getByRole('link', { name: link.label })).toHaveAttribute(
+        'href',
+        `/aula/${link.lessonId}?trilha=es-26-2-${link.lessonId}#${link.sectionId}`,
+      );
+    }
+  });
+
+  async function entrarNaBuscaReact() {
+    await screen.findByRole('heading', { name: /Antes da busca/ });
+    fireEvent.click(
+      screen.getByRole('button', { name: /Continuar: Buscar dados quando a tela abre/ }),
+    );
+    await screen.findByRole('heading', { name: /Buscar dados quando a tela abre/ });
+  }
+
   it('carrega somente as seções de requisições no React e registra conclusão da etapa', async () => {
     renderPercurso('/percurso/api-react-tailwind/requisicoes-react');
-    expect(
-      await screen.findByRole('heading', { name: /Buscar dados quando a tela abre/ }),
-    ).toBeInTheDocument();
+    await screen.findByRole('heading', { name: /Antes da busca/ });
+    const preparo = within(screen.getByRole('navigation', { name: 'Antes de praticar React' }));
+    expect(preparo.getByRole('link', { name: 'Promises no JavaScript' })).toHaveAttribute(
+      'href',
+      '/aula/js-assincrono-e-apis?trilha=frontend#promises',
+    );
+    expect(preparo.getByRole('link', { name: 'Limpeza de um efeito' })).toHaveAttribute(
+      'href',
+      '/aula/react-effects-e-refs?trilha=react#limpeza',
+    );
+    expect(screen.queryByRole('heading', { name: /Buscar dados quando a tela abre/ })).toBeNull();
     expect(
       screen.queryByRole('heading', { name: /Rotas com React Router/ }),
     ).not.toBeInTheDocument();
@@ -102,10 +135,11 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     expect(screen.queryByRole('heading', { name: 'Fechamento' })).not.toBeInTheDocument();
     expect(screen.getByText('0% da etapa')).toBeInTheDocument();
 
+    await entrarNaBuscaReact();
     fireEvent.click(screen.getByRole('button', { name: /Continuar: Respostas fora de ordem/ }));
     expect(screen.getByRole('heading', { name: /Respostas fora de ordem/ })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /Buscar dados quando a tela abre/ })).toBeNull();
-    expect(screen.getByText('25% da etapa')).toBeInTheDocument();
+    expect(screen.getByText('40% da etapa')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Mostrar todas as seções' }));
     expect(screen.getByRole('heading', { name: /Respostas fora de ordem/ })).toBeInTheDocument();
@@ -114,7 +148,7 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     ).toBeInTheDocument();
     fireEvent.click(within(toc).getByRole('link', { name: 'Fechamento' }));
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Fechamento' })).toHaveFocus());
-    expect(screen.getByText('25% da etapa')).toBeInTheDocument();
+    expect(screen.getByText('40% da etapa')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Concluir etapa' }));
     const storedPercurso = JSON.parse(localStorage.getItem(percursoStoreKey) || '{}');
@@ -132,12 +166,12 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     const path = '/percurso/api-react-tailwind/requisicoes-react';
     const firstView = renderPercurso(path);
 
-    await screen.findByRole('heading', { name: /Buscar dados quando a tela abre/ });
+    await entrarNaBuscaReact();
     fireEvent.click(screen.getByRole('button', { name: /Continuar: Respostas fora de ordem/ }));
-    expect(screen.getByText('25% da etapa')).toBeInTheDocument();
+    expect(screen.getByText('40% da etapa')).toBeInTheDocument();
     expect(JSON.parse(localStorage.getItem(percursoStoreKey) || '{}')).toMatchObject({
       completed: oldRecord.completed,
-      reached: { 'api-react-tailwind': { 'requisicoes-react': 1 } },
+      reached: { 'api-react-tailwind': { 'requisicoes-react': 2 } },
     });
     firstView.unmount();
 
@@ -145,11 +179,11 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     expect(
       await screen.findByRole('heading', { name: /Respostas fora de ordem/ }),
     ).toBeInTheDocument();
-    expect(screen.getByText('25% da etapa')).toBeInTheDocument();
+    expect(screen.getByText('40% da etapa')).toBeInTheDocument();
     fireEvent.click(
       screen.getByRole('button', { name: /Continuar: Quando usar uma biblioteca de dados/ }),
     );
-    expect(screen.getByText('50% da etapa')).toBeInTheDocument();
+    expect(screen.getByText('60% da etapa')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Ir para o fechamento' }));
     fireEvent.click(screen.getByRole('button', { name: 'Concluir etapa' }));
     expect(
@@ -165,7 +199,7 @@ describe('Percurso curto API Node, React e Tailwind', () => {
   it('permite mostrar todas as seções e abrir uma seção diretamente sem salvar avanço', async () => {
     const path = '/percurso/api-react-tailwind/requisicoes-react';
     const firstView = renderPercurso(path);
-    await screen.findByRole('heading', { name: /Buscar dados quando a tela abre/ });
+    await screen.findByRole('heading', { name: /Antes da busca/ });
     fireEvent.click(screen.getByRole('button', { name: 'Mostrar todas as seções' }));
     expect(
       screen.getByRole('heading', { name: /Quando usar uma biblioteca de dados/ }),
@@ -183,7 +217,7 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     directView.unmount();
 
     renderPercurso(path);
-    await screen.findByRole('heading', { name: /Buscar dados quando a tela abre/ });
+    await screen.findByRole('heading', { name: /Antes da busca/ });
     expect(
       screen.queryByRole('heading', { name: /Quando usar uma biblioteca de dados/ }),
     ).not.toBeInTheDocument();
@@ -192,7 +226,7 @@ describe('Percurso curto API Node, React e Tailwind', () => {
 
   it('guarda o avanço separadamente para cada etapa', async () => {
     const react = renderPercurso('/percurso/api-react-tailwind/requisicoes-react');
-    await screen.findByRole('heading', { name: /Buscar dados quando a tela abre/ });
+    await entrarNaBuscaReact();
     fireEvent.click(screen.getByRole('button', { name: /Continuar: Respostas fora de ordem/ }));
     react.unmount();
 
@@ -203,7 +237,21 @@ describe('Percurso curto API Node, React e Tailwind', () => {
 
     renderPercurso('/percurso/api-react-tailwind/requisicoes-react');
     await screen.findByRole('heading', { name: /Respostas fora de ordem/ });
-    expect(screen.getByText('25% da etapa')).toBeInTheDocument();
+    expect(screen.getByText('40% da etapa')).toBeInTheDocument();
+  });
+
+  it('mantém a seção salva por índice antes de inserir a preparação', async () => {
+    localStorage.setItem(
+      percursoStoreKey,
+      JSON.stringify({
+        schemaVersion: 1,
+        completed: {},
+        reached: { 'api-react-tailwind': { 'requisicoes-react': 1 } },
+      }),
+    );
+    renderPercurso('/percurso/api-react-tailwind/requisicoes-react');
+    await screen.findByRole('heading', { name: /Respostas fora de ordem/ });
+    expect(screen.getByText('40% da etapa')).toBeInTheDocument();
   });
 
   it('apresenta a aula Tailwind na prática com pergunta inicial, feedback, cartões e missão', async () => {

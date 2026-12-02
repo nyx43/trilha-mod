@@ -13,7 +13,7 @@ ${corpo}
 }`;
 
 export const content: LessonContent = {
-  revision: 3,
+  revision: 4,
   hook: 'Num projeto React com Vite, ficar pulando entre o componente JSX e arquivos CSS cheios de nomes inventados atrasa cada ajuste de margem, botão ou coluna no celular. Com Tailwind CSS, você descreve espaçamento, layout responsivo e foco acessível direto no `className` usando classes utilitárias pequenas e previsíveis. Nesta aula você vai construir e revisar um **Painel de Oficinas da Semana** para dominar utilitários, foco por teclado e mobile-first.',
   sections: [
     {
@@ -367,7 +367,7 @@ export const content: LessonContent = {
           type: 'callout',
           tone: 'note',
           title: 'Como funciona este playground (e a diferença para o projeto real)',
-          text: 'Esta prévia no navegador executa React 18 em um iframe isolado com CSS comum já escrito — ela **não** roda o compilador do Tailwind CSS v4. No exercício abaixo, você pratica composição mobile-first e acessibilidade com utilitários CSS equivalentes (`.u-grid`, `.u-cols-1`, `.sm-cols-2`, `.u-alvo`, `.u-foco`). Quando clicar em **Verificar objetivos**, o Trilha testa sua interface em `320px`, `360px`, `639px`, `640px` e `800px` e lê as regras reais de `:focus-visible`. No computador, a seção logo abaixo mostra o setup oficial real com **Node.js 20+**, **Vite 6**, **React** e **Tailwind CSS v4 (`@tailwindcss/vite`)**.',
+          text: 'Esta prévia usa React 18 e utilitários escritos em CSS comum, como `.u-grid` e `.u-foco`. Use **Verificar objetivos** para conferir a grade perto do breakpoint e o contorno que aparece quando o botão recebe foco. Depois, teste com `Tab` na prévia. O roteiro seguinte usa o Tailwind CSS v4 com o plugin do Vite.',
         },
         {
           type: 'playground',
@@ -376,7 +376,7 @@ export const content: LessonContent = {
           framework: 'react',
           resizable: true,
           height: 310,
-          task: 'O painel começa quebrado: usa `grade-fixa` (duas colunas fixas de `280px` que estouram no celular) e `btn-sem-foco` (botão pequeno que apagou o contorno de foco). No JSX, troque `grade-fixa` por `u-grid u-cols-1 sm-cols-2` e troque `btn-sem-foco` por `btn u-alvo u-foco`. Depois arraste a largura da prévia de `320px` até `800px` para conferir.',
+          task: 'Troque `grade-fixa` por `u-grid u-cols-1 sm-cols-2` e `btn-sem-foco` por `btn u-alvo u-foco`. Confira a grade entre 320 e 800 px. Use Tab para conferir um contorno de pelo menos 2 px, com contraste de 3:1 em relação ao fundo. Use Enter ou Espaço para conferir a inscrição pelo teclado.',
           html: '<div id="root"></div>',
           css: `*, *::before, *::after { box-sizing: border-box; }
 body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #0f172a; }
@@ -479,41 +479,62 @@ return true;`),
             },
             {
               label:
-                'Os botões têm foco visível real no CSS (`outline` nítido em `:focus-visible`), altura mínima de toque (`44px`) e alternam para **Inscrito** ao clicar',
+                'Os botões têm contorno de foco contrastante, altura mínima de 44 px e alternam para **Inscrito**',
               test: verificar(`const botoes = [...document.querySelectorAll('button')];
 if (!botoes.length) return false;
-function focoVisivelNoCss(el) {
-  let estado = null;
-  for (const sheet of document.styleSheets) {
-    let rules;
-    try { rules = sheet.cssRules; } catch { continue; }
-    for (const rule of rules || []) {
-      if (!rule.selectorText) continue;
-      for (const sel of rule.selectorText.split(',')) {
-        if (!/:focus(?:-visible)?\\b/.test(sel)) continue;
-        const base = sel.replace(/:focus-visible\\b/g, '').replace(/:focus\\b/g, '').trim() || '*';
-        try { if (!el.matches(base)) continue; } catch { continue; }
-        const ow = parseFloat(rule.style.outlineWidth || '0');
-        const os = rule.style.outlineStyle;
-        const bs = rule.style.boxShadow;
-        if (os && os !== 'none' && ((!Number.isNaN(ow) && ow >= 2) || /solid|auto|dashed|dotted/i.test(os))) {
-          estado = true;
-        } else if (bs && bs !== 'none') {
-          estado = true;
-        } else if (os === 'none' || rule.style.outline === 'none') {
-          estado = false;
-        }
-      }
-    }
+const pixel = document.createElement('canvas');
+pixel.width = pixel.height = 1;
+const pincel = pixel.getContext('2d', { willReadFrequently: true });
+if (!pincel) return false;
+
+function pintar(cor) {
+  pincel.fillStyle = cor;
+  pincel.fillRect(0, 0, 1, 1);
+}
+
+function luminancia() {
+  const rgb = pincel.getImageData(0, 0, 1, 1).data;
+  return [0.2126, 0.7152, 0.0722].reduce((soma, peso, i) => {
+    const canal = rgb[i] / 255;
+    return soma + peso * (canal <= 0.04045 ? canal / 12.92 : ((canal + 0.055) / 1.055) ** 2.4);
+  }, 0);
+}
+
+function medirContorno(botao) {
+  const estilo = getComputedStyle(botao);
+  if (estilo.outlineStyle === 'none' || parseFloat(estilo.outlineWidth) < 2 ||
+      estilo.visibility !== 'visible' || Number(estilo.opacity) === 0) return false;
+  const fundos = [];
+  const inicio = parseFloat(estilo.outlineOffset) < 0 ? botao : botao.parentElement;
+  for (let el = inicio; el; el = el.parentElement) {
+    const fundo = getComputedStyle(el);
+    if (Number(fundo.opacity) === 0) return false;
+    fundos.unshift(fundo.backgroundColor);
   }
-  return estado === true;
+  pintar('#fff');
+  fundos.forEach(pintar);
+  const fundo = luminancia();
+  pintar(estilo.outlineColor);
+  const contorno = luminancia();
+  return (Math.max(fundo, contorno) + 0.05) / (Math.min(fundo, contorno) + 0.05) >= 3;
+}
+
+function estiloDoContorno(botao) {
+  const { outlineStyle, outlineWidth, outlineColor, outlineOffset } = getComputedStyle(botao);
+  return [outlineStyle, outlineWidth, outlineColor, outlineOffset].join(' ');
+}
+
+function focoTemContraste(botao) {
+  botao.blur();
+  const antes = estiloDoContorno(botao);
+  botao.focus({ preventScroll: true, focusVisible: true });
+  const destacou = document.activeElement === botao && estiloDoContorno(botao) !== antes && medirContorno(botao);
+  botao.blur();
+  return destacou;
 }
 const acessiveis = botoes.every((b) =>
-  !b.classList.contains('btn-sem-foco') &&
-  b.classList.contains('u-foco') &&
-  b.classList.contains('u-alvo') &&
   b.getBoundingClientRect().height >= 44 &&
-  focoVisivelNoCss(b),
+  focoTemContraste(b),
 );
 if (!acessiveis) return false;
 botoes[0].click();
@@ -570,15 +591,12 @@ ReactDOM.createRoot(document.getElementById('root')).render(<PainelOficinas />);
           type: 'terminal',
           activityId: 'pratica-no-playground-e-vite:2',
           title: 'Prática real: ligando o Tailwind v4 num projeto React + Vite',
-          task: 'Pré-requisitos locais: Node.js 20+ (com npm 10+), Vite 6 e React 18+. Execute estes comandos para criar o projeto e instalar o Tailwind CSS v4 com `@tailwindcss/vite` (sem `tailwind.config.js` manual).',
+          task: 'Confira a versão do Node com `node -v` e siga o requisito informado pelo instalador do Vite. Crie o projeto React e instale o Tailwind CSS v4 com `@tailwindcss/vite`. Este terminal simula a saída. Versão, porta e contagem de pacotes podem variar no seu computador.',
           prompt: '~$',
           steps: [
             {
               goal: 'Crie o projeto React com Vite chamado `painel-oficinas`.',
-              command: [
-                'npm create vite@latest painel-oficinas -- --template react',
-                'npm create vite@latest painel-oficinas --template react',
-              ],
+              command: 'npm create vite@latest painel-oficinas -- --template react',
               output: `Scaffolding project in /home/voce/painel-oficinas...
 
 Done. Now run:
@@ -591,23 +609,23 @@ Done. Now run:
             {
               goal: 'Entre na pasta e instale as dependências iniciais.',
               command: ['cd painel-oficinas && npm install'],
-              output: 'added 154 packages in 4s',
+              output: 'Dependências iniciais instaladas.',
               hint: 'Escreva `cd painel-oficinas && npm install`.',
               prompt: '~/painel-oficinas$',
             },
             {
               goal: 'Instale o Tailwind CSS e o plugin do Vite.',
               command: [
-                'npm install tailwindcss @tailwindcss/vite',
-                'npm i tailwindcss @tailwindcss/vite',
+                'npm install tailwindcss@4 @tailwindcss/vite@4',
+                'npm i tailwindcss@4 @tailwindcss/vite@4',
               ],
-              output: 'added 12 packages in 2s',
-              hint: 'Use `npm install tailwindcss @tailwindcss/vite`.',
+              output: 'Tailwind CSS v4 e plugin do Vite instalados.',
+              hint: 'Use `npm install tailwindcss@4 @tailwindcss/vite@4`.',
             },
             {
               goal: 'Depois de configurar `vite.config.js` e `src/index.css` (abaixo), suba o Vite.',
               command: ['npm run dev'],
-              output: `  VITE v6.3.5  ready in 380 ms
+              output: `Servidor de desenvolvimento pronto.
 
   ➜  Local:   http://localhost:5173/`,
               hint: 'Rode `npm run dev`.',
@@ -694,7 +712,7 @@ export default function App() {
     'Nunca use `outline-none` sem alternativa: prefira `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600` (que permanece visível em `forced-colors`) e mantenha área de toque mínima (`min-h-[44px]`).',
     'Tailwind é mobile-first: classes sem prefixo valem no celular, e `sm:`, `md:` e `lg:` ampliam o layout em telas maiores.',
     'Para evitar rolagem horizontal no celular, use `w-full`/`max-w-*`, `min-w-0` e comece grades com `grid-cols-1`.',
-    'No React + Vite 6, o setup oficial do Tailwind v4 usa `@tailwindcss/vite` no `vite.config.js` e `@import "tailwindcss";` em `src/index.css` (requer Node 20+).',
+    'No React com Vite, o Tailwind v4 usa `@tailwindcss/vite` no `vite.config.js` e `@import "tailwindcss";` em `src/index.css`. Confira a versão de Node exigida pelo Vite instalado.',
   ],
   cards: [
     {
@@ -731,9 +749,9 @@ export default function App() {
   ],
   mission: {
     title: 'Monte o Painel de Oficinas real com React + Vite + Tailwind',
-    text: 'Tire o exercício do playground e rode o Tailwind v4 de verdade no seu computador (Node 20+, Vite 6) antes de partir para a entrega da faculdade.',
+    text: 'Tire o exercício do playground e rode o Tailwind v4 no seu computador. Use uma versão do Node compatível com o Vite instalado.',
     steps: [
-      'Crie um projeto React com Vite (`npm create vite@latest painel-oficinas -- --template react`) e instale `tailwindcss` e `@tailwindcss/vite`',
+      'Crie um projeto React com Vite (`npm create vite@latest painel-oficinas -- --template react`) e instale `tailwindcss@4` e `@tailwindcss/vite@4`',
       'Ative o plugin em `vite.config.js` e coloque `@import "tailwindcss";` em `src/index.css`',
       'Implemente o Painel de Oficinas com `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`, botões com `min-h-[44px]` e foco com `focus-visible:outline-2 focus-visible:outline-offset-2`',
       'Teste no navegador com `Tab` (foco visível em todos os botões, inclusive em alto contraste) e no modo dispositivo em `360px` (sem rolagem horizontal)',

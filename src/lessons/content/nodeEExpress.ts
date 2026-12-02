@@ -1,7 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  revision: 2,
+  revision: 3,
   hook: 'Até aqui, todo o seu JavaScript rodou dentro do navegador, numa aba que some quando a pessoa fecha. Mas a lista de despesas, o login e o carrinho precisam morar em algum lugar que fique ligado o tempo todo e atenda muita gente ao mesmo tempo. Com Node.js e Express você usa a mesma linguagem para escrever esse outro lado: o servidor que recebe pedidos e devolve respostas. É o primeiro passo para dizer em uma entrevista “eu fiz o front e a API”.',
   sections: [
     {
@@ -354,7 +354,7 @@ const despesas = [
       blocks: [
         {
           type: 'text',
-          text: 'Uma API de verdade precisa de mais do que a lista. Na aula de API REST você viu recursos, métodos e status. Agora você escreve isso em código. Três lugares guardam informação do pedido: `req.params` (pedaços variáveis do caminho, como o `2` em `/despesas/2`), `req.query` (o que vem depois do `?`) e `req.body` (o corpo, num POST).',
+          text: 'Uma API de verdade precisa de mais do que a lista. Três lugares guardam informação do pedido: `req.params` (pedaços variáveis do caminho, como o `2` em `/despesas/2`), `req.query` (o que vem depois do `?`) e `req.body` (o corpo, no POST). Para a despesa, `Number.isFinite(valor)` aceita um número finito como `37.9` e rejeita texto, `NaN` e infinito. O teste `valor <= 0` recusa zero e negativos.',
         },
         {
           type: 'code',
@@ -374,7 +374,7 @@ app.post('/despesas', (req, res) => {
   if (typeof descricao !== 'string' || descricao.trim() === '') {
     return res.status(400).json({ erro: 'Informe a descrição' });
   }
-  if (typeof valor !== 'number' || valor <= 0) {
+  if (!Number.isFinite(valor) || valor <= 0) {
     return res.status(400).json({ erro: 'O valor deve ser maior que zero' });
   }
   const nova = { id: despesas.length + 1, descricao: descricao.trim(), valor };
@@ -765,7 +765,7 @@ app.use((erro, req, res, next) => {
           type: 'playground',
           activityId: 'mini-roteador:1',
           title: 'O tratador da API de despesas',
-          task: "Complete a função `tratar(req)`. Ela recebe `{ method, path, body }` e devolve `{ status, body }`. Faça `GET /despesas/2` devolver a despesa (ou 404 com `{ erro: 'Despesa não encontrada' }` se não existir) e `POST /despesas` validar `descricao` e `valor`, respondendo 400 com `erro` quando algo estiver errado e 201 com a despesa criada quando estiver certo. Veja os resultados no console.",
+          task: 'Complete a função `tratar(req)`. Ela recebe `{ method, path, body }` e devolve `{ status, body }`. Use GET para consultar pelo ID, com 404 quando a despesa não existir. No POST, valide a descrição e aceite somente valor numérico, finito e maior que zero. Devolva 400 com `erro` se for inválido. Se for válido, grave a descrição e o valor enviado com um ID novo e devolva 201. Consulte depois pelo ID para conferir o registro.',
           height: 200,
           html: '<p>Abra o console para ver as respostas da função <code>tratar</code>.</p>',
           css: 'body { font-family: system-ui, sans-serif; padding: 16px; color: #334155; }',
@@ -786,7 +786,7 @@ function tratar(req) {
   //    achou: 200 com a despesa | não achou: 404 { erro: 'Despesa não encontrada' }
 
   // 2. POST /despesas
-  //    descricao precisa ser texto não vazio; valor, número maior que zero
+  //    descricao precisa ser texto não vazio e valor, número finito maior que zero
   //    inválido: 400 { erro: '...' } | válido: 201 com a nova despesa (id novo)
 
   return { status: 404, body: { erro: 'Rota não encontrada' } };
@@ -817,26 +817,47 @@ try {
 }`,
             },
             {
-              label: 'POST com valor negativo ou sem descrição devolve 400 com `erro`',
+              label: 'POST com dados inválidos devolve 400 e mantém a lista',
               test: `if (typeof tratar !== 'function') return false;
 try {
-  const a = tratar({ method: 'POST', path: '/despesas', body: { descricao: 'Pix da luz', valor: -5 } });
-  const b = tratar({ method: 'POST', path: '/despesas', body: { valor: 50 } });
-  const c = tratar({ method: 'POST', path: '/despesas', body: { descricao: '   ', valor: 10 } });
-  return [a, b, c].every((r) => r?.status === 400 && typeof r?.body?.erro === 'string' && r.body.erro.length > 0);
+  const antes = JSON.stringify(tratar({ method: 'GET', path: '/despesas' }).body);
+  const invalidos = [
+    { valor: 50 }, { descricao: '   ', valor: 10 },
+    ...[-5, 0, '25', NaN, Infinity].map((valor) => ({ descricao: 'Pix da luz', valor })),
+  ];
+  const rejeitados = invalidos.every((body) => {
+    const r = tratar({ method: 'POST', path: '/despesas', body });
+    return r?.status === 400 && typeof r.body?.erro === 'string' && r.body.erro.trim().length > 0;
+  });
+  return rejeitados && JSON.stringify(tratar({ method: 'GET', path: '/despesas' }).body) === antes;
 } catch (e) {
   return false;
 }`,
             },
             {
-              label: 'POST válido devolve 201 com a despesa nova, que passa a aparecer na lista',
+              label:
+                'POST devolve 201 e preserva os valores enviados na lista e na consulta por ID',
               test: `if (typeof tratar !== 'function') return false;
 try {
-  const r = tratar({ method: 'POST', path: '/despesas', body: { descricao: 'Farmácia', valor: 37.9 } });
-  if (r?.status !== 201 || r?.body?.descricao !== 'Farmácia' || typeof r?.body?.id !== 'number') return false;
-  if (r.body.id === 1 || r.body.id === 2) return false;
-  const lista = tratar({ method: 'GET', path: '/despesas' });
-  return Array.isArray(lista?.body) && lista.body.some((d) => d.descricao === 'Farmácia' && d.id === r.body.id);
+  const antes = tratar({ method: 'GET', path: '/despesas' }).body;
+  if (!Array.isArray(antes)) return false;
+  const ids = new Set(antes.map((despesa) => despesa.id));
+  const enviados = [{ descricao: 'Farmácia', valor: 37.9 }, { descricao: 'Passagem', valor: 8.5 }];
+  const criados = [];
+  for (const body of enviados) {
+    const r = tratar({ method: 'POST', path: '/despesas', body });
+    const id = r?.body?.id;
+    if (r?.status !== 201 || !Number.isFinite(id) || ids.has(id) ||
+        r.body.descricao !== body.descricao || r.body.valor !== body.valor) return false;
+    ids.add(id);
+    criados.push({ id, ...body });
+  }
+  const lista = tratar({ method: 'GET', path: '/despesas' }).body;
+  return Array.isArray(lista) && criados.every((esperado) => {
+    const r = tratar({ method: 'GET', path: '/despesas/' + esperado.id });
+    const igual = (d) => d?.id === esperado.id && d.descricao === esperado.descricao && d.valor === esperado.valor;
+    return r?.status === 200 && igual(r.body) && lista.some(igual);
+  });
 } catch (e) {
   return false;
 }`,
@@ -867,7 +888,7 @@ function tratar(req) {
     if (typeof descricao !== 'string' || descricao.trim() === '') {
       return { status: 400, body: { erro: 'Informe a descrição' } };
     }
-    if (typeof valor !== 'number' || valor <= 0) {
+    if (!Number.isFinite(valor) || valor <= 0) {
       return { status: 400, body: { erro: 'O valor deve ser maior que zero' } };
     }
     const maiorId = Math.max(0, ...despesas.map((d) => d.id));

@@ -25,7 +25,7 @@ import {
   useLessonSection,
 } from '../components/Lesson/LessonSectionNavigation';
 import { LessonContext } from '../components/Lesson/context';
-import { activityKey, findLesson } from '../lessons';
+import { activityKey, findLesson, lessonUrl } from '../lessons';
 import { personalizedPath } from '../lessons/personalized';
 import { NarrationProvider } from '../narration/controller';
 import { NarrationBlockButton, NarrationPlayer } from '../narration/NarrationPlayer';
@@ -43,9 +43,11 @@ import {
   missionGithubChecklist,
   missionTasks,
   Percurso,
+  PercursoLessonLink,
   PercursoLessonStage,
   PercursoStage,
   superheroesContractSnippet,
+  webExamLinks,
 } from '../percurso/apiReactTailwind';
 import {
   advanceStage,
@@ -59,6 +61,26 @@ import '../components/Lesson/lesson.css';
 const LazyLessonTutor = OFFLINE_APP_BUILD
   ? null
   : lazy(() => import('../tutor/LessonTutor').then((m) => ({ default: m.LessonTutor })));
+
+function PercursoLessonLinks({ title, links }: { title: string; links: PercursoLessonLink[] }) {
+  return (
+    <nav className="lesson-prereq-banner" aria-label={title}>
+      <h2>{title}</h2>
+      <ul className="guide-list">
+        {links.map(({ label, lessonId, sectionId, courseId }) => (
+          <li key={`${lessonId}#${sectionId}`}>
+            <Link
+              className="lesson-trail-link"
+              to={`${lessonUrl(lessonId, courseId)}#${sectionId}`}
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 function PercursoOverview({ percurso }: { percurso: Percurso }) {
   const percursoStore = usePercursoStore();
@@ -142,6 +164,9 @@ function PercursoOverview({ percurso }: { percurso: Percurso }) {
         </div>
       </header>
 
+      {percurso.id === 'api-react-tailwind' && (
+        <PercursoLessonLinks title="Revisão para a prova" links={webExamLinks} />
+      )}
       <section aria-labelledby="percurso-etapas-title">
         <h2 id="percurso-etapas-title" className="lessons-modules-title">
           Etapas do percurso
@@ -381,6 +406,12 @@ function PercursoLessonStageView({
                 Abrir aula completa avulsa <PiArrowUpRight aria-hidden="true" />
               </Link>
             </div>
+            {stage.preparationLinks && (
+              <PercursoLessonLinks title="Antes de praticar React" links={stage.preparationLinks} />
+            )}
+            {stage.examLinks && (
+              <PercursoLessonLinks title="Revisão para a prova" links={stage.examLinks} />
+            )}
           </header>
 
           <div className="guide-layout">

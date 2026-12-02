@@ -2,6 +2,7 @@ import { spawnSync } from 'child_process';
 import { mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
+import { createContext, runInContext } from 'node:vm';
 import { loadSql, runSql } from '../components/Lesson/sqlRunner';
 import { lessons } from '.';
 import { LessonBlock } from './types';
@@ -9,6 +10,35 @@ import { LessonBlock } from './types';
 type Runnable = Extract<LessonBlock, { type: 'sql' | 'python' }>;
 
 const blocks: Array<[string, Runnable]> = [];
+
+it('exige que o mini-roteador preserve os valores enviados em POST', async () => {
+  const lesson = lessons.find(({ id }) => id === 'node-e-express');
+  const content = (await lesson?.load())?.content;
+  const task = content?.sections
+    .flatMap(({ blocks }) => blocks)
+    .find((block) => block.activityId === 'mini-roteador:1');
+  if (task?.type !== 'playground' || !task.solution?.js || !task.js || !task.checks) {
+    throw new Error('Mini-roteador ausente no catálogo');
+  }
+  const checks = task.checks;
+  function avaliar(script: string) {
+    const contexto = createContext({ console: { log: () => undefined } });
+    runInContext(script, contexto, { timeout: 500 });
+    return checks.map(({ test }) =>
+      runInContext(`(() => {${test}})()`, contexto, { timeout: 500 }),
+    );
+  }
+
+  const gabarito = task.solution.js;
+  const trocaValor = gabarito.replace(
+    'descricao: descricao.trim(), valor }',
+    'descricao: descricao.trim(), valor: 1 }',
+  );
+  expect(trocaValor).not.toBe(gabarito);
+  expect(avaliar(gabarito)).toEqual([true, true, true, true]);
+  expect(avaliar(trocaValor)).toEqual([true, true, true, false]);
+  expect(avaliar(task.js)).toEqual([false, false, false, false]);
+});
 
 beforeAll(async () => {
   for (const lesson of lessons) {

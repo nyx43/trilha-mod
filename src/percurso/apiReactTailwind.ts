@@ -1,4 +1,77 @@
 import { LessonContent } from '../lessons/types';
+import { personalizedSemesterId } from '../lessons/personalized';
+
+export interface PercursoLessonLink {
+  label: string;
+  lessonId: string;
+  sectionId: string;
+  courseId: string;
+}
+
+const nodeExamLinks: PercursoLessonLink[] = [
+  {
+    label: 'Node e os comandos do npm',
+    lessonId: 'node-e-express',
+    sectionId: 'node-comandos-de-revisao',
+    courseId: personalizedSemesterId,
+  },
+  {
+    label: 'Controller, Service e Repository',
+    lessonId: 'node-e-express',
+    sectionId: 'controller-service-repository',
+    courseId: personalizedSemesterId,
+  },
+];
+
+const tailwindExamLinks: PercursoLessonLink[] = [
+  {
+    label: 'Tailwind: colunas, padding e breakpoints',
+    lessonId: 'tailwind-na-pratica',
+    sectionId: 'breakpoints-e-medidas-da-prova',
+    courseId: personalizedSemesterId,
+  },
+];
+
+export const webExamLinks: PercursoLessonLink[] = [
+  {
+    label: 'Filas: saldo, tempo e capacidade',
+    lessonId: 'web-mensageria-rabbitmq-e-eventos',
+    sectionId: 'contas-de-fila',
+    courseId: personalizedSemesterId,
+  },
+  {
+    label: 'FIFO e consumidores em paralelo',
+    lessonId: 'web-mensageria-rabbitmq-e-eventos',
+    sectionId: 'fifo-e-paralelismo',
+    courseId: personalizedSemesterId,
+  },
+  {
+    label: 'Confirmação de publicação e ACK',
+    lessonId: 'web-mensageria-rabbitmq-e-eventos',
+    sectionId: 'publicacao-e-ack',
+    courseId: personalizedSemesterId,
+  },
+  ...nodeExamLinks,
+  ...tailwindExamLinks,
+  {
+    label: 'CRUD e princípios REST',
+    lessonId: 'api-rest-e-contratos',
+    sectionId: 'crud-e-principios-rest',
+    courseId: personalizedSemesterId,
+  },
+  {
+    label: 'Monolito e microsserviços',
+    lessonId: 'web-django-arquitetura-e-depuracao',
+    sectionId: 'monolito-vs-microsservicos',
+    courseId: personalizedSemesterId,
+  },
+  {
+    label: 'Laboratório React + Django',
+    lessonId: 'web-django-arquitetura-e-depuracao',
+    sectionId: 'laboratorio-react-django-passo-a-passo',
+    courseId: personalizedSemesterId,
+  },
+];
 
 export interface PercursoLessonStage {
   kind: 'lesson';
@@ -10,6 +83,8 @@ export interface PercursoLessonStage {
   sectionIds: string[];
   focusNote: string;
   cardIds?: string[];
+  preparationLinks?: PercursoLessonLink[];
+  examLinks?: PercursoLessonLink[];
   load: () => Promise<{ content: LessonContent }>;
 }
 
@@ -59,6 +134,7 @@ export const apiReactTailwindPercurso: Percurso = {
       ],
       focusNote:
         'Observe com atenção o `express.json()`, o retorno de status `200`/`201`/`400` e o teste com `curl -i`: essa é a mesma estrutura que sustenta `GET /heroes` e `POST /heroes`.',
+      examLinks: nodeExamLinks,
       load: () => import('../lessons/content/nodeEExpress'),
     },
     {
@@ -67,11 +143,42 @@ export const apiReactTailwindPercurso: Percurso = {
       title: 'Requisições no React',
       summary:
         'Buscar dados ao abrir a tela com useEffect, tratar carregando, vazio e erro, e evitar respostas fora de ordem.',
-      minutes: 9,
+      minutes: 13,
       lessonId: 'react-rotas-e-requisicoes',
-      sectionIds: ['dados-no-efeito', 'corrida-e-cancelamento', 'bibliotecas-de-dados'],
+      sectionIds: [
+        'preparacao-para-requisicoes',
+        'dados-no-efeito',
+        'corrida-e-cancelamento',
+        'bibliotecas-de-dados',
+      ],
       focusNote:
-        'Aqui estão apenas as 3 seções de requisições da aula “Rotas e requisições”, deixando React Router de fora para manter o percurso curto.',
+        'Na primeira seção, acompanhe uma busca pequena. Depois use o mesmo raciocínio no exercício com dados, carregamento, erro e lista vazia.',
+      preparationLinks: [
+        {
+          label: 'Estado com useState',
+          lessonId: 'react-estado-e-eventos',
+          sectionId: 'variavel-nao-basta',
+          courseId: 'react',
+        },
+        {
+          label: 'Efeitos e dependências',
+          lessonId: 'react-effects-e-refs',
+          sectionId: 'dependencias',
+          courseId: 'react',
+        },
+        {
+          label: 'Limpeza de um efeito',
+          lessonId: 'react-effects-e-refs',
+          sectionId: 'limpeza',
+          courseId: 'react',
+        },
+        {
+          label: 'Promises no JavaScript',
+          lessonId: 'js-assincrono-e-apis',
+          sectionId: 'promises',
+          courseId: 'frontend',
+        },
+      ],
       cardIds: [
         'quatro-estados-react',
         'condicao-de-corrida',
@@ -116,6 +223,7 @@ export const apiReactTailwindPercurso: Percurso = {
       ],
       focusNote:
         'O exemplo da aula é um Painel de Oficinas (fora do tema de super-heróis) para você treinar utilitários, foco e mobile-first antes de aplicar na sua interface.',
+      examLinks: tailwindExamLinks,
       load: () => import('../lessons/content/tailwindNaPratica'),
     },
     {

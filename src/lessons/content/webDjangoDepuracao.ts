@@ -1,7 +1,129 @@
 import { LessonContent } from '../types';
 
+const catalogoComApi = (
+  consulta: string,
+  cadastro: string,
+  exclusao: string,
+) => `const { useEffect, useState } = React;
+const colecao = '/api/jogos/';
+const dadosDaApi = [
+  { id: 1, titulo: 'Celeste', genero: 'Plataforma', ano: 2018, disponivel: true },
+];
+let proximoId = 2;
+
+// API simulada deste laboratório. Os dados ficam aqui entre as requisições.
+const json = (dados, status = 200) => new Response(JSON.stringify(dados), { status });
+async function chamarApi(url, { method = 'GET', body } = {}) {
+  if (method === 'GET' && url === colecao) return json(dadosDaApi);
+  if (method === 'POST' && url === colecao) {
+    const dados = JSON.parse(body ?? '{}');
+    if (typeof dados.titulo !== 'string' || !dados.titulo.trim()) {
+      return json({ erro: 'Informe o título do jogo.' }, 400);
+    }
+    const jogo = { ...dados, id: proximoId++ };
+    dadosDaApi.push(jogo);
+    return json(jogo, 201);
+  }
+  const rota = url.match(/^\\/api\\/jogos\\/(\\d+)\\/$/);
+  if (method === 'DELETE' && rota) {
+    const id = Number(rota[1]);
+    if (id === 1) return json({ erro: 'Falha simulada ao excluir Celeste.' }, 500);
+    const indice = dadosDaApi.findIndex((jogo) => jogo.id === id);
+    if (indice === -1) return json({ erro: 'Jogo já excluído.' }, 404);
+    dadosDaApi.splice(indice, 1);
+    return new Response(null, { status: 204 });
+  }
+  return json({ erro: 'Rota não encontrada.' }, 404);
+}
+
+async function conferir(resposta) {
+  if (!resposta.ok) throw new Error((await resposta.json()).erro);
+  return resposta;
+}
+
+function Catalogo() {
+  const [jogos, setJogos] = useState([]);
+  const [titulo, setTitulo] = useState('');
+  const [erro, setErro] = useState('');
+  const [ocupado, setOcupado] = useState(false);
+
+  async function executar(operacao) {
+    setOcupado(true);
+    setErro('');
+    try {
+      await operacao();
+    } catch (falha) {
+      setErro(falha.message);
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  async function consultar() {
+    ${consulta}
+  }
+
+  async function cadastrar() {
+    ${cadastro}
+  }
+
+  async function excluir(id) {
+    ${exclusao}
+  }
+
+  useEffect(() => { void executar(consultar); }, []);
+
+  return (
+    <main>
+      <form onSubmit={(evento) => { evento.preventDefault(); void executar(cadastrar); }}>
+        <label htmlFor="titulo">Título do jogo</label>
+        <input id="titulo" required value={titulo} onChange={(evento) => setTitulo(evento.target.value)} />
+        <button disabled={ocupado}>Cadastrar</button>
+      </form>
+      <button id="reconsultar" disabled={ocupado} onClick={() => executar(consultar)}>Reconsultar a API</button>
+      {ocupado && <p role="status">Aguarde…</p>}
+      {erro && <p role="alert">{erro}</p>}
+      {!ocupado && jogos.length === 0 && <p>Nenhum jogo cadastrado.</p>}
+      <ul>
+        {jogos.map((jogo) => (
+          <li key={jogo.id} data-id={jogo.id}>
+            {jogo.titulo}
+            <button disabled={ocupado} onClick={() => executar(() => excluir(jogo.id))}>
+              Excluir {jogo.titulo}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Catalogo />);`;
+
+const verificarCatalogo = (
+  teste: string,
+) => `const anterior = window.__catalogoChecks || Promise.resolve();
+let liberar;
+window.__catalogoChecks = new Promise((resolve) => { liberar = resolve; });
+await anterior;
+const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const ate = async (predicado) => {
+  for (let tentativa = 0; tentativa < 40; tentativa++) {
+    if (predicado()) return true;
+    await esperar(25);
+  }
+  return false;
+};
+const itens = () => [...document.querySelectorAll('li[data-id]')];
+const item = (id) => itens().find((li) => Number(li.dataset.id) === id);
+try {
+${teste}
+} finally {
+  liberar();
+}`;
+
 export const content: LessonContent = {
-  revision: 4,
+  revision: 5,
   hook: 'Subir um tutorial que funciona no `localhost` é a parte fácil. O trabalho real em desenvolvimento web começa quando o React recebe **CORS bloqueado**, o endpoint Django retorna `500` num campo vazio, a página de catálogo dispara **41 consultas SQL (N+1)** para listar 40 jogos, ou o time precisa decidir se quebra o sistema em microsserviços cedo demais.',
   sections: [
     {
@@ -315,6 +437,90 @@ itens = qs[inicio : inicio + limite]`,
               text: 'Recarregar a página inteira.',
               feedback:
                 'O exercício pede atualização pelo estado do React. Mostre o erro e mantenha a interação na página.',
+            },
+          ],
+        },
+        {
+          type: 'text',
+          text: 'O laboratório abaixo tem uma API simulada com as mesmas operações. A função `chamarApi` devolve o status e o corpo como o fetch. A base fica separada da lista da tela. Para testar se você gravou mesmo, cadastre um jogo e clique em **Reconsultar a API**. Depois exclua o mesmo jogo e consulte de novo. A tentativa de excluir Celeste retorna 500 de propósito.',
+        },
+        {
+          type: 'playground',
+          activityId: 'laboratorio-react-django-crud-api',
+          title: 'Cadastre, exclua e confirme pela API',
+          framework: 'react',
+          task: 'Complete primeiro o GET e confira Celeste na tela. No POST, envie o título e os valores de exemplo dos outros campos. Leia o objeto com o ID criado pela API e inclua-o na lista. No DELETE, aguarde o status de sucesso antes de atualizar a lista. Use Reconsultar a API após cada mudança e confira que Celeste continua visível se a exclusão dela falhar.',
+          html: '<div id="root"></div>',
+          css: `body { font-family: system-ui, sans-serif; margin: 12px; }
+form { display: grid; gap: 6px; max-width: 360px; }
+input, button { padding: 6px 8px; }
+#reconsultar { margin-top: 8px; }
+li button { margin: 4px 8px; }
+[role="alert"] { color: #9f1239; }`,
+          js: catalogoComApi(
+            '// 1. Aguarde chamarApi(colecao), use conferir e passe o JSON para setJogos.',
+            '// 2. Envie POST com body em JSON. Use o título e os valores: genero Aventura, ano 2026 e disponivel true. Inclua o registro devolvido na lista e limpe o título.',
+            '// 3. Use DELETE na rota da coleção seguida do ID e de uma barra. Use conferir antes de remover o ID do estado.',
+          ),
+          solution: {
+            js: catalogoComApi(
+              `const resposta = await conferir(await chamarApi(colecao));
+    setJogos(await resposta.json());`,
+              `const resposta = await conferir(await chamarApi(colecao, {
+      method: 'POST',
+      body: JSON.stringify({ titulo: titulo.trim(), genero: 'Aventura', ano: 2026, disponivel: true }),
+    }));
+    const salvo = await resposta.json();
+    setJogos((atuais) => [...atuais, salvo]);
+    setTitulo('');`,
+              `await conferir(await chamarApi(colecao + id + '/', { method: 'DELETE' }));
+    setJogos((atuais) => atuais.filter((jogo) => jogo.id !== id));`,
+            ),
+          },
+          checks: [
+            {
+              label: 'A consulta carrega Celeste da API',
+              test: verificarCatalogo(
+                `return await ate(() => item(1)?.textContent.includes('Celeste'));`,
+              ),
+            },
+            {
+              label: 'O novo jogo aparece, com o ID da API, após consultar novamente',
+              test: verificarCatalogo(`const input = document.getElementById('titulo');
+const form = input?.form;
+const reconsultar = document.getElementById('reconsultar');
+if (!form || !reconsultar) return false;
+ReactDOM.flushSync(() => {
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'Hades');
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+});
+form.requestSubmit();
+if (!(await ate(() => itens().some((li) => li.textContent.includes('Hades'))))) return false;
+const banco = await (await chamarApi(colecao)).json();
+const salvo = banco.find((jogo) => jogo.titulo === 'Hades');
+if (!salvo || !item(salvo.id)?.textContent.includes('Hades')) return false;
+ReactDOM.flushSync(() => reconsultar.click());
+return await ate(() => !reconsultar.disabled && item(salvo.id)?.textContent.includes('Hades'));`),
+            },
+            {
+              label: 'A exclusão confirmada remove o jogo da tela e da API',
+              test: verificarCatalogo(`const banco = await (await chamarApi(colecao)).json();
+const jogo = banco.find((registro) => registro.titulo === 'Hades');
+const botao = jogo && item(jogo.id)?.querySelector('button');
+const reconsultar = document.getElementById('reconsultar');
+if (!botao || !reconsultar) return false;
+botao.click();
+if (!(await ate(() => !reconsultar.disabled && !item(jogo.id)))) return false;
+ReactDOM.flushSync(() => reconsultar.click());
+if (!(await ate(() => !reconsultar.disabled && !item(jogo.id)))) return false;
+return !(await (await chamarApi(colecao)).json()).some((registro) => registro.id === jogo.id);`),
+            },
+            {
+              label: 'Um DELETE com erro mostra aviso e mantém Celeste na lista',
+              test: verificarCatalogo(`const botao = item(1)?.querySelector('button');
+if (!botao) return false;
+botao.click();
+return await ate(() => item(1) && /falha simulada/i.test(document.querySelector('[role="alert"]')?.textContent || ''));`),
             },
           ],
         },

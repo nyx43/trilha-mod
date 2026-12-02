@@ -29,7 +29,7 @@ ${corpo}
 }`;
 
 export const content: LessonContent = {
-  revision: 2,
+  revision: 3,
   hook: 'No app do banco, você vai do extrato para a área Pix e volta, e a tela troca sem aquela piscada de página nova. Você pode mandar o link de um produto para alguém no grupo da família e a pessoa cai direto nele. E, quando a internet do ônibus oscila, um app bem-feito mostra “carregando” e “tente de novo” em vez de ficar em branco. Nesta aula você junta rotas e dados do servidor, o par que transforma componentes soltos numa aplicação.',
   sections: [
     {
@@ -477,6 +477,99 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);`,
             'No mini roteador, o caminho mora só num estado. O que ele ainda não faz que o React Router com `BrowserRouter` faz?',
           answer:
             'Ele não muda a barra de endereço do navegador, então não dá para favoritar, compartilhar o link nem usar o botão voltar. O `BrowserRouter` guarda o caminho na própria URL com a History API (`history.pushState`) e escuta o evento `popstate` para reagir ao voltar e avançar. A lógica de combinar caminhos com padrões é a mesma que você escreveu.',
+        },
+      ],
+    },
+    {
+      id: 'preparacao-para-requisicoes',
+      title: 'Antes da busca, acompanhe estado, promessa e efeito',
+      blocks: [
+        {
+          type: 'text',
+          text: 'Imagine que a tela pede uma saudação para Ana. O **estado** guarda o que a tela vai mostrar. `useState("Carregando…")` começa com esse texto e devolve uma função para mudá-lo. Quando o texto muda, o React calcula a tela de novo.',
+        },
+        {
+          type: 'text',
+          text: 'Uma **Promise** representa um resultado que chega depois. `.then` recebe o resultado se a busca der certo e `.catch` recebe a falha. O **efeito** inicia a busca depois que a tela aparece. Com `[nome]`, ele também roda de novo quando o valor de `nome` muda.',
+        },
+        {
+          type: 'code',
+          language: 'jsx',
+          caption: 'Um efeito pequeno com apenas um estado e uma dependência',
+          code: `import { useEffect, useState } from 'react';
+
+function buscarSaudacao(nome) {
+  return new Promise((resolve) => {
+    const espera = nome === 'Ana' ? 600 : 100;
+    setTimeout(() => resolve('Olá, ' + nome), espera);
+  });
+}
+
+export default function Saudacao({ nome }) {
+  const [mensagem, setMensagem] = useState('Carregando…');
+
+  useEffect(() => {
+    let ignorar = false;
+    setMensagem('Carregando…');
+
+    buscarSaudacao(nome).then((texto) => {
+      if (!ignorar) setMensagem(texto);
+    });
+
+    return () => { ignorar = true; };
+  }, [nome]);
+
+  return <p>{mensagem}</p>;
+}`,
+        },
+        {
+          type: 'table',
+          caption: 'O que muda se o nome trocar antes de a primeira busca terminar',
+          head: ['Momento', 'O que acontece', 'O que aparece'],
+          rows: [
+            [
+              'A tela abre com Ana.',
+              'O efeito começa a busca. Sua variável ignorar vale false.',
+              'Carregando…',
+            ],
+            [
+              'O nome muda para Bruno.',
+              'A limpeza marca a busca de Ana como antiga. O novo efeito inicia outra busca com sua própria variável.',
+              'Carregando…',
+            ],
+            [
+              'Chegam as respostas.',
+              'A busca antiga encontra ignorar = true. A busca atual pode mudar o estado.',
+              'Olá, Bruno',
+            ],
+          ],
+        },
+        {
+          type: 'quiz',
+          activityId: 'preparacao-requisicoes-resposta-atrasada',
+          question:
+            'A busca de Bruno terminou. Depois chegou a resposta antiga de Ana. Qual texto deve continuar na tela?',
+          options: [
+            {
+              text: 'Olá, Bruno',
+              correct: true,
+              feedback:
+                'A limpeza marcou só a execução antiga. A resposta de Ana chega, mas sua execução ignora o resultado.',
+            },
+            {
+              text: 'Olá, Ana',
+              feedback:
+                'O callback antigo ainda pode rodar, mas encontra ignorar com valor true e deixa o estado como está.',
+            },
+            {
+              text: 'Carregando…',
+              feedback: 'A busca de Bruno é a atual. Ela pode atualizar a mensagem quando termina.',
+            },
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Agora amplie o modelo. O próximo exemplo separa a mensagem em dados, carregando e erro. Quando a busca retornar uma lista vazia, mostre uma mensagem própria. A mesma limpeza protege esses estados contra respostas antigas.',
         },
       ],
     },
