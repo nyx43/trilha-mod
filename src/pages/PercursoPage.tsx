@@ -50,7 +50,8 @@ import {
   PercursoLessonStage,
   PercursoStage,
   superheroesContractSnippet,
-  webExamLinks,
+  webExamPriorities,
+  webExamSlideStages,
 } from '../percurso/apiReactTailwind';
 import {
   advanceStage,
@@ -158,6 +159,11 @@ function PercursoOverview({ percurso }: { percurso: Percurso }) {
             <PiArrowRight aria-hidden="true" />
           </Link>
           {percurso.id === 'api-react-tailwind' && (
+            <Link className="lesson-button-quiet" to={`#${webExamReviewId}`}>
+              Ver prioridade para a prova
+            </Link>
+          )}
+          {percurso.id === 'api-react-tailwind' && (
             <Link className="lesson-button-quiet" to={webExamPath}>
               Fazer o simulado <PiArrowRight aria-hidden="true" />
             </Link>
@@ -236,19 +242,47 @@ function PercursoOverview({ percurso }: { percurso: Percurso }) {
         >
           <h2 id="percurso-revisao-title">Revisão para a prova</h2>
           <p className="guide-text">
-            Depois da primeira leitura, use estes atalhos para voltar direto ao assunto.
+            Se o tempo estiver curto, siga esta ordem. Os números indicam quantos itens foram
+            classificados em cada matéria no Kahoot copiado.
           </p>
-          <ul className="guide-list">
-            {webExamLinks.map(({ label, stageSlug, sectionId }) => (
-              <li key={sectionId}>
-                <Link
-                  className="lesson-trail-link"
-                  to={`/percurso/${percurso.id}/${stageSlug}#${sectionId}`}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
+          <h3 id="kahoot-prioridades">Ordem de prioridade pelo Kahoot</h3>
+          <ol className="guide-list" data-ordered aria-labelledby="kahoot-prioridades">
+            {webExamPriorities.map(({ stageSlug, kahootItems, sections }) => {
+              const index = percurso.stages.findIndex(({ slug }) => slug === stageSlug);
+              const stage = percurso.stages[index];
+              const path = `/percurso/${percurso.id}/${stageSlug}`;
+              return (
+                <li key={stageSlug}>
+                  <Link className="lesson-trail-link" to={path}>
+                    Etapa {index + 1} · {stage.title}
+                  </Link>
+                  {' · '}
+                  {kahootItems} itens
+                  <ul className="guide-list">
+                    {sections.map(({ label, sectionId }) => (
+                      <li key={sectionId}>
+                        <Link className="lesson-trail-link" to={`${path}#${sectionId}`}>
+                          {label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
+          </ol>
+          <h3 id="complementos-slides">Complemente com os slides</h3>
+          <ul className="guide-list" aria-labelledby="complementos-slides">
+            {webExamSlideStages.map((slug) => {
+              const index = percurso.stages.findIndex((stage) => stage.slug === slug);
+              return (
+                <li key={slug}>
+                  <Link className="lesson-trail-link" to={`/percurso/${percurso.id}/${slug}`}>
+                    Etapa {index + 1} · {percurso.stages[index].title}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       )}

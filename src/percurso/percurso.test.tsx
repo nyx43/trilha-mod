@@ -3,7 +3,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { readLessons, reviewStoreKey } from '../lessons/progress';
 import { studyInterfaceKey } from '../learning/useStudyInterface';
 import PercursoPage from '../pages/PercursoPage';
-import { apiReactTailwindPercurso, webExamLinks } from './apiReactTailwind';
+import { apiReactTailwindPercurso, webExamPriorities } from './apiReactTailwind';
 import { percursoStoreKey } from './progress';
 import { webExamPractice } from './webExamPractice';
 
@@ -111,13 +111,28 @@ describe('Percurso Web para a prova', () => {
   it('abre os atalhos de revisão nas próprias etapas, com seções que fazem parte do recorte', () => {
     renderPercurso('/percurso/api-react-tailwind');
     const revisao = within(screen.getByRole('navigation', { name: 'Revisão para a prova' }));
-    for (const link of webExamLinks) {
-      const stage = apiReactTailwindPercurso.stages.find(({ slug }) => slug === link.stageSlug);
-      expect(stage?.kind === 'lesson' && stage.sectionIds.includes(link.sectionId)).toBe(true);
-      expect(revisao.getByRole('link', { name: link.label })).toHaveAttribute(
-        'href',
-        `/percurso/api-react-tailwind/${link.stageSlug}#${link.sectionId}`,
-      );
+    const priorities = within(
+      revisao.getByRole('list', { name: 'Ordem de prioridade pelo Kahoot' }),
+    );
+    const stageLinks = priorities.getAllByRole('link', { name: /^Etapa/ });
+    expect(stageLinks.map((link) => link.textContent?.split(' · ')[0])).toEqual([
+      'Etapa 5',
+      'Etapa 11',
+      'Etapa 3',
+      'Etapa 4',
+      'Etapa 2',
+    ]);
+    expect(webExamPriorities.reduce((total, { kahootItems }) => total + kahootItems, 0)).toBe(79);
+    expect(revisao.getByRole('list', { name: 'Complemente com os slides' })).toBeVisible();
+    for (const { stageSlug, sections } of webExamPriorities) {
+      const stage = apiReactTailwindPercurso.stages.find(({ slug }) => slug === stageSlug);
+      for (const { label, sectionId } of sections) {
+        expect(stage?.kind === 'lesson' && stage.sectionIds.includes(sectionId)).toBe(true);
+        expect(revisao.getByRole('link', { name: label })).toHaveAttribute(
+          'href',
+          `/percurso/api-react-tailwind/${stageSlug}#${sectionId}`,
+        );
+      }
     }
   });
 

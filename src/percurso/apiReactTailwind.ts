@@ -7,58 +7,52 @@ export interface PercursoLessonLink {
   courseId: string;
 }
 
-export const webExamLinks = [
-  { label: 'DNS, HTTP e HTTPS', stageSlug: 'fundamentos-web', sectionId: 'dns' },
+export const webExamPriorities = [
   {
-    label: 'CRUD e princípios REST',
-    stageSlug: 'http-e-api-rest',
-    sectionId: 'crud-e-principios-rest',
-  },
-  {
-    label: 'Node e os comandos do npm',
-    stageSlug: 'node-e-express',
-    sectionId: 'node-comandos-de-revisao',
-  },
-  {
-    label: 'Controller, Service e Repository',
-    stageSlug: 'node-e-express',
-    sectionId: 'controller-service-repository',
-  },
-  {
-    label: 'Monolito e microsserviços',
-    stageSlug: 'arquitetura-web',
-    sectionId: 'monolito-vs-microsservicos',
-  },
-  {
-    label: 'Filas: saldo, tempo e capacidade',
     stageSlug: 'mensageria-rabbitmq',
-    sectionId: 'contas-de-fila',
+    kahootItems: 23,
+    sections: [
+      { label: 'Saldo, tempo e capacidade da fila', sectionId: 'contas-de-fila' },
+      { label: 'FIFO e consumidores em paralelo', sectionId: 'fifo-e-paralelismo' },
+      { label: 'Confirmação de publicação e ACK', sectionId: 'publicacao-e-ack' },
+    ],
   },
   {
-    label: 'FIFO e consumidores em paralelo',
-    stageSlug: 'mensageria-rabbitmq',
-    sectionId: 'fifo-e-paralelismo',
-  },
-  {
-    label: 'Confirmação de publicação e ACK',
-    stageSlug: 'mensageria-rabbitmq',
-    sectionId: 'publicacao-e-ack',
-  },
-  {
-    label: 'React: componentes e props',
-    stageSlug: 'react-componentes',
-    sectionId: 'componentes-e-props',
-  },
-  {
-    label: 'Laboratório React + Django',
-    stageSlug: 'laboratorio-react-django',
-    sectionId: 'laboratorio-react-django-passo-a-passo',
-  },
-  {
-    label: 'Tailwind: colunas, padding e breakpoints',
     stageSlug: 'tailwind-na-pratica',
-    sectionId: 'breakpoints-e-medidas-da-prova',
+    kahootItems: 20,
+    sections: [
+      { label: 'Colunas, padding e breakpoints', sectionId: 'breakpoints-e-medidas-da-prova' },
+    ],
   },
+  {
+    stageSlug: 'node-e-express',
+    kahootItems: 17,
+    sections: [
+      { label: 'Comandos do npm', sectionId: 'node-comandos-de-revisao' },
+      { label: 'Controller, Service e Repository', sectionId: 'controller-service-repository' },
+    ],
+  },
+  {
+    stageSlug: 'arquitetura-web',
+    kahootItems: 15,
+    sections: [
+      { label: 'Implantação, escala e custo de rede', sectionId: 'monolito-vs-microsservicos' },
+    ],
+  },
+  {
+    stageSlug: 'http-e-api-rest',
+    kahootItems: 4,
+    sections: [{ label: 'CRUD e princípios REST', sectionId: 'crud-e-principios-rest' }],
+  },
+] as const;
+
+export const webExamSlideStages = [
+  'fundamentos-web',
+  'react-componentes',
+  'react-estado',
+  'requisicoes-react',
+  'integracao-front-api',
+  'laboratorio-react-django',
 ] as const;
 
 export interface PercursoLessonStage {
