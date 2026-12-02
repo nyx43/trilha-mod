@@ -113,6 +113,7 @@ interface NarrationProviderProps {
   containerRef: RefObject<HTMLElement>;
   scopeKey?: string;
   scopeSectionIds?: string[];
+  scopeStageSlug?: string;
   hasMoreHiddenSections?: boolean;
   initialManifest?: NarrationLessonManifest | null;
   children: ReactNode;
@@ -124,6 +125,7 @@ export function NarrationProvider({
   containerRef,
   scopeKey: scopeKeyProp,
   scopeSectionIds,
+  scopeStageSlug,
   hasMoreHiddenSections = false,
   initialManifest,
   children,
@@ -141,14 +143,18 @@ export function NarrationProvider({
         uncoveredBlocks: [],
       };
     }
-    const raw = extractLessonNarrationSpec(lesson, content);
+    const raw = extractLessonNarrationSpec(
+      lesson,
+      content,
+      scopeStageSlug ? { stageSlug: scopeStageSlug } : undefined,
+    );
     if (!scopeSectionIds) return raw;
     const allowed = new Set(scopeSectionIds);
     const clips = raw.clips.filter(
       (c) => c.sectionId === 'hook' || c.sectionId === 'fechamento' || allowed.has(c.sectionId),
     );
     return { ...raw, clips };
-  }, [lesson, content, scopeSectionIds]);
+  }, [lesson, content, scopeSectionIds, scopeStageSlug]);
 
   const specById = useMemo(() => {
     const map = new Map<string, NarrationClipSpec>();

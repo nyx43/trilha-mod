@@ -9,14 +9,14 @@
     "santa",
     "dora"
   ],
-  "generatedAt": "2026-11-18T04:50:52.199654+00:00",
+  "generatedAt": "2026-12-02T17:22:14.966767+00:00",
   "totalDurationMs": {
-    "santa": 796223,
-    "dora": 772696
+    "santa": 859238,
+    "dora": 833461
   },
   "totalBytes": {
-    "santa": 6413136,
-    "dora": 6224208
+    "santa": 6920016,
+    "dora": 6713040
   },
   "clips": [
     {
@@ -1304,6 +1304,552 @@
             }
           ],
           "normalizedScript": "Abra o i Food o app do banco ou o Instagram no navegador boa parte dessas telas é feita com React\nEle é a biblioteca de interface mais pedida em vagas de frontend no Brasil e também é o lado cliente da maioria das stacks fullstack com Node js\nNesta aula você escreve seus primeiros componentes de verdade e entende o que acontece quando o React desenha a tela"
+        }
+      }
+    },
+    {
+      "id": "percurso:react-componentes:foco",
+      "sectionId": "hook",
+      "kind": "callout",
+      "label": "Como estudar esta etapa",
+      "textHash": "a5916db11fc822b14a1221d96af4bff33852ef360da36beb9ce466073697422a",
+      "clipKey": "89158d4fd80cc5c28599cbb8",
+      "audio": {
+        "santa": {
+          "src": "santa/percurso__react-componentes__foco.mp3",
+          "durationMs": 14460,
+          "bytes": 116352,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "title",
+              "from": 0,
+              "to": 4,
+              "startMs": 285,
+              "endMs": 460
+            },
+            {
+              "field": "title",
+              "from": 5,
+              "to": 12,
+              "startMs": 485,
+              "endMs": 1010
+            },
+            {
+              "field": "title",
+              "from": 13,
+              "to": 17,
+              "startMs": 1035,
+              "endMs": 1235
+            },
+            {
+              "field": "title",
+              "from": 18,
+              "to": 23,
+              "startMs": 1260,
+              "endMs": 1885
+            },
+            {
+              "field": "text",
+              "from": 0,
+              "to": 8,
+              "startMs": 2445,
+              "endMs": 2895
+            },
+            {
+              "field": "text",
+              "from": 9,
+              "to": 13,
+              "startMs": 2945,
+              "endMs": 3295
+            },
+            {
+              "field": "text",
+              "from": 14,
+              "to": 15,
+              "startMs": 3345,
+              "endMs": 3395
+            },
+            {
+              "field": "text",
+              "from": 16,
+              "to": 19,
+              "startMs": 3445,
+              "endMs": 4445
+            },
+            {
+              "field": "text",
+              "from": 20,
+              "to": 24,
+              "startMs": 4495,
+              "endMs": 4645
+            },
+            {
+              "field": "text",
+              "from": 25,
+              "to": 28,
+              "startMs": 4670,
+              "endMs": 4820
+            },
+            {
+              "field": "text",
+              "from": 29,
+              "to": 38,
+              "startMs": 4845,
+              "endMs": 5370
+            },
+            {
+              "field": "text",
+              "from": 39,
+              "to": 41,
+              "startMs": 5395,
+              "endMs": 5445
+            },
+            {
+              "field": "text",
+              "from": 42,
+              "to": 51,
+              "startMs": 5470,
+              "endMs": 6270
+            },
+            {
+              "field": "text",
+              "from": 53,
+              "to": 59,
+              "startMs": 6800,
+              "endMs": 7175
+            },
+            {
+              "field": "text",
+              "from": 60,
+              "to": 64,
+              "startMs": 7225,
+              "endMs": 7425
+            },
+            {
+              "field": "text",
+              "from": 65,
+              "to": 68,
+              "startMs": 7450,
+              "endMs": 7600
+            },
+            {
+              "field": "text",
+              "from": 69,
+              "to": 73,
+              "startMs": 7675,
+              "endMs": 7975
+            },
+            {
+              "field": "text",
+              "from": 74,
+              "to": 76,
+              "startMs": 8025,
+              "endMs": 8100
+            },
+            {
+              "field": "text",
+              "from": 77,
+              "to": 87,
+              "startMs": 8150,
+              "endMs": 8775
+            },
+            {
+              "field": "text",
+              "from": 88,
+              "to": 91,
+              "startMs": 8850,
+              "endMs": 9325
+            },
+            {
+              "field": "text",
+              "from": 92,
+              "to": 95,
+              "startMs": 9400,
+              "endMs": 9600
+            },
+            {
+              "field": "text",
+              "from": 96,
+              "to": 97,
+              "startMs": 9625,
+              "endMs": 9675
+            },
+            {
+              "field": "text",
+              "from": 98,
+              "to": 103,
+              "startMs": 9800,
+              "endMs": 10100
+            },
+            {
+              "field": "text",
+              "from": 104,
+              "to": 105,
+              "startMs": 10150,
+              "endMs": 10175
+            },
+            {
+              "field": "text",
+              "from": 106,
+              "to": 113,
+              "startMs": 10200,
+              "endMs": 10925
+            },
+            {
+              "field": "text",
+              "from": 114,
+              "to": 115,
+              "startMs": 11000,
+              "endMs": 11025
+            },
+            {
+              "field": "text",
+              "from": 116,
+              "to": 119,
+              "startMs": 11075,
+              "endMs": 11125
+            },
+            {
+              "field": "text",
+              "from": 120,
+              "to": 128,
+              "startMs": 11150,
+              "endMs": 11775
+            },
+            {
+              "field": "text",
+              "from": 129,
+              "to": 132,
+              "startMs": 11825,
+              "endMs": 11950
+            },
+            {
+              "field": "text",
+              "from": 133,
+              "to": 135,
+              "startMs": 12000,
+              "endMs": 12100
+            },
+            {
+              "field": "text",
+              "from": 136,
+              "to": 142,
+              "startMs": 12200,
+              "endMs": 12625
+            },
+            {
+              "field": "text",
+              "from": 143,
+              "to": 149,
+              "startMs": 12675,
+              "endMs": 12875
+            },
+            {
+              "field": "text",
+              "from": 150,
+              "to": 151,
+              "startMs": 12900,
+              "endMs": 12925
+            },
+            {
+              "field": "text",
+              "from": 152,
+              "to": 157,
+              "startMs": 12975,
+              "endMs": 13275
+            },
+            {
+              "field": "text",
+              "from": 158,
+              "to": 162,
+              "startMs": 13325,
+              "endMs": 13550
+            },
+            {
+              "field": "text",
+              "from": 163,
+              "to": 165,
+              "startMs": 13575,
+              "endMs": 13725
+            },
+            {
+              "field": "text",
+              "from": 166,
+              "to": 171,
+              "startMs": 13775,
+              "endMs": 14275
+            }
+          ],
+          "normalizedScript": "Como estudar esta etapa\nPrimeiro leia o j s x como uma descrição da interface\nDepois siga uma prop do componente pai até o filho e observe o que acontece com as chaves quando a lista muda de ordem"
+        },
+        "dora": {
+          "src": "dora/percurso__react-componentes__foco.mp3",
+          "durationMs": 14085,
+          "bytes": 113280,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "title",
+              "from": 0,
+              "to": 4,
+              "startMs": 285,
+              "endMs": 485
+            },
+            {
+              "field": "title",
+              "from": 5,
+              "to": 12,
+              "startMs": 510,
+              "endMs": 1035
+            },
+            {
+              "field": "title",
+              "from": 13,
+              "to": 17,
+              "startMs": 1085,
+              "endMs": 1285
+            },
+            {
+              "field": "title",
+              "from": 18,
+              "to": 23,
+              "startMs": 1310,
+              "endMs": 1910
+            },
+            {
+              "field": "text",
+              "from": 0,
+              "to": 8,
+              "startMs": 2495,
+              "endMs": 2945
+            },
+            {
+              "field": "text",
+              "from": 9,
+              "to": 13,
+              "startMs": 2995,
+              "endMs": 3395
+            },
+            {
+              "field": "text",
+              "from": 14,
+              "to": 15,
+              "startMs": 3445,
+              "endMs": 3495
+            },
+            {
+              "field": "text",
+              "from": 16,
+              "to": 19,
+              "startMs": 3545,
+              "endMs": 4495
+            },
+            {
+              "field": "text",
+              "from": 20,
+              "to": 24,
+              "startMs": 4545,
+              "endMs": 4695
+            },
+            {
+              "field": "text",
+              "from": 25,
+              "to": 28,
+              "startMs": 4720,
+              "endMs": 4845
+            },
+            {
+              "field": "text",
+              "from": 29,
+              "to": 38,
+              "startMs": 4870,
+              "endMs": 5370
+            },
+            {
+              "field": "text",
+              "from": 39,
+              "to": 41,
+              "startMs": 5395,
+              "endMs": 5445
+            },
+            {
+              "field": "text",
+              "from": 42,
+              "to": 51,
+              "startMs": 5470,
+              "endMs": 6270
+            },
+            {
+              "field": "text",
+              "from": 53,
+              "to": 59,
+              "startMs": 6800,
+              "endMs": 7150
+            },
+            {
+              "field": "text",
+              "from": 60,
+              "to": 64,
+              "startMs": 7200,
+              "endMs": 7400
+            },
+            {
+              "field": "text",
+              "from": 65,
+              "to": 68,
+              "startMs": 7425,
+              "endMs": 7575
+            },
+            {
+              "field": "text",
+              "from": 69,
+              "to": 73,
+              "startMs": 7625,
+              "endMs": 7925
+            },
+            {
+              "field": "text",
+              "from": 74,
+              "to": 76,
+              "startMs": 7975,
+              "endMs": 8025
+            },
+            {
+              "field": "text",
+              "from": 77,
+              "to": 87,
+              "startMs": 8075,
+              "endMs": 8650
+            },
+            {
+              "field": "text",
+              "from": 88,
+              "to": 91,
+              "startMs": 8725,
+              "endMs": 9325
+            },
+            {
+              "field": "text",
+              "from": 92,
+              "to": 95,
+              "startMs": 9425,
+              "endMs": 9625
+            },
+            {
+              "field": "text",
+              "from": 96,
+              "to": 97,
+              "startMs": 9650,
+              "endMs": 9700
+            },
+            {
+              "field": "text",
+              "from": 98,
+              "to": 103,
+              "startMs": 9800,
+              "endMs": 10100
+            },
+            {
+              "field": "text",
+              "from": 104,
+              "to": 105,
+              "startMs": 10150,
+              "endMs": 10175
+            },
+            {
+              "field": "text",
+              "from": 106,
+              "to": 113,
+              "startMs": 10200,
+              "endMs": 10850
+            },
+            {
+              "field": "text",
+              "from": 114,
+              "to": 115,
+              "startMs": 10925,
+              "endMs": 10950
+            },
+            {
+              "field": "text",
+              "from": 116,
+              "to": 119,
+              "startMs": 11000,
+              "endMs": 11050
+            },
+            {
+              "field": "text",
+              "from": 120,
+              "to": 128,
+              "startMs": 11075,
+              "endMs": 11625
+            },
+            {
+              "field": "text",
+              "from": 129,
+              "to": 132,
+              "startMs": 11675,
+              "endMs": 11800
+            },
+            {
+              "field": "text",
+              "from": 133,
+              "to": 135,
+              "startMs": 11825,
+              "endMs": 11900
+            },
+            {
+              "field": "text",
+              "from": 136,
+              "to": 142,
+              "startMs": 11975,
+              "endMs": 12375
+            },
+            {
+              "field": "text",
+              "from": 143,
+              "to": 149,
+              "startMs": 12425,
+              "endMs": 12625
+            },
+            {
+              "field": "text",
+              "from": 150,
+              "to": 151,
+              "startMs": 12650,
+              "endMs": 12675
+            },
+            {
+              "field": "text",
+              "from": 152,
+              "to": 157,
+              "startMs": 12700,
+              "endMs": 12975
+            },
+            {
+              "field": "text",
+              "from": 158,
+              "to": 162,
+              "startMs": 13025,
+              "endMs": 13225
+            },
+            {
+              "field": "text",
+              "from": 163,
+              "to": 165,
+              "startMs": 13250,
+              "endMs": 13350
+            },
+            {
+              "field": "text",
+              "from": 166,
+              "to": 171,
+              "startMs": 13400,
+              "endMs": 13900
+            }
+          ],
+          "normalizedScript": "Como estudar esta etapa\nPrimeiro leia o j s x como uma descrição da interface\nDepois siga uma prop do componente pai até o filho e observe o que acontece com as chaves quando a lista muda de ordem"
         }
       }
     },
@@ -25355,6 +25901,1658 @@
             }
           ],
           "normalizedScript": "O React recebe uma descrição da tela escrita em j s x e atualiza o d o m só onde há diferença\nj s x tem regras próprias uma raiz class Name tags fechadas style como objeto e expressões entre chaves\nComponentes são funções com nome em maiúscula props são o objeto de argumentos e children é o conteúdo entre as tags\nListas vêm de map e cada item precisa de uma key única e estável de preferência o i dê dos dados\nPara mostrar ou esconder use com uma condição booleana o ternário ou um if antes do return"
+        }
+      }
+    },
+    {
+      "id": "percurso:react-componentes:exemplo",
+      "sectionId": "fechamento",
+      "kind": "prose",
+      "label": "Exemplo da etapa",
+      "textHash": "a20a0ea9fea411d14062f0b981d34cf17fe7023b5ee4e55e669a19729ca04c0e",
+      "clipKey": "4b7235dcca870953856c4fea",
+      "audio": {
+        "santa": {
+          "src": "santa/percurso__react-componentes__exemplo.mp3",
+          "durationMs": 12400,
+          "bytes": 99840,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 2,
+              "startMs": 285,
+              "endMs": 410
+            },
+            {
+              "field": "text",
+              "from": 3,
+              "to": 10,
+              "startMs": 460,
+              "endMs": 835
+            },
+            {
+              "field": "text",
+              "from": 11,
+              "to": 30,
+              "startMs": 885,
+              "endMs": 2060
+            },
+            {
+              "field": "text",
+              "from": 36,
+              "to": 37,
+              "startMs": 2085,
+              "endMs": 2110
+            },
+            {
+              "field": "text",
+              "from": 38,
+              "to": 41,
+              "startMs": 2160,
+              "endMs": 2360
+            },
+            {
+              "field": "text",
+              "from": 42,
+              "to": 47,
+              "startMs": 2410,
+              "endMs": 2660
+            },
+            {
+              "field": "text",
+              "from": 48,
+              "to": 49,
+              "startMs": 2685,
+              "endMs": 2710
+            },
+            {
+              "field": "text",
+              "from": 50,
+              "to": 56,
+              "startMs": 2760,
+              "endMs": 3435
+            },
+            {
+              "field": "text",
+              "from": 57,
+              "to": 58,
+              "startMs": 3510,
+              "endMs": 3535
+            },
+            {
+              "field": "text",
+              "from": 59,
+              "to": 60,
+              "startMs": 3560,
+              "endMs": 3610
+            },
+            {
+              "field": "text",
+              "from": 61,
+              "to": 66,
+              "startMs": 3710,
+              "endMs": 4010
+            },
+            {
+              "field": "text",
+              "from": 67,
+              "to": 68,
+              "startMs": 4060,
+              "endMs": 4085
+            },
+            {
+              "field": "text",
+              "from": 69,
+              "to": 72,
+              "startMs": 4135,
+              "endMs": 4385
+            },
+            {
+              "field": "text",
+              "from": 73,
+              "to": 75,
+              "startMs": 4410,
+              "endMs": 4635
+            },
+            {
+              "field": "text",
+              "from": 76,
+              "to": 79,
+              "startMs": 4710,
+              "endMs": 4860
+            },
+            {
+              "field": "text",
+              "from": 80,
+              "to": 83,
+              "startMs": 4910,
+              "endMs": 5935
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 87,
+              "startMs": 6515,
+              "endMs": 6590
+            },
+            {
+              "field": "text",
+              "from": 88,
+              "to": 89,
+              "startMs": 6615,
+              "endMs": 6640
+            },
+            {
+              "field": "text",
+              "from": 90,
+              "to": 94,
+              "startMs": 6690,
+              "endMs": 6915
+            },
+            {
+              "field": "text",
+              "from": 95,
+              "to": 100,
+              "startMs": 6965,
+              "endMs": 7440
+            },
+            {
+              "field": "text",
+              "from": 102,
+              "to": 103,
+              "startMs": 7515,
+              "endMs": 7540
+            },
+            {
+              "field": "text",
+              "from": 104,
+              "to": 109,
+              "startMs": 7590,
+              "endMs": 7915
+            },
+            {
+              "field": "text",
+              "from": 110,
+              "to": 117,
+              "startMs": 7965,
+              "endMs": 8390
+            },
+            {
+              "field": "text",
+              "from": 118,
+              "to": 119,
+              "startMs": 8415,
+              "endMs": 8440
+            },
+            {
+              "field": "text",
+              "from": 120,
+              "to": 124,
+              "startMs": 8465,
+              "endMs": 8640
+            },
+            {
+              "field": "text",
+              "from": 125,
+              "to": 134,
+              "startMs": 8665,
+              "endMs": 9490
+            },
+            {
+              "field": "text",
+              "from": 135,
+              "to": 136,
+              "startMs": 9565,
+              "endMs": 9590
+            },
+            {
+              "field": "text",
+              "from": 137,
+              "to": 143,
+              "startMs": 9615,
+              "endMs": 9990
+            },
+            {
+              "field": "text",
+              "from": 144,
+              "to": 146,
+              "startMs": 10015,
+              "endMs": 10090
+            },
+            {
+              "field": "text",
+              "from": 147,
+              "to": 155,
+              "startMs": 10140,
+              "endMs": 10590
+            },
+            {
+              "field": "text",
+              "from": 156,
+              "to": 167,
+              "startMs": 10640,
+              "endMs": 11390
+            },
+            {
+              "field": "text",
+              "from": 168,
+              "to": 170,
+              "startMs": 11440,
+              "endMs": 11540
+            },
+            {
+              "field": "text",
+              "from": 171,
+              "to": 174,
+              "startMs": 11590,
+              "endMs": 12215
+            }
+          ],
+          "normalizedScript": "Em <Cartao titulo {jogo titulo o pai passa o título e o filho o usa em seu j s x\nSe a prop mudar o React calcula a nova interface e aplica as mudanças necessárias ao d o m"
+        },
+        "dora": {
+          "src": "dora/percurso__react-componentes__exemplo.mp3",
+          "durationMs": 11950,
+          "bytes": 96192,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 2,
+              "startMs": 285,
+              "endMs": 385
+            },
+            {
+              "field": "text",
+              "from": 3,
+              "to": 10,
+              "startMs": 410,
+              "endMs": 760
+            },
+            {
+              "field": "text",
+              "from": 11,
+              "to": 30,
+              "startMs": 785,
+              "endMs": 1960
+            },
+            {
+              "field": "text",
+              "from": 36,
+              "to": 37,
+              "startMs": 1985,
+              "endMs": 2010
+            },
+            {
+              "field": "text",
+              "from": 38,
+              "to": 41,
+              "startMs": 2060,
+              "endMs": 2285
+            },
+            {
+              "field": "text",
+              "from": 42,
+              "to": 47,
+              "startMs": 2335,
+              "endMs": 2585
+            },
+            {
+              "field": "text",
+              "from": 48,
+              "to": 49,
+              "startMs": 2610,
+              "endMs": 2635
+            },
+            {
+              "field": "text",
+              "from": 50,
+              "to": 56,
+              "startMs": 2685,
+              "endMs": 3335
+            },
+            {
+              "field": "text",
+              "from": 57,
+              "to": 58,
+              "startMs": 3435,
+              "endMs": 3460
+            },
+            {
+              "field": "text",
+              "from": 59,
+              "to": 60,
+              "startMs": 3485,
+              "endMs": 3535
+            },
+            {
+              "field": "text",
+              "from": 61,
+              "to": 66,
+              "startMs": 3635,
+              "endMs": 3935
+            },
+            {
+              "field": "text",
+              "from": 67,
+              "to": 68,
+              "startMs": 3985,
+              "endMs": 4010
+            },
+            {
+              "field": "text",
+              "from": 69,
+              "to": 72,
+              "startMs": 4035,
+              "endMs": 4260
+            },
+            {
+              "field": "text",
+              "from": 73,
+              "to": 75,
+              "startMs": 4285,
+              "endMs": 4485
+            },
+            {
+              "field": "text",
+              "from": 76,
+              "to": 79,
+              "startMs": 4535,
+              "endMs": 4685
+            },
+            {
+              "field": "text",
+              "from": 80,
+              "to": 83,
+              "startMs": 4735,
+              "endMs": 5735
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 87,
+              "startMs": 6290,
+              "endMs": 6365
+            },
+            {
+              "field": "text",
+              "from": 88,
+              "to": 89,
+              "startMs": 6390,
+              "endMs": 6415
+            },
+            {
+              "field": "text",
+              "from": 90,
+              "to": 94,
+              "startMs": 6465,
+              "endMs": 6690
+            },
+            {
+              "field": "text",
+              "from": 95,
+              "to": 100,
+              "startMs": 6740,
+              "endMs": 7215
+            },
+            {
+              "field": "text",
+              "from": 102,
+              "to": 103,
+              "startMs": 7315,
+              "endMs": 7365
+            },
+            {
+              "field": "text",
+              "from": 104,
+              "to": 109,
+              "startMs": 7415,
+              "endMs": 7740
+            },
+            {
+              "field": "text",
+              "from": 110,
+              "to": 117,
+              "startMs": 7790,
+              "endMs": 8215
+            },
+            {
+              "field": "text",
+              "from": 118,
+              "to": 119,
+              "startMs": 8240,
+              "endMs": 8265
+            },
+            {
+              "field": "text",
+              "from": 120,
+              "to": 124,
+              "startMs": 8290,
+              "endMs": 8465
+            },
+            {
+              "field": "text",
+              "from": 125,
+              "to": 134,
+              "startMs": 8490,
+              "endMs": 9265
+            },
+            {
+              "field": "text",
+              "from": 135,
+              "to": 136,
+              "startMs": 9340,
+              "endMs": 9365
+            },
+            {
+              "field": "text",
+              "from": 137,
+              "to": 143,
+              "startMs": 9390,
+              "endMs": 9765
+            },
+            {
+              "field": "text",
+              "from": 144,
+              "to": 146,
+              "startMs": 9790,
+              "endMs": 9865
+            },
+            {
+              "field": "text",
+              "from": 147,
+              "to": 155,
+              "startMs": 9915,
+              "endMs": 10340
+            },
+            {
+              "field": "text",
+              "from": 156,
+              "to": 167,
+              "startMs": 10365,
+              "endMs": 11040
+            },
+            {
+              "field": "text",
+              "from": 168,
+              "to": 170,
+              "startMs": 11090,
+              "endMs": 11165
+            },
+            {
+              "field": "text",
+              "from": 171,
+              "to": 174,
+              "startMs": 11215,
+              "endMs": 11765
+            }
+          ],
+          "normalizedScript": "Em <Cartao titulo {jogo titulo o pai passa o título e o filho o usa em seu j s x\nSe a prop mudar o React calcula a nova interface e aplica as mudanças necessárias ao d o m"
+        }
+      }
+    },
+    {
+      "id": "percurso:react-componentes:exercicio",
+      "sectionId": "fechamento",
+      "kind": "steps",
+      "label": "Exercício passo a passo",
+      "textHash": "41c55c84c4b7c7e07c5bd7cf84a1ac907e5b4bf0fa77995ef742eba80a26031d",
+      "clipKey": "2c96c05b093168496f845e96",
+      "audio": {
+        "santa": {
+          "src": "santa/percurso__react-componentes__exercicio.mp3",
+          "durationMs": 17595,
+          "bytes": 141504,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "item:0",
+              "from": 0,
+              "to": 7,
+              "startMs": 285,
+              "endMs": 735
+            },
+            {
+              "field": "item:0",
+              "from": 8,
+              "to": 10,
+              "startMs": 760,
+              "endMs": 835
+            },
+            {
+              "field": "item:0",
+              "from": 11,
+              "to": 21,
+              "startMs": 860,
+              "endMs": 1460
+            },
+            {
+              "field": "item:0",
+              "from": 22,
+              "to": 28,
+              "startMs": 1510,
+              "endMs": 2010
+            },
+            {
+              "field": "item:0",
+              "from": 29,
+              "to": 32,
+              "startMs": 2060,
+              "endMs": 2135
+            },
+            {
+              "field": "item:0",
+              "from": 33,
+              "to": 39,
+              "startMs": 2185,
+              "endMs": 2560
+            },
+            {
+              "field": "item:0",
+              "from": 40,
+              "to": 46,
+              "startMs": 2610,
+              "endMs": 3210
+            },
+            {
+              "field": "item:0",
+              "from": 47,
+              "to": 48,
+              "startMs": 3285,
+              "endMs": 3310
+            },
+            {
+              "field": "item:0",
+              "from": 49,
+              "to": 50,
+              "startMs": 3360,
+              "endMs": 3410
+            },
+            {
+              "field": "item:0",
+              "from": 51,
+              "to": 57,
+              "startMs": 3460,
+              "endMs": 3860
+            },
+            {
+              "field": "item:0",
+              "from": 58,
+              "to": 60,
+              "startMs": 3885,
+              "endMs": 3985
+            },
+            {
+              "field": "item:0",
+              "from": 61,
+              "to": 63,
+              "startMs": 4010,
+              "endMs": 4085
+            },
+            {
+              "field": "item:0",
+              "from": 64,
+              "to": 66,
+              "startMs": 4110,
+              "endMs": 4885
+            },
+            {
+              "field": "item:1",
+              "from": 0,
+              "to": 3,
+              "startMs": 5520,
+              "endMs": 5695
+            },
+            {
+              "field": "item:1",
+              "from": 4,
+              "to": 7,
+              "startMs": 5745,
+              "endMs": 6070
+            },
+            {
+              "field": "item:1",
+              "from": 9,
+              "to": 19,
+              "startMs": 6145,
+              "endMs": 6720
+            },
+            {
+              "field": "item:1",
+              "from": 20,
+              "to": 24,
+              "startMs": 6770,
+              "endMs": 7020
+            },
+            {
+              "field": "item:1",
+              "from": 25,
+              "to": 30,
+              "startMs": 7070,
+              "endMs": 7470
+            },
+            {
+              "field": "item:1",
+              "from": 31,
+              "to": 34,
+              "startMs": 7520,
+              "endMs": 7645
+            },
+            {
+              "field": "item:1",
+              "from": 35,
+              "to": 38,
+              "startMs": 7695,
+              "endMs": 7870
+            },
+            {
+              "field": "item:1",
+              "from": 39,
+              "to": 49,
+              "startMs": 7920,
+              "endMs": 8670
+            },
+            {
+              "field": "item:1",
+              "from": 50,
+              "to": 52,
+              "startMs": 8720,
+              "endMs": 8895
+            },
+            {
+              "field": "item:1",
+              "from": 53,
+              "to": 57,
+              "startMs": 8945,
+              "endMs": 9170
+            },
+            {
+              "field": "item:1",
+              "from": 58,
+              "to": 65,
+              "startMs": 9220,
+              "endMs": 9870
+            },
+            {
+              "field": "item:1",
+              "from": 67,
+              "to": 74,
+              "startMs": 10400,
+              "endMs": 10925
+            },
+            {
+              "field": "item:1",
+              "from": 75,
+              "to": 76,
+              "startMs": 10950,
+              "endMs": 10975
+            },
+            {
+              "field": "item:1",
+              "from": 77,
+              "to": 82,
+              "startMs": 11025,
+              "endMs": 11400
+            },
+            {
+              "field": "item:1",
+              "from": 83,
+              "to": 85,
+              "startMs": 11450,
+              "endMs": 11600
+            },
+            {
+              "field": "item:1",
+              "from": 86,
+              "to": 89,
+              "startMs": 11675,
+              "endMs": 12025
+            },
+            {
+              "field": "item:2",
+              "from": 0,
+              "to": 8,
+              "startMs": 12610,
+              "endMs": 13110
+            },
+            {
+              "field": "item:2",
+              "from": 9,
+              "to": 10,
+              "startMs": 13135,
+              "endMs": 13160
+            },
+            {
+              "field": "item:2",
+              "from": 11,
+              "to": 14,
+              "startMs": 13210,
+              "endMs": 13285
+            },
+            {
+              "field": "item:2",
+              "from": 15,
+              "to": 19,
+              "startMs": 13335,
+              "endMs": 13560
+            },
+            {
+              "field": "item:2",
+              "from": 20,
+              "to": 25,
+              "startMs": 13610,
+              "endMs": 13935
+            },
+            {
+              "field": "item:2",
+              "from": 26,
+              "to": 28,
+              "startMs": 13960,
+              "endMs": 14060
+            },
+            {
+              "field": "item:2",
+              "from": 29,
+              "to": 33,
+              "startMs": 14110,
+              "endMs": 14635
+            },
+            {
+              "field": "item:2",
+              "from": 34,
+              "to": 36,
+              "startMs": 14710,
+              "endMs": 14785
+            },
+            {
+              "field": "item:2",
+              "from": 37,
+              "to": 38,
+              "startMs": 14810,
+              "endMs": 14835
+            },
+            {
+              "field": "item:2",
+              "from": 39,
+              "to": 42,
+              "startMs": 14885,
+              "endMs": 15085
+            },
+            {
+              "field": "item:2",
+              "from": 43,
+              "to": 49,
+              "startMs": 15135,
+              "endMs": 15535
+            },
+            {
+              "field": "item:2",
+              "from": 50,
+              "to": 52,
+              "startMs": 15610,
+              "endMs": 15710
+            },
+            {
+              "field": "item:2",
+              "from": 53,
+              "to": 54,
+              "startMs": 15735,
+              "endMs": 15785
+            },
+            {
+              "field": "item:2",
+              "from": 55,
+              "to": 61,
+              "startMs": 15860,
+              "endMs": 16310
+            },
+            {
+              "field": "item:2",
+              "from": 62,
+              "to": 64,
+              "startMs": 16335,
+              "endMs": 16385
+            },
+            {
+              "field": "item:2",
+              "from": 65,
+              "to": 73,
+              "startMs": 16435,
+              "endMs": 16885
+            },
+            {
+              "field": "item:2",
+              "from": 74,
+              "to": 78,
+              "startMs": 16960,
+              "endMs": 17410
+            }
+          ],
+          "normalizedScript": "Escreva um componente Cartao que recebe titulo e o mostra em um h2\nCom map transforme dois jogos com IDs diferentes em dois cartões\nEscolha o valor de key\nExplique o que deve mudar na tela se o pai trocar só o título do primeiro jogo"
+        },
+        "dora": {
+          "src": "dora/percurso__react-componentes__exercicio.mp3",
+          "durationMs": 16945,
+          "bytes": 136320,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "item:0",
+              "from": 0,
+              "to": 7,
+              "startMs": 285,
+              "endMs": 710
+            },
+            {
+              "field": "item:0",
+              "from": 8,
+              "to": 10,
+              "startMs": 735,
+              "endMs": 810
+            },
+            {
+              "field": "item:0",
+              "from": 11,
+              "to": 21,
+              "startMs": 835,
+              "endMs": 1460
+            },
+            {
+              "field": "item:0",
+              "from": 22,
+              "to": 28,
+              "startMs": 1510,
+              "endMs": 1985
+            },
+            {
+              "field": "item:0",
+              "from": 29,
+              "to": 32,
+              "startMs": 2035,
+              "endMs": 2110
+            },
+            {
+              "field": "item:0",
+              "from": 33,
+              "to": 39,
+              "startMs": 2160,
+              "endMs": 2510
+            },
+            {
+              "field": "item:0",
+              "from": 40,
+              "to": 46,
+              "startMs": 2560,
+              "endMs": 3160
+            },
+            {
+              "field": "item:0",
+              "from": 47,
+              "to": 48,
+              "startMs": 3235,
+              "endMs": 3260
+            },
+            {
+              "field": "item:0",
+              "from": 49,
+              "to": 50,
+              "startMs": 3285,
+              "endMs": 3310
+            },
+            {
+              "field": "item:0",
+              "from": 51,
+              "to": 57,
+              "startMs": 3360,
+              "endMs": 3685
+            },
+            {
+              "field": "item:0",
+              "from": 58,
+              "to": 60,
+              "startMs": 3710,
+              "endMs": 3810
+            },
+            {
+              "field": "item:0",
+              "from": 61,
+              "to": 63,
+              "startMs": 3835,
+              "endMs": 3910
+            },
+            {
+              "field": "item:0",
+              "from": 64,
+              "to": 66,
+              "startMs": 3935,
+              "endMs": 4660
+            },
+            {
+              "field": "item:1",
+              "from": 0,
+              "to": 3,
+              "startMs": 5295,
+              "endMs": 5420
+            },
+            {
+              "field": "item:1",
+              "from": 4,
+              "to": 7,
+              "startMs": 5470,
+              "endMs": 5795
+            },
+            {
+              "field": "item:1",
+              "from": 9,
+              "to": 19,
+              "startMs": 5870,
+              "endMs": 6395
+            },
+            {
+              "field": "item:1",
+              "from": 20,
+              "to": 24,
+              "startMs": 6445,
+              "endMs": 6670
+            },
+            {
+              "field": "item:1",
+              "from": 25,
+              "to": 30,
+              "startMs": 6720,
+              "endMs": 7095
+            },
+            {
+              "field": "item:1",
+              "from": 31,
+              "to": 34,
+              "startMs": 7145,
+              "endMs": 7270
+            },
+            {
+              "field": "item:1",
+              "from": 35,
+              "to": 38,
+              "startMs": 7295,
+              "endMs": 7470
+            },
+            {
+              "field": "item:1",
+              "from": 39,
+              "to": 49,
+              "startMs": 7520,
+              "endMs": 8295
+            },
+            {
+              "field": "item:1",
+              "from": 50,
+              "to": 52,
+              "startMs": 8345,
+              "endMs": 8470
+            },
+            {
+              "field": "item:1",
+              "from": 53,
+              "to": 57,
+              "startMs": 8520,
+              "endMs": 8745
+            },
+            {
+              "field": "item:1",
+              "from": 58,
+              "to": 65,
+              "startMs": 8795,
+              "endMs": 9445
+            },
+            {
+              "field": "item:1",
+              "from": 67,
+              "to": 74,
+              "startMs": 9975,
+              "endMs": 10450
+            },
+            {
+              "field": "item:1",
+              "from": 75,
+              "to": 76,
+              "startMs": 10475,
+              "endMs": 10500
+            },
+            {
+              "field": "item:1",
+              "from": 77,
+              "to": 82,
+              "startMs": 10550,
+              "endMs": 10900
+            },
+            {
+              "field": "item:1",
+              "from": 83,
+              "to": 85,
+              "startMs": 10925,
+              "endMs": 11075
+            },
+            {
+              "field": "item:1",
+              "from": 86,
+              "to": 89,
+              "startMs": 11150,
+              "endMs": 11500
+            },
+            {
+              "field": "item:2",
+              "from": 0,
+              "to": 8,
+              "startMs": 12085,
+              "endMs": 12560
+            },
+            {
+              "field": "item:2",
+              "from": 9,
+              "to": 10,
+              "startMs": 12585,
+              "endMs": 12610
+            },
+            {
+              "field": "item:2",
+              "from": 11,
+              "to": 14,
+              "startMs": 12660,
+              "endMs": 12760
+            },
+            {
+              "field": "item:2",
+              "from": 15,
+              "to": 19,
+              "startMs": 12810,
+              "endMs": 13010
+            },
+            {
+              "field": "item:2",
+              "from": 20,
+              "to": 25,
+              "startMs": 13060,
+              "endMs": 13360
+            },
+            {
+              "field": "item:2",
+              "from": 26,
+              "to": 28,
+              "startMs": 13385,
+              "endMs": 13485
+            },
+            {
+              "field": "item:2",
+              "from": 29,
+              "to": 33,
+              "startMs": 13535,
+              "endMs": 14085
+            },
+            {
+              "field": "item:2",
+              "from": 34,
+              "to": 36,
+              "startMs": 14185,
+              "endMs": 14260
+            },
+            {
+              "field": "item:2",
+              "from": 37,
+              "to": 38,
+              "startMs": 14285,
+              "endMs": 14310
+            },
+            {
+              "field": "item:2",
+              "from": 39,
+              "to": 42,
+              "startMs": 14360,
+              "endMs": 14560
+            },
+            {
+              "field": "item:2",
+              "from": 43,
+              "to": 49,
+              "startMs": 14610,
+              "endMs": 15010
+            },
+            {
+              "field": "item:2",
+              "from": 50,
+              "to": 52,
+              "startMs": 15085,
+              "endMs": 15185
+            },
+            {
+              "field": "item:2",
+              "from": 53,
+              "to": 54,
+              "startMs": 15210,
+              "endMs": 15260
+            },
+            {
+              "field": "item:2",
+              "from": 55,
+              "to": 61,
+              "startMs": 15310,
+              "endMs": 15710
+            },
+            {
+              "field": "item:2",
+              "from": 62,
+              "to": 64,
+              "startMs": 15735,
+              "endMs": 15785
+            },
+            {
+              "field": "item:2",
+              "from": 65,
+              "to": 73,
+              "startMs": 15835,
+              "endMs": 16260
+            },
+            {
+              "field": "item:2",
+              "from": 74,
+              "to": 78,
+              "startMs": 16310,
+              "endMs": 16760
+            }
+          ],
+          "normalizedScript": "Escreva um componente Cartao que recebe titulo e o mostra em um h2\nCom map transforme dois jogos com IDs diferentes em dois cartões\nEscolha o valor de key\nExplique o que deve mudar na tela se o pai trocar só o título do primeiro jogo"
+        }
+      }
+    },
+    {
+      "id": "percurso:react-componentes:resolucao",
+      "sectionId": "fechamento",
+      "kind": "revealed-answer",
+      "label": "Resolução da etapa",
+      "textHash": "f9ed492c647cb81be3aa0a4d76624ef6d82abd19d528df9c72df7222e970dda5",
+      "clipKey": "663ee4ac5d068c4e4deffb1e",
+      "audio": {
+        "santa": {
+          "src": "santa/percurso__react-componentes__resolucao.mp3",
+          "durationMs": 18560,
+          "bytes": 149184,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "text",
+              "from": 2,
+              "to": 7,
+              "startMs": 460,
+              "endMs": 810
+            },
+            {
+              "field": "text",
+              "from": 8,
+              "to": 12,
+              "startMs": 860,
+              "endMs": 1110
+            },
+            {
+              "field": "text",
+              "from": 13,
+              "to": 21,
+              "startMs": 1160,
+              "endMs": 1685
+            },
+            {
+              "field": "text",
+              "from": 22,
+              "to": 39,
+              "startMs": 1735,
+              "endMs": 3485
+            },
+            {
+              "field": "text",
+              "from": 41,
+              "to": 42,
+              "startMs": 4040,
+              "endMs": 4090
+            },
+            {
+              "field": "text",
+              "from": 43,
+              "to": 48,
+              "startMs": 4140,
+              "endMs": 4465
+            },
+            {
+              "field": "text",
+              "from": 49,
+              "to": 53,
+              "startMs": 4515,
+              "endMs": 4740
+            },
+            {
+              "field": "text",
+              "from": 54,
+              "to": 58,
+              "startMs": 4790,
+              "endMs": 5090
+            },
+            {
+              "field": "text",
+              "from": 59,
+              "to": 73,
+              "startMs": 5140,
+              "endMs": 6065
+            },
+            {
+              "field": "text",
+              "from": 77,
+              "to": 84,
+              "startMs": 6115,
+              "endMs": 6490
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 97,
+              "startMs": 6540,
+              "endMs": 7315
+            },
+            {
+              "field": "text",
+              "from": 99,
+              "to": 118,
+              "startMs": 7340,
+              "endMs": 8765
+            },
+            {
+              "field": "text",
+              "from": 125,
+              "to": 126,
+              "startMs": 9270,
+              "endMs": 9320
+            },
+            {
+              "field": "text",
+              "from": 127,
+              "to": 132,
+              "startMs": 9395,
+              "endMs": 9620
+            },
+            {
+              "field": "text",
+              "from": 133,
+              "to": 140,
+              "startMs": 9645,
+              "endMs": 10170
+            },
+            {
+              "field": "text",
+              "from": 141,
+              "to": 148,
+              "startMs": 10220,
+              "endMs": 10745
+            },
+            {
+              "field": "text",
+              "from": 149,
+              "to": 160,
+              "startMs": 10795,
+              "endMs": 11570
+            },
+            {
+              "field": "text",
+              "from": 161,
+              "to": 165,
+              "startMs": 11645,
+              "endMs": 11895
+            },
+            {
+              "field": "text",
+              "from": 166,
+              "to": 172,
+              "startMs": 11945,
+              "endMs": 12470
+            },
+            {
+              "field": "text",
+              "from": 174,
+              "to": 177,
+              "startMs": 13025,
+              "endMs": 13175
+            },
+            {
+              "field": "text",
+              "from": 178,
+              "to": 180,
+              "startMs": 13225,
+              "endMs": 13350
+            },
+            {
+              "field": "text",
+              "from": 181,
+              "to": 183,
+              "startMs": 13375,
+              "endMs": 13450
+            },
+            {
+              "field": "text",
+              "from": 184,
+              "to": 190,
+              "startMs": 13500,
+              "endMs": 13900
+            },
+            {
+              "field": "text",
+              "from": 191,
+              "to": 200,
+              "startMs": 13950,
+              "endMs": 14875
+            },
+            {
+              "field": "text",
+              "from": 202,
+              "to": 203,
+              "startMs": 15000,
+              "endMs": 15050
+            },
+            {
+              "field": "text",
+              "from": 204,
+              "to": 209,
+              "startMs": 15100,
+              "endMs": 15450
+            },
+            {
+              "field": "text",
+              "from": 210,
+              "to": 218,
+              "startMs": 15475,
+              "endMs": 16050
+            },
+            {
+              "field": "text",
+              "from": 219,
+              "to": 220,
+              "startMs": 16075,
+              "endMs": 16125
+            },
+            {
+              "field": "text",
+              "from": 221,
+              "to": 226,
+              "startMs": 16200,
+              "endMs": 16575
+            },
+            {
+              "field": "text",
+              "from": 227,
+              "to": 241,
+              "startMs": 16625,
+              "endMs": 17575
+            },
+            {
+              "field": "text",
+              "from": 242,
+              "to": 244,
+              "startMs": 17625,
+              "endMs": 17725
+            },
+            {
+              "field": "text",
+              "from": 245,
+              "to": 248,
+              "startMs": 17775,
+              "endMs": 18375
+            }
+          ],
+          "normalizedScript": "O filho pode retornar <h2>{titulo}< h2>\nA lista pode usar jogos map(jogo <Cartao key {jogo id titulo {jogo titulo\nA chave estável permite identificar cada cartão\nCom só um título diferente o React atualiza o texto correspondente no d o m"
+        },
+        "dora": {
+          "src": "dora/percurso__react-componentes__resolucao.mp3",
+          "durationMs": 17785,
+          "bytes": 143040,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "text",
+              "from": 2,
+              "to": 7,
+              "startMs": 460,
+              "endMs": 785
+            },
+            {
+              "field": "text",
+              "from": 8,
+              "to": 12,
+              "startMs": 835,
+              "endMs": 1085
+            },
+            {
+              "field": "text",
+              "from": 13,
+              "to": 21,
+              "startMs": 1135,
+              "endMs": 1685
+            },
+            {
+              "field": "text",
+              "from": 22,
+              "to": 39,
+              "startMs": 1735,
+              "endMs": 3385
+            },
+            {
+              "field": "text",
+              "from": 41,
+              "to": 42,
+              "startMs": 3940,
+              "endMs": 3990
+            },
+            {
+              "field": "text",
+              "from": 43,
+              "to": 48,
+              "startMs": 4040,
+              "endMs": 4340
+            },
+            {
+              "field": "text",
+              "from": 49,
+              "to": 53,
+              "startMs": 4390,
+              "endMs": 4615
+            },
+            {
+              "field": "text",
+              "from": 54,
+              "to": 58,
+              "startMs": 4665,
+              "endMs": 4940
+            },
+            {
+              "field": "text",
+              "from": 59,
+              "to": 73,
+              "startMs": 4990,
+              "endMs": 5940
+            },
+            {
+              "field": "text",
+              "from": 77,
+              "to": 84,
+              "startMs": 5990,
+              "endMs": 6390
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 97,
+              "startMs": 6440,
+              "endMs": 7165
+            },
+            {
+              "field": "text",
+              "from": 99,
+              "to": 118,
+              "startMs": 7190,
+              "endMs": 8465
+            },
+            {
+              "field": "text",
+              "from": 125,
+              "to": 126,
+              "startMs": 8970,
+              "endMs": 9020
+            },
+            {
+              "field": "text",
+              "from": 127,
+              "to": 132,
+              "startMs": 9095,
+              "endMs": 9320
+            },
+            {
+              "field": "text",
+              "from": 133,
+              "to": 140,
+              "startMs": 9345,
+              "endMs": 9870
+            },
+            {
+              "field": "text",
+              "from": 141,
+              "to": 148,
+              "startMs": 9920,
+              "endMs": 10420
+            },
+            {
+              "field": "text",
+              "from": 149,
+              "to": 160,
+              "startMs": 10470,
+              "endMs": 11245
+            },
+            {
+              "field": "text",
+              "from": 161,
+              "to": 165,
+              "startMs": 11295,
+              "endMs": 11545
+            },
+            {
+              "field": "text",
+              "from": 166,
+              "to": 172,
+              "startMs": 11595,
+              "endMs": 12070
+            },
+            {
+              "field": "text",
+              "from": 174,
+              "to": 177,
+              "startMs": 12625,
+              "endMs": 12775
+            },
+            {
+              "field": "text",
+              "from": 178,
+              "to": 180,
+              "startMs": 12825,
+              "endMs": 12950
+            },
+            {
+              "field": "text",
+              "from": 181,
+              "to": 183,
+              "startMs": 12975,
+              "endMs": 13050
+            },
+            {
+              "field": "text",
+              "from": 184,
+              "to": 190,
+              "startMs": 13100,
+              "endMs": 13475
+            },
+            {
+              "field": "text",
+              "from": 191,
+              "to": 200,
+              "startMs": 13525,
+              "endMs": 14450
+            },
+            {
+              "field": "text",
+              "from": 202,
+              "to": 203,
+              "startMs": 14575,
+              "endMs": 14625
+            },
+            {
+              "field": "text",
+              "from": 204,
+              "to": 209,
+              "startMs": 14675,
+              "endMs": 15000
+            },
+            {
+              "field": "text",
+              "from": 210,
+              "to": 218,
+              "startMs": 15025,
+              "endMs": 15550
+            },
+            {
+              "field": "text",
+              "from": 219,
+              "to": 220,
+              "startMs": 15575,
+              "endMs": 15625
+            },
+            {
+              "field": "text",
+              "from": 221,
+              "to": 226,
+              "startMs": 15700,
+              "endMs": 16050
+            },
+            {
+              "field": "text",
+              "from": 227,
+              "to": 241,
+              "startMs": 16100,
+              "endMs": 16925
+            },
+            {
+              "field": "text",
+              "from": 242,
+              "to": 244,
+              "startMs": 16950,
+              "endMs": 17050
+            },
+            {
+              "field": "text",
+              "from": 245,
+              "to": 248,
+              "startMs": 17100,
+              "endMs": 17600
+            }
+          ],
+          "normalizedScript": "O filho pode retornar <h2>{titulo}< h2>\nA lista pode usar jogos map(jogo <Cartao key {jogo id titulo {jogo titulo\nA chave estável permite identificar cada cartão\nCom só um título diferente o React atualiza o texto correspondente no d o m"
         }
       }
     },

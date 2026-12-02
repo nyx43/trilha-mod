@@ -9,14 +9,14 @@
     "santa",
     "dora"
   ],
-  "generatedAt": "2026-12-01T23:46:45.540742+00:00",
+  "generatedAt": "2026-12-02T17:22:05.447504+00:00",
   "totalDurationMs": {
-    "santa": 1406363,
-    "dora": 1365136
+    "santa": 1519178,
+    "dora": 1475301
   },
   "totalBytes": {
-    "santa": 11311440,
-    "dora": 10981200
+    "santa": 12217296,
+    "dora": 11865744
   },
   "clips": [
     {
@@ -1486,6 +1486,510 @@
             }
           ],
           "normalizedScript": "Quando você paga um Pix pede um lanche no i Food ou consulta o saldo no app do banco a tela do celular não guarda nada ela pergunta a uma a pê i um programa no servidor que responde a pedidos de outros programas\nQuem trabalha com backend constrói essas a pê ís quem faz frontend e quem testa conversa com elas todo dia\nSaber pedir do jeito certo e entender cada resposta é o idioma comum entre essas três profissões"
+        }
+      }
+    },
+    {
+      "id": "percurso:http-e-api-rest:foco",
+      "sectionId": "hook",
+      "kind": "callout",
+      "label": "Como estudar esta etapa",
+      "textHash": "66b76299526c6ba5caac3de8d4c259a3773a2aa33b457c4f85c4c5363889a05d",
+      "clipKey": "c25ab3b2bfab4de2a00b816f",
+      "audio": {
+        "santa": {
+          "src": "santa/percurso__http-e-api-rest__foco.mp3",
+          "durationMs": 12485,
+          "bytes": 100608,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "title",
+              "from": 0,
+              "to": 4,
+              "startMs": 285,
+              "endMs": 460
+            },
+            {
+              "field": "title",
+              "from": 5,
+              "to": 12,
+              "startMs": 485,
+              "endMs": 1010
+            },
+            {
+              "field": "title",
+              "from": 13,
+              "to": 17,
+              "startMs": 1035,
+              "endMs": 1235
+            },
+            {
+              "field": "title",
+              "from": 18,
+              "to": 23,
+              "startMs": 1260,
+              "endMs": 1885
+            },
+            {
+              "field": "text",
+              "from": 0,
+              "to": 5,
+              "startMs": 2470,
+              "endMs": 2820
+            },
+            {
+              "field": "text",
+              "from": 6,
+              "to": 8,
+              "startMs": 2845,
+              "endMs": 2920
+            },
+            {
+              "field": "text",
+              "from": 9,
+              "to": 14,
+              "startMs": 2970,
+              "endMs": 3320
+            },
+            {
+              "field": "text",
+              "from": 15,
+              "to": 22,
+              "startMs": 3370,
+              "endMs": 3845
+            },
+            {
+              "field": "text",
+              "from": 23,
+              "to": 25,
+              "startMs": 3870,
+              "endMs": 3945
+            },
+            {
+              "field": "text",
+              "from": 26,
+              "to": 32,
+              "startMs": 3995,
+              "endMs": 4445
+            },
+            {
+              "field": "text",
+              "from": 33,
+              "to": 35,
+              "startMs": 4495,
+              "endMs": 4595
+            },
+            {
+              "field": "text",
+              "from": 36,
+              "to": 39,
+              "startMs": 4695,
+              "endMs": 5045
+            },
+            {
+              "field": "text",
+              "from": 41,
+              "to": 42,
+              "startMs": 5600,
+              "endMs": 5650
+            },
+            {
+              "field": "text",
+              "from": 43,
+              "to": 47,
+              "startMs": 5700,
+              "endMs": 5950
+            },
+            {
+              "field": "text",
+              "from": 48,
+              "to": 55,
+              "startMs": 6000,
+              "endMs": 6525
+            },
+            {
+              "field": "text",
+              "from": 57,
+              "to": 61,
+              "startMs": 6600,
+              "endMs": 6875
+            },
+            {
+              "field": "text",
+              "from": 62,
+              "to": 63,
+              "startMs": 6900,
+              "endMs": 6925
+            },
+            {
+              "field": "text",
+              "from": 64,
+              "to": 67,
+              "startMs": 6975,
+              "endMs": 7050
+            },
+            {
+              "field": "text",
+              "from": 68,
+              "to": 72,
+              "startMs": 7100,
+              "endMs": 7300
+            },
+            {
+              "field": "text",
+              "from": 73,
+              "to": 75,
+              "startMs": 7325,
+              "endMs": 7375
+            },
+            {
+              "field": "text",
+              "from": 76,
+              "to": 83,
+              "startMs": 7425,
+              "endMs": 8250
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 86,
+              "startMs": 8375,
+              "endMs": 8425
+            },
+            {
+              "field": "text",
+              "from": 87,
+              "to": 90,
+              "startMs": 8475,
+              "endMs": 8550
+            },
+            {
+              "field": "text",
+              "from": 91,
+              "to": 94,
+              "startMs": 8600,
+              "endMs": 8750
+            },
+            {
+              "field": "text",
+              "from": 95,
+              "to": 97,
+              "startMs": 8775,
+              "endMs": 8875
+            },
+            {
+              "field": "text",
+              "from": 98,
+              "to": 108,
+              "startMs": 8925,
+              "endMs": 9600
+            },
+            {
+              "field": "text",
+              "from": 109,
+              "to": 110,
+              "startMs": 9625,
+              "endMs": 9650
+            },
+            {
+              "field": "text",
+              "from": 111,
+              "to": 115,
+              "startMs": 9700,
+              "endMs": 9925
+            },
+            {
+              "field": "text",
+              "from": 116,
+              "to": 122,
+              "startMs": 10000,
+              "endMs": 10475
+            },
+            {
+              "field": "text",
+              "from": 123,
+              "to": 124,
+              "startMs": 10525,
+              "endMs": 10575
+            },
+            {
+              "field": "text",
+              "from": 125,
+              "to": 130,
+              "startMs": 10650,
+              "endMs": 11000
+            },
+            {
+              "field": "text",
+              "from": 131,
+              "to": 135,
+              "startMs": 11050,
+              "endMs": 11250
+            },
+            {
+              "field": "text",
+              "from": 136,
+              "to": 142,
+              "startMs": 11275,
+              "endMs": 11650
+            },
+            {
+              "field": "text",
+              "from": 143,
+              "to": 150,
+              "startMs": 11700,
+              "endMs": 12300
+            }
+          ],
+          "normalizedScript": "Como estudar esta etapa\nTrace um único recurso do começo ao fim\nA cada chamada diga o que muda no recurso o que vai na requisição e qual status e corpo você espera receber"
+        },
+        "dora": {
+          "src": "dora/percurso__http-e-api-rest__foco.mp3",
+          "durationMs": 12285,
+          "bytes": 98880,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "title",
+              "from": 0,
+              "to": 4,
+              "startMs": 285,
+              "endMs": 485
+            },
+            {
+              "field": "title",
+              "from": 5,
+              "to": 12,
+              "startMs": 510,
+              "endMs": 1035
+            },
+            {
+              "field": "title",
+              "from": 13,
+              "to": 17,
+              "startMs": 1085,
+              "endMs": 1285
+            },
+            {
+              "field": "title",
+              "from": 18,
+              "to": 23,
+              "startMs": 1310,
+              "endMs": 1910
+            },
+            {
+              "field": "text",
+              "from": 0,
+              "to": 5,
+              "startMs": 2495,
+              "endMs": 2845
+            },
+            {
+              "field": "text",
+              "from": 6,
+              "to": 8,
+              "startMs": 2870,
+              "endMs": 2945
+            },
+            {
+              "field": "text",
+              "from": 9,
+              "to": 14,
+              "startMs": 2995,
+              "endMs": 3395
+            },
+            {
+              "field": "text",
+              "from": 15,
+              "to": 22,
+              "startMs": 3445,
+              "endMs": 3895
+            },
+            {
+              "field": "text",
+              "from": 23,
+              "to": 25,
+              "startMs": 3920,
+              "endMs": 3995
+            },
+            {
+              "field": "text",
+              "from": 26,
+              "to": 32,
+              "startMs": 4045,
+              "endMs": 4445
+            },
+            {
+              "field": "text",
+              "from": 33,
+              "to": 35,
+              "startMs": 4495,
+              "endMs": 4595
+            },
+            {
+              "field": "text",
+              "from": 36,
+              "to": 39,
+              "startMs": 4670,
+              "endMs": 5020
+            },
+            {
+              "field": "text",
+              "from": 41,
+              "to": 42,
+              "startMs": 5575,
+              "endMs": 5625
+            },
+            {
+              "field": "text",
+              "from": 43,
+              "to": 47,
+              "startMs": 5675,
+              "endMs": 5925
+            },
+            {
+              "field": "text",
+              "from": 48,
+              "to": 55,
+              "startMs": 5975,
+              "endMs": 6525
+            },
+            {
+              "field": "text",
+              "from": 57,
+              "to": 61,
+              "startMs": 6625,
+              "endMs": 6900
+            },
+            {
+              "field": "text",
+              "from": 62,
+              "to": 63,
+              "startMs": 6925,
+              "endMs": 6950
+            },
+            {
+              "field": "text",
+              "from": 64,
+              "to": 67,
+              "startMs": 7000,
+              "endMs": 7075
+            },
+            {
+              "field": "text",
+              "from": 68,
+              "to": 72,
+              "startMs": 7125,
+              "endMs": 7325
+            },
+            {
+              "field": "text",
+              "from": 73,
+              "to": 75,
+              "startMs": 7350,
+              "endMs": 7400
+            },
+            {
+              "field": "text",
+              "from": 76,
+              "to": 83,
+              "startMs": 7450,
+              "endMs": 8250
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 86,
+              "startMs": 8375,
+              "endMs": 8425
+            },
+            {
+              "field": "text",
+              "from": 87,
+              "to": 90,
+              "startMs": 8475,
+              "endMs": 8550
+            },
+            {
+              "field": "text",
+              "from": 91,
+              "to": 94,
+              "startMs": 8600,
+              "endMs": 8750
+            },
+            {
+              "field": "text",
+              "from": 95,
+              "to": 97,
+              "startMs": 8775,
+              "endMs": 8850
+            },
+            {
+              "field": "text",
+              "from": 98,
+              "to": 108,
+              "startMs": 8900,
+              "endMs": 9525
+            },
+            {
+              "field": "text",
+              "from": 109,
+              "to": 110,
+              "startMs": 9575,
+              "endMs": 9600
+            },
+            {
+              "field": "text",
+              "from": 111,
+              "to": 115,
+              "startMs": 9650,
+              "endMs": 9875
+            },
+            {
+              "field": "text",
+              "from": 116,
+              "to": 122,
+              "startMs": 9925,
+              "endMs": 10350
+            },
+            {
+              "field": "text",
+              "from": 123,
+              "to": 124,
+              "startMs": 10400,
+              "endMs": 10450
+            },
+            {
+              "field": "text",
+              "from": 125,
+              "to": 130,
+              "startMs": 10500,
+              "endMs": 10825
+            },
+            {
+              "field": "text",
+              "from": 131,
+              "to": 135,
+              "startMs": 10875,
+              "endMs": 11075
+            },
+            {
+              "field": "text",
+              "from": 136,
+              "to": 142,
+              "startMs": 11100,
+              "endMs": 11450
+            },
+            {
+              "field": "text",
+              "from": 143,
+              "to": 150,
+              "startMs": 11475,
+              "endMs": 12100
+            }
+          ],
+          "normalizedScript": "Como estudar esta etapa\nTrace um único recurso do começo ao fim\nA cada chamada diga o que muda no recurso o que vai na requisição e qual status e corpo você espera receber"
         }
       }
     },
@@ -43029,6 +43533,3044 @@
             }
           ],
           "normalizedScript": "Em r e s t a u érre éle nomeia o recurso e o método diz a ação get lê post cria put e patch alteram delete apaga\nOs dados viajam em Jason e o status resume o resultado 2xx deu certo 4xx o pedido precisa mudar 5xx o servidor falhou\nget put e delete são idempotentes post não é e pode ser protegido por uma chave de idempotência\nListas são paginadas com limite máximo e toda entrada é validada no servidor com erros num formato consistente\nO contrato por exemplo em Open API é a promessa da a pê i mudanças incompatíveis pedem uma nova versão"
+        }
+      }
+    },
+    {
+      "id": "percurso:http-e-api-rest:resumo",
+      "sectionId": "fechamento",
+      "kind": "fechamento-recap",
+      "label": "Resumo da etapa",
+      "textHash": "beea71a4f1f2c28aefde4e8fa5259c401a07cc14df69c1a30eedcfe446e90181",
+      "clipKey": "282e5e9664af791b95114770",
+      "audio": {
+        "santa": {
+          "src": "santa/percurso__http-e-api-rest__resumo.mp3",
+          "durationMs": 27465,
+          "bytes": 220416,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "item:0",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "item:0",
+              "from": 2,
+              "to": 5,
+              "startMs": 410,
+              "endMs": 1110
+            },
+            {
+              "field": "item:0",
+              "from": 6,
+              "to": 16,
+              "startMs": 1160,
+              "endMs": 1885
+            },
+            {
+              "field": "item:0",
+              "from": 17,
+              "to": 18,
+              "startMs": 1910,
+              "endMs": 1935
+            },
+            {
+              "field": "item:0",
+              "from": 19,
+              "to": 26,
+              "startMs": 1985,
+              "endMs": 2610
+            },
+            {
+              "field": "item:0",
+              "from": 28,
+              "to": 29,
+              "startMs": 3165,
+              "endMs": 3215
+            },
+            {
+              "field": "item:0",
+              "from": 30,
+              "to": 36,
+              "startMs": 3265,
+              "endMs": 3690
+            },
+            {
+              "field": "item:0",
+              "from": 37,
+              "to": 43,
+              "startMs": 3715,
+              "endMs": 4340
+            },
+            {
+              "field": "item:0",
+              "from": 44,
+              "to": 45,
+              "startMs": 4390,
+              "endMs": 4415
+            },
+            {
+              "field": "item:0",
+              "from": 46,
+              "to": 54,
+              "startMs": 4440,
+              "endMs": 5215
+            },
+            {
+              "field": "item:0",
+              "from": 56,
+              "to": 59,
+              "startMs": 5770,
+              "endMs": 6070
+            },
+            {
+              "field": "item:0",
+              "from": 60,
+              "to": 63,
+              "startMs": 6120,
+              "endMs": 6295
+            },
+            {
+              "field": "item:0",
+              "from": 64,
+              "to": 68,
+              "startMs": 6345,
+              "endMs": 6520
+            },
+            {
+              "field": "item:0",
+              "from": 69,
+              "to": 79,
+              "startMs": 6570,
+              "endMs": 7345
+            },
+            {
+              "field": "item:0",
+              "from": 80,
+              "to": 81,
+              "startMs": 7395,
+              "endMs": 7445
+            },
+            {
+              "field": "item:0",
+              "from": 82,
+              "to": 87,
+              "startMs": 7520,
+              "endMs": 7870
+            },
+            {
+              "field": "item:0",
+              "from": 88,
+              "to": 92,
+              "startMs": 7920,
+              "endMs": 8045
+            },
+            {
+              "field": "item:0",
+              "from": 93,
+              "to": 100,
+              "startMs": 8070,
+              "endMs": 8520
+            },
+            {
+              "field": "item:0",
+              "from": 101,
+              "to": 107,
+              "startMs": 8570,
+              "endMs": 8870
+            },
+            {
+              "field": "item:0",
+              "from": 108,
+              "to": 119,
+              "startMs": 8895,
+              "endMs": 9870
+            },
+            {
+              "field": "item:1",
+              "from": 0,
+              "to": 4,
+              "startMs": 10505,
+              "endMs": 10730
+            },
+            {
+              "field": "item:1",
+              "from": 5,
+              "to": 11,
+              "startMs": 10780,
+              "endMs": 11280
+            },
+            {
+              "field": "item:1",
+              "from": 13,
+              "to": 23,
+              "startMs": 11355,
+              "endMs": 12080
+            },
+            {
+              "field": "item:1",
+              "from": 24,
+              "to": 25,
+              "startMs": 12130,
+              "endMs": 12180
+            },
+            {
+              "field": "item:1",
+              "from": 26,
+              "to": 31,
+              "startMs": 12230,
+              "endMs": 12530
+            },
+            {
+              "field": "item:1",
+              "from": 32,
+              "to": 34,
+              "startMs": 12555,
+              "endMs": 12655
+            },
+            {
+              "field": "item:1",
+              "from": 35,
+              "to": 43,
+              "startMs": 12705,
+              "endMs": 13430
+            },
+            {
+              "field": "item:1",
+              "from": 45,
+              "to": 48,
+              "startMs": 13960,
+              "endMs": 14110
+            },
+            {
+              "field": "item:1",
+              "from": 49,
+              "to": 57,
+              "startMs": 14160,
+              "endMs": 14710
+            },
+            {
+              "field": "item:1",
+              "from": 58,
+              "to": 61,
+              "startMs": 14760,
+              "endMs": 15910
+            },
+            {
+              "field": "item:1",
+              "from": 62,
+              "to": 65,
+              "startMs": 15960,
+              "endMs": 16185
+            },
+            {
+              "field": "item:1",
+              "from": 66,
+              "to": 71,
+              "startMs": 16235,
+              "endMs": 16535
+            },
+            {
+              "field": "item:1",
+              "from": 72,
+              "to": 77,
+              "startMs": 16585,
+              "endMs": 17185
+            },
+            {
+              "field": "item:2",
+              "from": 0,
+              "to": 2,
+              "startMs": 17820,
+              "endMs": 18070
+            },
+            {
+              "field": "item:2",
+              "from": 3,
+              "to": 7,
+              "startMs": 18120,
+              "endMs": 18795
+            },
+            {
+              "field": "item:2",
+              "from": 9,
+              "to": 13,
+              "startMs": 18895,
+              "endMs": 19145
+            },
+            {
+              "field": "item:2",
+              "from": 14,
+              "to": 20,
+              "startMs": 19195,
+              "endMs": 19670
+            },
+            {
+              "field": "item:2",
+              "from": 21,
+              "to": 25,
+              "startMs": 19720,
+              "endMs": 19945
+            },
+            {
+              "field": "item:2",
+              "from": 26,
+              "to": 27,
+              "startMs": 19970,
+              "endMs": 19995
+            },
+            {
+              "field": "item:2",
+              "from": 28,
+              "to": 36,
+              "startMs": 20045,
+              "endMs": 20520
+            },
+            {
+              "field": "item:2",
+              "from": 37,
+              "to": 47,
+              "startMs": 20545,
+              "endMs": 21295
+            },
+            {
+              "field": "item:2",
+              "from": 49,
+              "to": 57,
+              "startMs": 21825,
+              "endMs": 22425
+            },
+            {
+              "field": "item:2",
+              "from": 58,
+              "to": 67,
+              "startMs": 22475,
+              "endMs": 23125
+            },
+            {
+              "field": "item:2",
+              "from": 68,
+              "to": 70,
+              "startMs": 23150,
+              "endMs": 23250
+            },
+            {
+              "field": "item:2",
+              "from": 71,
+              "to": 76,
+              "startMs": 23300,
+              "endMs": 23775
+            },
+            {
+              "field": "item:2",
+              "from": 78,
+              "to": 87,
+              "startMs": 24330,
+              "endMs": 25030
+            },
+            {
+              "field": "item:2",
+              "from": 88,
+              "to": 93,
+              "startMs": 25080,
+              "endMs": 25405
+            },
+            {
+              "field": "item:2",
+              "from": 94,
+              "to": 102,
+              "startMs": 25455,
+              "endMs": 25930
+            },
+            {
+              "field": "item:2",
+              "from": 103,
+              "to": 111,
+              "startMs": 25980,
+              "endMs": 26530
+            },
+            {
+              "field": "item:2",
+              "from": 112,
+              "to": 114,
+              "startMs": 26555,
+              "endMs": 26705
+            },
+            {
+              "field": "item:2",
+              "from": 115,
+              "to": 120,
+              "startMs": 26780,
+              "endMs": 27305
+            }
+          ],
+          "normalizedScript": "A u érre éle identifica o recurso\nO método indica a operação\nUse put para substituir e patch para alterar campos específicos\nLeia status cabeçalhos e corpo em conjunto\nUma resposta duzentos e quatro tem corpo vazio\nEm r e s t cada pedido leva o contexto necessário\nRecursos continuam no banco\nRespostas podem declarar política de cache"
+        },
+        "dora": {
+          "src": "dora/percurso__http-e-api-rest__resumo.mp3",
+          "durationMs": 26365,
+          "bytes": 211584,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "item:0",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "item:0",
+              "from": 2,
+              "to": 5,
+              "startMs": 410,
+              "endMs": 1135
+            },
+            {
+              "field": "item:0",
+              "from": 6,
+              "to": 16,
+              "startMs": 1185,
+              "endMs": 1860
+            },
+            {
+              "field": "item:0",
+              "from": 17,
+              "to": 18,
+              "startMs": 1885,
+              "endMs": 1910
+            },
+            {
+              "field": "item:0",
+              "from": 19,
+              "to": 26,
+              "startMs": 1935,
+              "endMs": 2535
+            },
+            {
+              "field": "item:0",
+              "from": 28,
+              "to": 29,
+              "startMs": 3090,
+              "endMs": 3140
+            },
+            {
+              "field": "item:0",
+              "from": 30,
+              "to": 36,
+              "startMs": 3190,
+              "endMs": 3640
+            },
+            {
+              "field": "item:0",
+              "from": 37,
+              "to": 43,
+              "startMs": 3665,
+              "endMs": 4240
+            },
+            {
+              "field": "item:0",
+              "from": 44,
+              "to": 45,
+              "startMs": 4290,
+              "endMs": 4315
+            },
+            {
+              "field": "item:0",
+              "from": 46,
+              "to": 54,
+              "startMs": 4340,
+              "endMs": 5065
+            },
+            {
+              "field": "item:0",
+              "from": 56,
+              "to": 59,
+              "startMs": 5620,
+              "endMs": 5895
+            },
+            {
+              "field": "item:0",
+              "from": 60,
+              "to": 63,
+              "startMs": 5945,
+              "endMs": 6095
+            },
+            {
+              "field": "item:0",
+              "from": 64,
+              "to": 68,
+              "startMs": 6145,
+              "endMs": 6320
+            },
+            {
+              "field": "item:0",
+              "from": 69,
+              "to": 79,
+              "startMs": 6370,
+              "endMs": 7095
+            },
+            {
+              "field": "item:0",
+              "from": 80,
+              "to": 81,
+              "startMs": 7170,
+              "endMs": 7220
+            },
+            {
+              "field": "item:0",
+              "from": 82,
+              "to": 87,
+              "startMs": 7295,
+              "endMs": 7595
+            },
+            {
+              "field": "item:0",
+              "from": 88,
+              "to": 92,
+              "startMs": 7645,
+              "endMs": 7770
+            },
+            {
+              "field": "item:0",
+              "from": 93,
+              "to": 100,
+              "startMs": 7795,
+              "endMs": 8220
+            },
+            {
+              "field": "item:0",
+              "from": 101,
+              "to": 107,
+              "startMs": 8270,
+              "endMs": 8545
+            },
+            {
+              "field": "item:0",
+              "from": 108,
+              "to": 119,
+              "startMs": 8570,
+              "endMs": 9545
+            },
+            {
+              "field": "item:1",
+              "from": 0,
+              "to": 4,
+              "startMs": 10180,
+              "endMs": 10405
+            },
+            {
+              "field": "item:1",
+              "from": 5,
+              "to": 11,
+              "startMs": 10455,
+              "endMs": 10955
+            },
+            {
+              "field": "item:1",
+              "from": 13,
+              "to": 23,
+              "startMs": 11030,
+              "endMs": 11755
+            },
+            {
+              "field": "item:1",
+              "from": 24,
+              "to": 25,
+              "startMs": 11805,
+              "endMs": 11855
+            },
+            {
+              "field": "item:1",
+              "from": 26,
+              "to": 31,
+              "startMs": 11905,
+              "endMs": 12180
+            },
+            {
+              "field": "item:1",
+              "from": 32,
+              "to": 34,
+              "startMs": 12205,
+              "endMs": 12305
+            },
+            {
+              "field": "item:1",
+              "from": 35,
+              "to": 43,
+              "startMs": 12330,
+              "endMs": 12955
+            },
+            {
+              "field": "item:1",
+              "from": 45,
+              "to": 48,
+              "startMs": 13485,
+              "endMs": 13635
+            },
+            {
+              "field": "item:1",
+              "from": 49,
+              "to": 57,
+              "startMs": 13685,
+              "endMs": 14210
+            },
+            {
+              "field": "item:1",
+              "from": 58,
+              "to": 61,
+              "startMs": 14260,
+              "endMs": 15410
+            },
+            {
+              "field": "item:1",
+              "from": 62,
+              "to": 65,
+              "startMs": 15460,
+              "endMs": 15660
+            },
+            {
+              "field": "item:1",
+              "from": 66,
+              "to": 71,
+              "startMs": 15710,
+              "endMs": 15985
+            },
+            {
+              "field": "item:1",
+              "from": 72,
+              "to": 77,
+              "startMs": 16035,
+              "endMs": 16610
+            },
+            {
+              "field": "item:2",
+              "from": 0,
+              "to": 2,
+              "startMs": 17245,
+              "endMs": 17470
+            },
+            {
+              "field": "item:2",
+              "from": 3,
+              "to": 7,
+              "startMs": 17520,
+              "endMs": 18195
+            },
+            {
+              "field": "item:2",
+              "from": 9,
+              "to": 13,
+              "startMs": 18295,
+              "endMs": 18545
+            },
+            {
+              "field": "item:2",
+              "from": 14,
+              "to": 20,
+              "startMs": 18595,
+              "endMs": 19045
+            },
+            {
+              "field": "item:2",
+              "from": 21,
+              "to": 25,
+              "startMs": 19095,
+              "endMs": 19320
+            },
+            {
+              "field": "item:2",
+              "from": 26,
+              "to": 27,
+              "startMs": 19345,
+              "endMs": 19370
+            },
+            {
+              "field": "item:2",
+              "from": 28,
+              "to": 36,
+              "startMs": 19395,
+              "endMs": 19845
+            },
+            {
+              "field": "item:2",
+              "from": 37,
+              "to": 47,
+              "startMs": 19870,
+              "endMs": 20620
+            },
+            {
+              "field": "item:2",
+              "from": 49,
+              "to": 57,
+              "startMs": 21175,
+              "endMs": 21725
+            },
+            {
+              "field": "item:2",
+              "from": 58,
+              "to": 67,
+              "startMs": 21775,
+              "endMs": 22350
+            },
+            {
+              "field": "item:2",
+              "from": 68,
+              "to": 70,
+              "startMs": 22375,
+              "endMs": 22425
+            },
+            {
+              "field": "item:2",
+              "from": 71,
+              "to": 76,
+              "startMs": 22475,
+              "endMs": 22950
+            },
+            {
+              "field": "item:2",
+              "from": 78,
+              "to": 87,
+              "startMs": 23505,
+              "endMs": 24155
+            },
+            {
+              "field": "item:2",
+              "from": 88,
+              "to": 93,
+              "startMs": 24205,
+              "endMs": 24505
+            },
+            {
+              "field": "item:2",
+              "from": 94,
+              "to": 102,
+              "startMs": 24555,
+              "endMs": 25005
+            },
+            {
+              "field": "item:2",
+              "from": 103,
+              "to": 111,
+              "startMs": 25055,
+              "endMs": 25530
+            },
+            {
+              "field": "item:2",
+              "from": 112,
+              "to": 114,
+              "startMs": 25555,
+              "endMs": 25680
+            },
+            {
+              "field": "item:2",
+              "from": 115,
+              "to": 120,
+              "startMs": 25730,
+              "endMs": 26205
+            }
+          ],
+          "normalizedScript": "A u érre éle identifica o recurso\nO método indica a operação\nUse put para substituir e patch para alterar campos específicos\nLeia status cabeçalhos e corpo em conjunto\nUma resposta duzentos e quatro tem corpo vazio\nEm r e s t cada pedido leva o contexto necessário\nRecursos continuam no banco\nRespostas podem declarar política de cache"
+        }
+      }
+    },
+    {
+      "id": "percurso:http-e-api-rest:exemplo",
+      "sectionId": "fechamento",
+      "kind": "prose",
+      "label": "Exemplo da etapa",
+      "textHash": "4b186b68ca6f1fdf5c153a5668bd6bab4a4f150d81b73789e28dab79238b79a8",
+      "clipKey": "75cf1033eec3d537e3f1d6b4",
+      "audio": {
+        "santa": {
+          "src": "santa/percurso__http-e-api-rest__exemplo.mp3",
+          "durationMs": 23105,
+          "bytes": 185472,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 4,
+              "startMs": 285,
+              "endMs": 410
+            },
+            {
+              "field": "text",
+              "from": 5,
+              "to": 13,
+              "startMs": 460,
+              "endMs": 885
+            },
+            {
+              "field": "text",
+              "from": 14,
+              "to": 16,
+              "startMs": 935,
+              "endMs": 1060
+            },
+            {
+              "field": "text",
+              "from": 17,
+              "to": 18,
+              "startMs": 1085,
+              "endMs": 1110
+            },
+            {
+              "field": "text",
+              "from": 19,
+              "to": 24,
+              "startMs": 1160,
+              "endMs": 1485
+            },
+            {
+              "field": "text",
+              "from": 25,
+              "to": 27,
+              "startMs": 1510,
+              "endMs": 1610
+            },
+            {
+              "field": "text",
+              "from": 28,
+              "to": 32,
+              "startMs": 1660,
+              "endMs": 1885
+            },
+            {
+              "field": "text",
+              "from": 33,
+              "to": 35,
+              "startMs": 1935,
+              "endMs": 3035
+            },
+            {
+              "field": "text",
+              "from": 37,
+              "to": 42,
+              "startMs": 3160,
+              "endMs": 3435
+            },
+            {
+              "field": "text",
+              "from": 43,
+              "to": 48,
+              "startMs": 3485,
+              "endMs": 3735
+            },
+            {
+              "field": "text",
+              "from": 49,
+              "to": 58,
+              "startMs": 3785,
+              "endMs": 4985
+            },
+            {
+              "field": "text",
+              "from": 59,
+              "to": 62,
+              "startMs": 5035,
+              "endMs": 5185
+            },
+            {
+              "field": "text",
+              "from": 65,
+              "to": 70,
+              "startMs": 5235,
+              "endMs": 5660
+            },
+            {
+              "field": "text",
+              "from": 73,
+              "to": 75,
+              "startMs": 5785,
+              "endMs": 6285
+            },
+            {
+              "field": "text",
+              "from": 78,
+              "to": 79,
+              "startMs": 6840,
+              "endMs": 6890
+            },
+            {
+              "field": "text",
+              "from": 80,
+              "to": 83,
+              "startMs": 6940,
+              "endMs": 7365
+            },
+            {
+              "field": "text",
+              "from": 84,
+              "to": 88,
+              "startMs": 7440,
+              "endMs": 7715
+            },
+            {
+              "field": "text",
+              "from": 89,
+              "to": 98,
+              "startMs": 7765,
+              "endMs": 8290
+            },
+            {
+              "field": "text",
+              "from": 99,
+              "to": 102,
+              "startMs": 8340,
+              "endMs": 9090
+            },
+            {
+              "field": "text",
+              "from": 103,
+              "to": 105,
+              "startMs": 9140,
+              "endMs": 9390
+            },
+            {
+              "field": "text",
+              "from": 106,
+              "to": 109,
+              "startMs": 9440,
+              "endMs": 9565
+            },
+            {
+              "field": "text",
+              "from": 110,
+              "to": 111,
+              "startMs": 9590,
+              "endMs": 9640
+            },
+            {
+              "field": "text",
+              "from": 112,
+              "to": 116,
+              "startMs": 9690,
+              "endMs": 9940
+            },
+            {
+              "field": "text",
+              "from": 117,
+              "to": 127,
+              "startMs": 9965,
+              "endMs": 10865
+            },
+            {
+              "field": "text",
+              "from": 128,
+              "to": 130,
+              "startMs": 10965,
+              "endMs": 11040
+            },
+            {
+              "field": "text",
+              "from": 131,
+              "to": 134,
+              "startMs": 11090,
+              "endMs": 12115
+            },
+            {
+              "field": "text",
+              "from": 135,
+              "to": 137,
+              "startMs": 12140,
+              "endMs": 12215
+            },
+            {
+              "field": "text",
+              "from": 138,
+              "to": 145,
+              "startMs": 12265,
+              "endMs": 12840
+            },
+            {
+              "field": "text",
+              "from": 146,
+              "to": 149,
+              "startMs": 12890,
+              "endMs": 13040
+            },
+            {
+              "field": "text",
+              "from": 150,
+              "to": 155,
+              "startMs": 13090,
+              "endMs": 13365
+            },
+            {
+              "field": "text",
+              "from": 156,
+              "to": 161,
+              "startMs": 13415,
+              "endMs": 13940
+            },
+            {
+              "field": "text",
+              "from": 163,
+              "to": 166,
+              "startMs": 14470,
+              "endMs": 14620
+            },
+            {
+              "field": "text",
+              "from": 167,
+              "to": 170,
+              "startMs": 14645,
+              "endMs": 15070
+            },
+            {
+              "field": "text",
+              "from": 171,
+              "to": 175,
+              "startMs": 15145,
+              "endMs": 15470
+            },
+            {
+              "field": "text",
+              "from": 176,
+              "to": 182,
+              "startMs": 15495,
+              "endMs": 15920
+            },
+            {
+              "field": "text",
+              "from": 183,
+              "to": 194,
+              "startMs": 15970,
+              "endMs": 16770
+            },
+            {
+              "field": "text",
+              "from": 195,
+              "to": 199,
+              "startMs": 16820,
+              "endMs": 16945
+            },
+            {
+              "field": "text",
+              "from": 200,
+              "to": 207,
+              "startMs": 16970,
+              "endMs": 17445
+            },
+            {
+              "field": "text",
+              "from": 208,
+              "to": 209,
+              "startMs": 17470,
+              "endMs": 17495
+            },
+            {
+              "field": "text",
+              "from": 210,
+              "to": 216,
+              "startMs": 17545,
+              "endMs": 18220
+            },
+            {
+              "field": "text",
+              "from": 217,
+              "to": 218,
+              "startMs": 18295,
+              "endMs": 18320
+            },
+            {
+              "field": "text",
+              "from": 219,
+              "to": 226,
+              "startMs": 18345,
+              "endMs": 18820
+            },
+            {
+              "field": "text",
+              "from": 227,
+              "to": 233,
+              "startMs": 18870,
+              "endMs": 19345
+            },
+            {
+              "field": "text",
+              "from": 234,
+              "to": 236,
+              "startMs": 19370,
+              "endMs": 19495
+            },
+            {
+              "field": "text",
+              "from": 237,
+              "to": 248,
+              "startMs": 19545,
+              "endMs": 20545
+            },
+            {
+              "field": "text",
+              "from": 249,
+              "to": 253,
+              "startMs": 20620,
+              "endMs": 20745
+            },
+            {
+              "field": "text",
+              "from": 254,
+              "to": 262,
+              "startMs": 20795,
+              "endMs": 21270
+            },
+            {
+              "field": "text",
+              "from": 263,
+              "to": 264,
+              "startMs": 21295,
+              "endMs": 21320
+            },
+            {
+              "field": "text",
+              "from": 265,
+              "to": 275,
+              "startMs": 21370,
+              "endMs": 22145
+            },
+            {
+              "field": "text",
+              "from": 276,
+              "to": 278,
+              "startMs": 22170,
+              "endMs": 22245
+            },
+            {
+              "field": "text",
+              "from": 279,
+              "to": 287,
+              "startMs": 22295,
+              "endMs": 22920
+            }
+          ],
+          "normalizedScript": "Para corrigir só o preço do jogo quarenta e dois envie patch jogos 42 com preco trinta\nA a pê i pode responder duzentos o k com o jogo atualizado ou duzentos e quatro No Content com corpo vazio\nUma a pê i pode exigir credenciais para aceitar o pedido e aplicar limite de requisições para proteger a capacidade do servidor"
+        },
+        "dora": {
+          "src": "dora/percurso__http-e-api-rest__exemplo.mp3",
+          "durationMs": 22605,
+          "bytes": 181440,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 4,
+              "startMs": 285,
+              "endMs": 410
+            },
+            {
+              "field": "text",
+              "from": 5,
+              "to": 13,
+              "startMs": 460,
+              "endMs": 885
+            },
+            {
+              "field": "text",
+              "from": 14,
+              "to": 16,
+              "startMs": 935,
+              "endMs": 1060
+            },
+            {
+              "field": "text",
+              "from": 17,
+              "to": 18,
+              "startMs": 1085,
+              "endMs": 1110
+            },
+            {
+              "field": "text",
+              "from": 19,
+              "to": 24,
+              "startMs": 1160,
+              "endMs": 1435
+            },
+            {
+              "field": "text",
+              "from": 25,
+              "to": 27,
+              "startMs": 1460,
+              "endMs": 1535
+            },
+            {
+              "field": "text",
+              "from": 28,
+              "to": 32,
+              "startMs": 1585,
+              "endMs": 1810
+            },
+            {
+              "field": "text",
+              "from": 33,
+              "to": 35,
+              "startMs": 1860,
+              "endMs": 2960
+            },
+            {
+              "field": "text",
+              "from": 37,
+              "to": 42,
+              "startMs": 3085,
+              "endMs": 3360
+            },
+            {
+              "field": "text",
+              "from": 43,
+              "to": 48,
+              "startMs": 3410,
+              "endMs": 3660
+            },
+            {
+              "field": "text",
+              "from": 49,
+              "to": 58,
+              "startMs": 3710,
+              "endMs": 4885
+            },
+            {
+              "field": "text",
+              "from": 59,
+              "to": 62,
+              "startMs": 4935,
+              "endMs": 5060
+            },
+            {
+              "field": "text",
+              "from": 65,
+              "to": 70,
+              "startMs": 5110,
+              "endMs": 5535
+            },
+            {
+              "field": "text",
+              "from": 73,
+              "to": 75,
+              "startMs": 5660,
+              "endMs": 6160
+            },
+            {
+              "field": "text",
+              "from": 78,
+              "to": 79,
+              "startMs": 6715,
+              "endMs": 6765
+            },
+            {
+              "field": "text",
+              "from": 80,
+              "to": 83,
+              "startMs": 6815,
+              "endMs": 7240
+            },
+            {
+              "field": "text",
+              "from": 84,
+              "to": 88,
+              "startMs": 7290,
+              "endMs": 7565
+            },
+            {
+              "field": "text",
+              "from": 89,
+              "to": 98,
+              "startMs": 7590,
+              "endMs": 8090
+            },
+            {
+              "field": "text",
+              "from": 99,
+              "to": 102,
+              "startMs": 8115,
+              "endMs": 8840
+            },
+            {
+              "field": "text",
+              "from": 103,
+              "to": 105,
+              "startMs": 8890,
+              "endMs": 9140
+            },
+            {
+              "field": "text",
+              "from": 106,
+              "to": 109,
+              "startMs": 9190,
+              "endMs": 9315
+            },
+            {
+              "field": "text",
+              "from": 110,
+              "to": 111,
+              "startMs": 9340,
+              "endMs": 9390
+            },
+            {
+              "field": "text",
+              "from": 112,
+              "to": 116,
+              "startMs": 9440,
+              "endMs": 9640
+            },
+            {
+              "field": "text",
+              "from": 117,
+              "to": 127,
+              "startMs": 9665,
+              "endMs": 10640
+            },
+            {
+              "field": "text",
+              "from": 128,
+              "to": 130,
+              "startMs": 10740,
+              "endMs": 10815
+            },
+            {
+              "field": "text",
+              "from": 131,
+              "to": 134,
+              "startMs": 10865,
+              "endMs": 11865
+            },
+            {
+              "field": "text",
+              "from": 135,
+              "to": 137,
+              "startMs": 11890,
+              "endMs": 11940
+            },
+            {
+              "field": "text",
+              "from": 138,
+              "to": 145,
+              "startMs": 11990,
+              "endMs": 12515
+            },
+            {
+              "field": "text",
+              "from": 146,
+              "to": 149,
+              "startMs": 12565,
+              "endMs": 12690
+            },
+            {
+              "field": "text",
+              "from": 150,
+              "to": 155,
+              "startMs": 12740,
+              "endMs": 13015
+            },
+            {
+              "field": "text",
+              "from": 156,
+              "to": 161,
+              "startMs": 13065,
+              "endMs": 13615
+            },
+            {
+              "field": "text",
+              "from": 163,
+              "to": 166,
+              "startMs": 14145,
+              "endMs": 14295
+            },
+            {
+              "field": "text",
+              "from": 167,
+              "to": 170,
+              "startMs": 14345,
+              "endMs": 14795
+            },
+            {
+              "field": "text",
+              "from": 171,
+              "to": 175,
+              "startMs": 14870,
+              "endMs": 15145
+            },
+            {
+              "field": "text",
+              "from": 176,
+              "to": 182,
+              "startMs": 15170,
+              "endMs": 15595
+            },
+            {
+              "field": "text",
+              "from": 183,
+              "to": 194,
+              "startMs": 15645,
+              "endMs": 16445
+            },
+            {
+              "field": "text",
+              "from": 195,
+              "to": 199,
+              "startMs": 16495,
+              "endMs": 16620
+            },
+            {
+              "field": "text",
+              "from": 200,
+              "to": 207,
+              "startMs": 16645,
+              "endMs": 17095
+            },
+            {
+              "field": "text",
+              "from": 208,
+              "to": 209,
+              "startMs": 17120,
+              "endMs": 17145
+            },
+            {
+              "field": "text",
+              "from": 210,
+              "to": 216,
+              "startMs": 17195,
+              "endMs": 17845
+            },
+            {
+              "field": "text",
+              "from": 217,
+              "to": 218,
+              "startMs": 17920,
+              "endMs": 17945
+            },
+            {
+              "field": "text",
+              "from": 219,
+              "to": 226,
+              "startMs": 17970,
+              "endMs": 18545
+            },
+            {
+              "field": "text",
+              "from": 227,
+              "to": 233,
+              "startMs": 18620,
+              "endMs": 19070
+            },
+            {
+              "field": "text",
+              "from": 234,
+              "to": 236,
+              "startMs": 19095,
+              "endMs": 19170
+            },
+            {
+              "field": "text",
+              "from": 237,
+              "to": 248,
+              "startMs": 19220,
+              "endMs": 20195
+            },
+            {
+              "field": "text",
+              "from": 249,
+              "to": 253,
+              "startMs": 20270,
+              "endMs": 20395
+            },
+            {
+              "field": "text",
+              "from": 254,
+              "to": 262,
+              "startMs": 20445,
+              "endMs": 20920
+            },
+            {
+              "field": "text",
+              "from": 263,
+              "to": 264,
+              "startMs": 20945,
+              "endMs": 20970
+            },
+            {
+              "field": "text",
+              "from": 265,
+              "to": 275,
+              "startMs": 21020,
+              "endMs": 21695
+            },
+            {
+              "field": "text",
+              "from": 276,
+              "to": 278,
+              "startMs": 21720,
+              "endMs": 21770
+            },
+            {
+              "field": "text",
+              "from": 279,
+              "to": 287,
+              "startMs": 21820,
+              "endMs": 22420
+            }
+          ],
+          "normalizedScript": "Para corrigir só o preço do jogo quarenta e dois envie patch jogos 42 com preco trinta\nA a pê i pode responder duzentos o k com o jogo atualizado ou duzentos e quatro No Content com corpo vazio\nUma a pê i pode exigir credenciais para aceitar o pedido e aplicar limite de requisições para proteger a capacidade do servidor"
+        }
+      }
+    },
+    {
+      "id": "percurso:http-e-api-rest:exercicio",
+      "sectionId": "fechamento",
+      "kind": "steps",
+      "label": "Exercício passo a passo",
+      "textHash": "1b6ee20041242de00a3a274824fd5780dddc41e2f5160b7b9569cfc201545bbd",
+      "clipKey": "75a4c14b19e006cc3671b095",
+      "audio": {
+        "santa": {
+          "src": "santa/percurso__http-e-api-rest__exercicio.mp3",
+          "durationMs": 26125,
+          "bytes": 209664,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "item:0",
+              "from": 0,
+              "to": 7,
+              "startMs": 285,
+              "endMs": 710
+            },
+            {
+              "field": "item:0",
+              "from": 8,
+              "to": 9,
+              "startMs": 735,
+              "endMs": 760
+            },
+            {
+              "field": "item:0",
+              "from": 10,
+              "to": 16,
+              "startMs": 810,
+              "endMs": 1310
+            },
+            {
+              "field": "item:0",
+              "from": 17,
+              "to": 18,
+              "startMs": 1385,
+              "endMs": 1410
+            },
+            {
+              "field": "item:0",
+              "from": 19,
+              "to": 20,
+              "startMs": 1460,
+              "endMs": 1485
+            },
+            {
+              "field": "item:0",
+              "from": 21,
+              "to": 24,
+              "startMs": 1535,
+              "endMs": 2285
+            },
+            {
+              "field": "item:0",
+              "from": 25,
+              "to": 29,
+              "startMs": 2335,
+              "endMs": 2460
+            },
+            {
+              "field": "item:0",
+              "from": 30,
+              "to": 35,
+              "startMs": 2510,
+              "endMs": 2760
+            },
+            {
+              "field": "item:0",
+              "from": 36,
+              "to": 38,
+              "startMs": 2785,
+              "endMs": 2860
+            },
+            {
+              "field": "item:0",
+              "from": 39,
+              "to": 43,
+              "startMs": 2935,
+              "endMs": 3285
+            },
+            {
+              "field": "item:0",
+              "from": 44,
+              "to": 45,
+              "startMs": 3335,
+              "endMs": 3360
+            },
+            {
+              "field": "item:0",
+              "from": 46,
+              "to": 47,
+              "startMs": 3385,
+              "endMs": 3435
+            },
+            {
+              "field": "item:0",
+              "from": 48,
+              "to": 54,
+              "startMs": 3485,
+              "endMs": 3910
+            },
+            {
+              "field": "item:0",
+              "from": 55,
+              "to": 58,
+              "startMs": 3960,
+              "endMs": 4010
+            },
+            {
+              "field": "item:0",
+              "from": 59,
+              "to": 65,
+              "startMs": 4035,
+              "endMs": 4560
+            },
+            {
+              "field": "item:0",
+              "from": 66,
+              "to": 69,
+              "startMs": 4610,
+              "endMs": 4660
+            },
+            {
+              "field": "item:0",
+              "from": 70,
+              "to": 73,
+              "startMs": 4685,
+              "endMs": 4785
+            },
+            {
+              "field": "item:0",
+              "from": 74,
+              "to": 77,
+              "startMs": 4835,
+              "endMs": 4985
+            },
+            {
+              "field": "item:0",
+              "from": 78,
+              "to": 84,
+              "startMs": 5035,
+              "endMs": 5610
+            },
+            {
+              "field": "item:1",
+              "from": 0,
+              "to": 4,
+              "startMs": 6220,
+              "endMs": 6345
+            },
+            {
+              "field": "item:1",
+              "from": 5,
+              "to": 13,
+              "startMs": 6395,
+              "endMs": 6820
+            },
+            {
+              "field": "item:1",
+              "from": 14,
+              "to": 16,
+              "startMs": 6895,
+              "endMs": 7020
+            },
+            {
+              "field": "item:1",
+              "from": 17,
+              "to": 19,
+              "startMs": 7045,
+              "endMs": 7145
+            },
+            {
+              "field": "item:1",
+              "from": 20,
+              "to": 30,
+              "startMs": 7195,
+              "endMs": 7820
+            },
+            {
+              "field": "item:1",
+              "from": 31,
+              "to": 33,
+              "startMs": 7845,
+              "endMs": 7945
+            },
+            {
+              "field": "item:1",
+              "from": 34,
+              "to": 38,
+              "startMs": 7995,
+              "endMs": 8245
+            },
+            {
+              "field": "item:1",
+              "from": 39,
+              "to": 45,
+              "startMs": 8295,
+              "endMs": 8870
+            },
+            {
+              "field": "item:1",
+              "from": 47,
+              "to": 54,
+              "startMs": 8945,
+              "endMs": 9370
+            },
+            {
+              "field": "item:1",
+              "from": 55,
+              "to": 56,
+              "startMs": 9395,
+              "endMs": 9420
+            },
+            {
+              "field": "item:1",
+              "from": 57,
+              "to": 63,
+              "startMs": 9470,
+              "endMs": 10020
+            },
+            {
+              "field": "item:1",
+              "from": 65,
+              "to": 67,
+              "startMs": 10575,
+              "endMs": 10650
+            },
+            {
+              "field": "item:1",
+              "from": 68,
+              "to": 74,
+              "startMs": 10700,
+              "endMs": 11000
+            },
+            {
+              "field": "item:1",
+              "from": 75,
+              "to": 84,
+              "startMs": 11025,
+              "endMs": 11550
+            },
+            {
+              "field": "item:1",
+              "from": 85,
+              "to": 87,
+              "startMs": 11600,
+              "endMs": 11700
+            },
+            {
+              "field": "item:1",
+              "from": 88,
+              "to": 94,
+              "startMs": 11750,
+              "endMs": 12200
+            },
+            {
+              "field": "item:1",
+              "from": 95,
+              "to": 97,
+              "startMs": 12225,
+              "endMs": 12300
+            },
+            {
+              "field": "item:1",
+              "from": 98,
+              "to": 109,
+              "startMs": 12350,
+              "endMs": 13125
+            },
+            {
+              "field": "item:1",
+              "from": 111,
+              "to": 118,
+              "startMs": 13175,
+              "endMs": 13625
+            },
+            {
+              "field": "item:1",
+              "from": 119,
+              "to": 124,
+              "startMs": 13675,
+              "endMs": 14125
+            },
+            {
+              "field": "item:2",
+              "from": 0,
+              "to": 3,
+              "startMs": 14735,
+              "endMs": 14885
+            },
+            {
+              "field": "item:2",
+              "from": 4,
+              "to": 7,
+              "startMs": 14935,
+              "endMs": 15310
+            },
+            {
+              "field": "item:2",
+              "from": 8,
+              "to": 16,
+              "startMs": 15360,
+              "endMs": 15885
+            },
+            {
+              "field": "item:2",
+              "from": 17,
+              "to": 20,
+              "startMs": 15935,
+              "endMs": 17185
+            },
+            {
+              "field": "item:2",
+              "from": 21,
+              "to": 24,
+              "startMs": 17235,
+              "endMs": 17460
+            },
+            {
+              "field": "item:2",
+              "from": 25,
+              "to": 35,
+              "startMs": 17510,
+              "endMs": 18235
+            },
+            {
+              "field": "item:2",
+              "from": 36,
+              "to": 37,
+              "startMs": 18285,
+              "endMs": 18310
+            },
+            {
+              "field": "item:2",
+              "from": 38,
+              "to": 41,
+              "startMs": 18360,
+              "endMs": 20235
+            },
+            {
+              "field": "item:2",
+              "from": 42,
+              "to": 46,
+              "startMs": 20285,
+              "endMs": 20635
+            },
+            {
+              "field": "item:2",
+              "from": 47,
+              "to": 53,
+              "startMs": 20685,
+              "endMs": 21010
+            },
+            {
+              "field": "item:2",
+              "from": 54,
+              "to": 61,
+              "startMs": 21060,
+              "endMs": 21535
+            },
+            {
+              "field": "item:2",
+              "from": 62,
+              "to": 70,
+              "startMs": 21585,
+              "endMs": 22260
+            },
+            {
+              "field": "item:2",
+              "from": 72,
+              "to": 80,
+              "startMs": 22790,
+              "endMs": 23290
+            },
+            {
+              "field": "item:2",
+              "from": 81,
+              "to": 82,
+              "startMs": 23315,
+              "endMs": 23340
+            },
+            {
+              "field": "item:2",
+              "from": 83,
+              "to": 86,
+              "startMs": 23390,
+              "endMs": 23440
+            },
+            {
+              "field": "item:2",
+              "from": 87,
+              "to": 88,
+              "startMs": 23465,
+              "endMs": 23490
+            },
+            {
+              "field": "item:2",
+              "from": 89,
+              "to": 96,
+              "startMs": 23540,
+              "endMs": 24090
+            },
+            {
+              "field": "item:2",
+              "from": 97,
+              "to": 101,
+              "startMs": 24165,
+              "endMs": 24415
+            },
+            {
+              "field": "item:2",
+              "from": 102,
+              "to": 107,
+              "startMs": 24465,
+              "endMs": 24790
+            },
+            {
+              "field": "item:2",
+              "from": 108,
+              "to": 110,
+              "startMs": 24815,
+              "endMs": 25015
+            },
+            {
+              "field": "item:2",
+              "from": 111,
+              "to": 115,
+              "startMs": 25090,
+              "endMs": 25340
+            },
+            {
+              "field": "item:2",
+              "from": 116,
+              "to": 120,
+              "startMs": 25415,
+              "endMs": 25940
+            }
+          ],
+          "normalizedScript": "Escreva o método e a u érre éle para criar um jogo e o status que indica que ele foi criado\nPara carregar só os cabeçalhos do jogo criado escolha o método\nSe quiser descobrir as opções de comunicação escolha outro\nUma a pê i responde quatrocentos e um sem credencial e quatrocentos e vinte e nove após muitos pedidos seguidos\nExplique o que o cliente pode fazer em cada caso"
+        },
+        "dora": {
+          "src": "dora/percurso__http-e-api-rest__exercicio.mp3",
+          "durationMs": 25625,
+          "bytes": 205632,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "item:0",
+              "from": 0,
+              "to": 7,
+              "startMs": 285,
+              "endMs": 710
+            },
+            {
+              "field": "item:0",
+              "from": 8,
+              "to": 9,
+              "startMs": 735,
+              "endMs": 760
+            },
+            {
+              "field": "item:0",
+              "from": 10,
+              "to": 16,
+              "startMs": 810,
+              "endMs": 1335
+            },
+            {
+              "field": "item:0",
+              "from": 17,
+              "to": 18,
+              "startMs": 1410,
+              "endMs": 1460
+            },
+            {
+              "field": "item:0",
+              "from": 19,
+              "to": 20,
+              "startMs": 1510,
+              "endMs": 1560
+            },
+            {
+              "field": "item:0",
+              "from": 21,
+              "to": 24,
+              "startMs": 1610,
+              "endMs": 2385
+            },
+            {
+              "field": "item:0",
+              "from": 25,
+              "to": 29,
+              "startMs": 2435,
+              "endMs": 2560
+            },
+            {
+              "field": "item:0",
+              "from": 30,
+              "to": 35,
+              "startMs": 2610,
+              "endMs": 2860
+            },
+            {
+              "field": "item:0",
+              "from": 36,
+              "to": 38,
+              "startMs": 2885,
+              "endMs": 2960
+            },
+            {
+              "field": "item:0",
+              "from": 39,
+              "to": 43,
+              "startMs": 3010,
+              "endMs": 3310
+            },
+            {
+              "field": "item:0",
+              "from": 44,
+              "to": 45,
+              "startMs": 3360,
+              "endMs": 3385
+            },
+            {
+              "field": "item:0",
+              "from": 46,
+              "to": 47,
+              "startMs": 3410,
+              "endMs": 3435
+            },
+            {
+              "field": "item:0",
+              "from": 48,
+              "to": 54,
+              "startMs": 3485,
+              "endMs": 3885
+            },
+            {
+              "field": "item:0",
+              "from": 55,
+              "to": 58,
+              "startMs": 3935,
+              "endMs": 3985
+            },
+            {
+              "field": "item:0",
+              "from": 59,
+              "to": 65,
+              "startMs": 4010,
+              "endMs": 4460
+            },
+            {
+              "field": "item:0",
+              "from": 66,
+              "to": 69,
+              "startMs": 4510,
+              "endMs": 4560
+            },
+            {
+              "field": "item:0",
+              "from": 70,
+              "to": 73,
+              "startMs": 4585,
+              "endMs": 4685
+            },
+            {
+              "field": "item:0",
+              "from": 74,
+              "to": 77,
+              "startMs": 4735,
+              "endMs": 4860
+            },
+            {
+              "field": "item:0",
+              "from": 78,
+              "to": 84,
+              "startMs": 4910,
+              "endMs": 5485
+            },
+            {
+              "field": "item:1",
+              "from": 0,
+              "to": 4,
+              "startMs": 6095,
+              "endMs": 6220
+            },
+            {
+              "field": "item:1",
+              "from": 5,
+              "to": 13,
+              "startMs": 6270,
+              "endMs": 6695
+            },
+            {
+              "field": "item:1",
+              "from": 14,
+              "to": 16,
+              "startMs": 6770,
+              "endMs": 6895
+            },
+            {
+              "field": "item:1",
+              "from": 17,
+              "to": 19,
+              "startMs": 6920,
+              "endMs": 7020
+            },
+            {
+              "field": "item:1",
+              "from": 20,
+              "to": 30,
+              "startMs": 7045,
+              "endMs": 7670
+            },
+            {
+              "field": "item:1",
+              "from": 31,
+              "to": 33,
+              "startMs": 7695,
+              "endMs": 7770
+            },
+            {
+              "field": "item:1",
+              "from": 34,
+              "to": 38,
+              "startMs": 7820,
+              "endMs": 8070
+            },
+            {
+              "field": "item:1",
+              "from": 39,
+              "to": 45,
+              "startMs": 8120,
+              "endMs": 8670
+            },
+            {
+              "field": "item:1",
+              "from": 47,
+              "to": 54,
+              "startMs": 8745,
+              "endMs": 9120
+            },
+            {
+              "field": "item:1",
+              "from": 55,
+              "to": 56,
+              "startMs": 9145,
+              "endMs": 9170
+            },
+            {
+              "field": "item:1",
+              "from": 57,
+              "to": 63,
+              "startMs": 9220,
+              "endMs": 9795
+            },
+            {
+              "field": "item:1",
+              "from": 65,
+              "to": 67,
+              "startMs": 10350,
+              "endMs": 10425
+            },
+            {
+              "field": "item:1",
+              "from": 68,
+              "to": 74,
+              "startMs": 10475,
+              "endMs": 10800
+            },
+            {
+              "field": "item:1",
+              "from": 75,
+              "to": 84,
+              "startMs": 10825,
+              "endMs": 11375
+            },
+            {
+              "field": "item:1",
+              "from": 85,
+              "to": 87,
+              "startMs": 11425,
+              "endMs": 11525
+            },
+            {
+              "field": "item:1",
+              "from": 88,
+              "to": 94,
+              "startMs": 11575,
+              "endMs": 12025
+            },
+            {
+              "field": "item:1",
+              "from": 95,
+              "to": 97,
+              "startMs": 12050,
+              "endMs": 12125
+            },
+            {
+              "field": "item:1",
+              "from": 98,
+              "to": 109,
+              "startMs": 12175,
+              "endMs": 12950
+            },
+            {
+              "field": "item:1",
+              "from": 111,
+              "to": 118,
+              "startMs": 13025,
+              "endMs": 13475
+            },
+            {
+              "field": "item:1",
+              "from": 119,
+              "to": 124,
+              "startMs": 13525,
+              "endMs": 13975
+            },
+            {
+              "field": "item:2",
+              "from": 0,
+              "to": 3,
+              "startMs": 14585,
+              "endMs": 14735
+            },
+            {
+              "field": "item:2",
+              "from": 4,
+              "to": 7,
+              "startMs": 14785,
+              "endMs": 15235
+            },
+            {
+              "field": "item:2",
+              "from": 8,
+              "to": 16,
+              "startMs": 15285,
+              "endMs": 15685
+            },
+            {
+              "field": "item:2",
+              "from": 17,
+              "to": 20,
+              "startMs": 15735,
+              "endMs": 16985
+            },
+            {
+              "field": "item:2",
+              "from": 21,
+              "to": 24,
+              "startMs": 17035,
+              "endMs": 17260
+            },
+            {
+              "field": "item:2",
+              "from": 25,
+              "to": 35,
+              "startMs": 17310,
+              "endMs": 17985
+            },
+            {
+              "field": "item:2",
+              "from": 36,
+              "to": 37,
+              "startMs": 18035,
+              "endMs": 18060
+            },
+            {
+              "field": "item:2",
+              "from": 38,
+              "to": 41,
+              "startMs": 18110,
+              "endMs": 19960
+            },
+            {
+              "field": "item:2",
+              "from": 42,
+              "to": 46,
+              "startMs": 20010,
+              "endMs": 20335
+            },
+            {
+              "field": "item:2",
+              "from": 47,
+              "to": 53,
+              "startMs": 20385,
+              "endMs": 20710
+            },
+            {
+              "field": "item:2",
+              "from": 54,
+              "to": 61,
+              "startMs": 20760,
+              "endMs": 21160
+            },
+            {
+              "field": "item:2",
+              "from": 62,
+              "to": 70,
+              "startMs": 21210,
+              "endMs": 21860
+            },
+            {
+              "field": "item:2",
+              "from": 72,
+              "to": 80,
+              "startMs": 22390,
+              "endMs": 22865
+            },
+            {
+              "field": "item:2",
+              "from": 81,
+              "to": 82,
+              "startMs": 22890,
+              "endMs": 22915
+            },
+            {
+              "field": "item:2",
+              "from": 83,
+              "to": 86,
+              "startMs": 22965,
+              "endMs": 23015
+            },
+            {
+              "field": "item:2",
+              "from": 87,
+              "to": 88,
+              "startMs": 23040,
+              "endMs": 23065
+            },
+            {
+              "field": "item:2",
+              "from": 89,
+              "to": 96,
+              "startMs": 23115,
+              "endMs": 23665
+            },
+            {
+              "field": "item:2",
+              "from": 97,
+              "to": 101,
+              "startMs": 23740,
+              "endMs": 23990
+            },
+            {
+              "field": "item:2",
+              "from": 102,
+              "to": 107,
+              "startMs": 24040,
+              "endMs": 24365
+            },
+            {
+              "field": "item:2",
+              "from": 108,
+              "to": 110,
+              "startMs": 24390,
+              "endMs": 24590
+            },
+            {
+              "field": "item:2",
+              "from": 111,
+              "to": 115,
+              "startMs": 24640,
+              "endMs": 24890
+            },
+            {
+              "field": "item:2",
+              "from": 116,
+              "to": 120,
+              "startMs": 24940,
+              "endMs": 25440
+            }
+          ],
+          "normalizedScript": "Escreva o método e a u érre éle para criar um jogo e o status que indica que ele foi criado\nPara carregar só os cabeçalhos do jogo criado escolha o método\nSe quiser descobrir as opções de comunicação escolha outro\nUma a pê i responde quatrocentos e um sem credencial e quatrocentos e vinte e nove após muitos pedidos seguidos\nExplique o que o cliente pode fazer em cada caso"
+        }
+      }
+    },
+    {
+      "id": "percurso:http-e-api-rest:resolucao",
+      "sectionId": "fechamento",
+      "kind": "revealed-answer",
+      "label": "Resolução da etapa",
+      "textHash": "6a6646c6b058fd8f54a0cc4b0b8ef26f6e90342ced963c451f50879074d9101e",
+      "clipKey": "3937caee546e07846ec2e411",
+      "audio": {
+        "santa": {
+          "src": "santa/percurso__http-e-api-rest__resolucao.mp3",
+          "durationMs": 23635,
+          "bytes": 189696,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 3,
+              "startMs": 310,
+              "endMs": 560
+            },
+            {
+              "field": "text",
+              "from": 4,
+              "to": 8,
+              "startMs": 635,
+              "endMs": 960
+            },
+            {
+              "field": "text",
+              "from": 9,
+              "to": 15,
+              "startMs": 1035,
+              "endMs": 1510
+            },
+            {
+              "field": "text",
+              "from": 16,
+              "to": 17,
+              "startMs": 1560,
+              "endMs": 1585
+            },
+            {
+              "field": "text",
+              "from": 18,
+              "to": 25,
+              "startMs": 1635,
+              "endMs": 2010
+            },
+            {
+              "field": "text",
+              "from": 26,
+              "to": 29,
+              "startMs": 2060,
+              "endMs": 2835
+            },
+            {
+              "field": "text",
+              "from": 30,
+              "to": 37,
+              "startMs": 2885,
+              "endMs": 3610
+            },
+            {
+              "field": "text",
+              "from": 39,
+              "to": 42,
+              "startMs": 4165,
+              "endMs": 4365
+            },
+            {
+              "field": "text",
+              "from": 43,
+              "to": 47,
+              "startMs": 4415,
+              "endMs": 5090
+            },
+            {
+              "field": "text",
+              "from": 48,
+              "to": 52,
+              "startMs": 5140,
+              "endMs": 5265
+            },
+            {
+              "field": "text",
+              "from": 53,
+              "to": 58,
+              "startMs": 5290,
+              "endMs": 5565
+            },
+            {
+              "field": "text",
+              "from": 59,
+              "to": 61,
+              "startMs": 5590,
+              "endMs": 5690
+            },
+            {
+              "field": "text",
+              "from": 62,
+              "to": 72,
+              "startMs": 5715,
+              "endMs": 6365
+            },
+            {
+              "field": "text",
+              "from": 73,
+              "to": 76,
+              "startMs": 6440,
+              "endMs": 6640
+            },
+            {
+              "field": "text",
+              "from": 77,
+              "to": 78,
+              "startMs": 6665,
+              "endMs": 6715
+            },
+            {
+              "field": "text",
+              "from": 79,
+              "to": 84,
+              "startMs": 6790,
+              "endMs": 7215
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 86,
+              "startMs": 7290,
+              "endMs": 7340
+            },
+            {
+              "field": "text",
+              "from": 87,
+              "to": 94,
+              "startMs": 7390,
+              "endMs": 7965
+            },
+            {
+              "field": "text",
+              "from": 95,
+              "to": 99,
+              "startMs": 8015,
+              "endMs": 8140
+            },
+            {
+              "field": "text",
+              "from": 100,
+              "to": 109,
+              "startMs": 8165,
+              "endMs": 8715
+            },
+            {
+              "field": "text",
+              "from": 110,
+              "to": 112,
+              "startMs": 8740,
+              "endMs": 8840
+            },
+            {
+              "field": "text",
+              "from": 113,
+              "to": 119,
+              "startMs": 8890,
+              "endMs": 9365
+            },
+            {
+              "field": "text",
+              "from": 120,
+              "to": 122,
+              "startMs": 9390,
+              "endMs": 9465
+            },
+            {
+              "field": "text",
+              "from": 123,
+              "to": 134,
+              "startMs": 9515,
+              "endMs": 10290
+            },
+            {
+              "field": "text",
+              "from": 136,
+              "to": 139,
+              "startMs": 10795,
+              "endMs": 11845
+            },
+            {
+              "field": "text",
+              "from": 140,
+              "to": 144,
+              "startMs": 11920,
+              "endMs": 12320
+            },
+            {
+              "field": "text",
+              "from": 145,
+              "to": 156,
+              "startMs": 12370,
+              "endMs": 13095
+            },
+            {
+              "field": "text",
+              "from": 157,
+              "to": 164,
+              "startMs": 13145,
+              "endMs": 13795
+            },
+            {
+              "field": "text",
+              "from": 166,
+              "to": 169,
+              "startMs": 14325,
+              "endMs": 15900
+            },
+            {
+              "field": "text",
+              "from": 170,
+              "to": 176,
+              "startMs": 15925,
+              "endMs": 16450
+            },
+            {
+              "field": "text",
+              "from": 177,
+              "to": 183,
+              "startMs": 16500,
+              "endMs": 16925
+            },
+            {
+              "field": "text",
+              "from": 184,
+              "to": 186,
+              "startMs": 16950,
+              "endMs": 17050
+            },
+            {
+              "field": "text",
+              "from": 187,
+              "to": 198,
+              "startMs": 17100,
+              "endMs": 18150
+            },
+            {
+              "field": "text",
+              "from": 200,
+              "to": 205,
+              "startMs": 18275,
+              "endMs": 18625
+            },
+            {
+              "field": "text",
+              "from": 206,
+              "to": 213,
+              "startMs": 18650,
+              "endMs": 19075
+            },
+            {
+              "field": "text",
+              "from": 214,
+              "to": 215,
+              "startMs": 19100,
+              "endMs": 19125
+            },
+            {
+              "field": "text",
+              "from": 216,
+              "to": 226,
+              "startMs": 19175,
+              "endMs": 19750
+            },
+            {
+              "field": "text",
+              "from": 227,
+              "to": 228,
+              "startMs": 19775,
+              "endMs": 19825
+            },
+            {
+              "field": "text",
+              "from": 229,
+              "to": 233,
+              "startMs": 19900,
+              "endMs": 20200
+            },
+            {
+              "field": "text",
+              "from": 234,
+              "to": 245,
+              "startMs": 20275,
+              "endMs": 21125
+            },
+            {
+              "field": "text",
+              "from": 246,
+              "to": 250,
+              "startMs": 21200,
+              "endMs": 21500
+            },
+            {
+              "field": "text",
+              "from": 251,
+              "to": 252,
+              "startMs": 21525,
+              "endMs": 21550
+            },
+            {
+              "field": "text",
+              "from": 253,
+              "to": 261,
+              "startMs": 21600,
+              "endMs": 22075
+            },
+            {
+              "field": "text",
+              "from": 262,
+              "to": 267,
+              "startMs": 22100,
+              "endMs": 22425
+            },
+            {
+              "field": "text",
+              "from": 268,
+              "to": 272,
+              "startMs": 22450,
+              "endMs": 22625
+            },
+            {
+              "field": "text",
+              "from": 273,
+              "to": 282,
+              "startMs": 22675,
+              "endMs": 23450
+            }
+          ],
+          "normalizedScript": "Use post jogos e procure duzentos e um Created\nUse h e a d para obter os cabeçalhos sem o corpo e options para consultar as opções de comunicação\nquatrocentos e um pede credenciais válidas\nquatrocentos e vinte e nove indica limite de requisições então diminua a frequência e siga Retry After caso o servidor envie esse cabeçalho"
+        },
+        "dora": {
+          "src": "dora/percurso__http-e-api-rest__resolucao.mp3",
+          "durationMs": 23285,
+          "bytes": 187008,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 3,
+              "startMs": 310,
+              "endMs": 560
+            },
+            {
+              "field": "text",
+              "from": 4,
+              "to": 8,
+              "startMs": 635,
+              "endMs": 935
+            },
+            {
+              "field": "text",
+              "from": 9,
+              "to": 15,
+              "startMs": 1010,
+              "endMs": 1460
+            },
+            {
+              "field": "text",
+              "from": 16,
+              "to": 17,
+              "startMs": 1510,
+              "endMs": 1535
+            },
+            {
+              "field": "text",
+              "from": 18,
+              "to": 25,
+              "startMs": 1585,
+              "endMs": 1960
+            },
+            {
+              "field": "text",
+              "from": 26,
+              "to": 29,
+              "startMs": 2010,
+              "endMs": 2760
+            },
+            {
+              "field": "text",
+              "from": 30,
+              "to": 37,
+              "startMs": 2810,
+              "endMs": 3460
+            },
+            {
+              "field": "text",
+              "from": 39,
+              "to": 42,
+              "startMs": 4015,
+              "endMs": 4215
+            },
+            {
+              "field": "text",
+              "from": 43,
+              "to": 47,
+              "startMs": 4265,
+              "endMs": 4990
+            },
+            {
+              "field": "text",
+              "from": 48,
+              "to": 52,
+              "startMs": 5040,
+              "endMs": 5165
+            },
+            {
+              "field": "text",
+              "from": 53,
+              "to": 58,
+              "startMs": 5190,
+              "endMs": 5465
+            },
+            {
+              "field": "text",
+              "from": 59,
+              "to": 61,
+              "startMs": 5490,
+              "endMs": 5590
+            },
+            {
+              "field": "text",
+              "from": 62,
+              "to": 72,
+              "startMs": 5615,
+              "endMs": 6265
+            },
+            {
+              "field": "text",
+              "from": 73,
+              "to": 76,
+              "startMs": 6340,
+              "endMs": 6515
+            },
+            {
+              "field": "text",
+              "from": 77,
+              "to": 78,
+              "startMs": 6540,
+              "endMs": 6590
+            },
+            {
+              "field": "text",
+              "from": 79,
+              "to": 84,
+              "startMs": 6640,
+              "endMs": 7215
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 86,
+              "startMs": 7315,
+              "endMs": 7365
+            },
+            {
+              "field": "text",
+              "from": 87,
+              "to": 94,
+              "startMs": 7415,
+              "endMs": 7940
+            },
+            {
+              "field": "text",
+              "from": 95,
+              "to": 99,
+              "startMs": 7990,
+              "endMs": 8115
+            },
+            {
+              "field": "text",
+              "from": 100,
+              "to": 109,
+              "startMs": 8140,
+              "endMs": 8665
+            },
+            {
+              "field": "text",
+              "from": 110,
+              "to": 112,
+              "startMs": 8690,
+              "endMs": 8765
+            },
+            {
+              "field": "text",
+              "from": 113,
+              "to": 119,
+              "startMs": 8815,
+              "endMs": 9240
+            },
+            {
+              "field": "text",
+              "from": 120,
+              "to": 122,
+              "startMs": 9265,
+              "endMs": 9340
+            },
+            {
+              "field": "text",
+              "from": 123,
+              "to": 134,
+              "startMs": 9390,
+              "endMs": 10190
+            },
+            {
+              "field": "text",
+              "from": 136,
+              "to": 139,
+              "startMs": 10695,
+              "endMs": 11745
+            },
+            {
+              "field": "text",
+              "from": 140,
+              "to": 144,
+              "startMs": 11795,
+              "endMs": 12195
+            },
+            {
+              "field": "text",
+              "from": 145,
+              "to": 156,
+              "startMs": 12245,
+              "endMs": 12970
+            },
+            {
+              "field": "text",
+              "from": 157,
+              "to": 164,
+              "startMs": 13020,
+              "endMs": 13645
+            },
+            {
+              "field": "text",
+              "from": 166,
+              "to": 169,
+              "startMs": 14200,
+              "endMs": 15750
+            },
+            {
+              "field": "text",
+              "from": 170,
+              "to": 176,
+              "startMs": 15775,
+              "endMs": 16200
+            },
+            {
+              "field": "text",
+              "from": 177,
+              "to": 183,
+              "startMs": 16250,
+              "endMs": 16650
+            },
+            {
+              "field": "text",
+              "from": 184,
+              "to": 186,
+              "startMs": 16675,
+              "endMs": 16750
+            },
+            {
+              "field": "text",
+              "from": 187,
+              "to": 198,
+              "startMs": 16800,
+              "endMs": 17875
+            },
+            {
+              "field": "text",
+              "from": 200,
+              "to": 205,
+              "startMs": 18025,
+              "endMs": 18375
+            },
+            {
+              "field": "text",
+              "from": 206,
+              "to": 213,
+              "startMs": 18400,
+              "endMs": 18825
+            },
+            {
+              "field": "text",
+              "from": 214,
+              "to": 215,
+              "startMs": 18850,
+              "endMs": 18875
+            },
+            {
+              "field": "text",
+              "from": 216,
+              "to": 226,
+              "startMs": 18925,
+              "endMs": 19500
+            },
+            {
+              "field": "text",
+              "from": 227,
+              "to": 228,
+              "startMs": 19525,
+              "endMs": 19575
+            },
+            {
+              "field": "text",
+              "from": 229,
+              "to": 233,
+              "startMs": 19650,
+              "endMs": 20050
+            },
+            {
+              "field": "text",
+              "from": 234,
+              "to": 245,
+              "startMs": 20150,
+              "endMs": 20975
+            },
+            {
+              "field": "text",
+              "from": 246,
+              "to": 250,
+              "startMs": 21025,
+              "endMs": 21325
+            },
+            {
+              "field": "text",
+              "from": 251,
+              "to": 252,
+              "startMs": 21350,
+              "endMs": 21375
+            },
+            {
+              "field": "text",
+              "from": 253,
+              "to": 261,
+              "startMs": 21425,
+              "endMs": 21850
+            },
+            {
+              "field": "text",
+              "from": 262,
+              "to": 267,
+              "startMs": 21875,
+              "endMs": 22200
+            },
+            {
+              "field": "text",
+              "from": 268,
+              "to": 272,
+              "startMs": 22225,
+              "endMs": 22375
+            },
+            {
+              "field": "text",
+              "from": 273,
+              "to": 282,
+              "startMs": 22400,
+              "endMs": 23100
+            }
+          ],
+          "normalizedScript": "Use post jogos e procure duzentos e um Created\nUse h e a d para obter os cabeçalhos sem o corpo e options para consultar as opções de comunicação\nquatrocentos e um pede credenciais válidas\nquatrocentos e vinte e nove indica limite de requisições então diminua a frequência e siga Retry After caso o servidor envie esse cabeçalho"
         }
       }
     },

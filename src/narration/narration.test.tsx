@@ -10,7 +10,8 @@ import { studyInterfaceKey } from '../learning/useStudyInterface';
 import { content as pilotContent } from '../lessons/content/integracaoFrontEApi';
 import { lessonStoreKey, reviewStoreKey } from '../lessons/progress';
 import { percursoStoreKey } from '../percurso/progress';
-import { findPercurso } from '../percurso/apiReactTailwind';
+import { apiReactTailwindPercurso, findPercurso } from '../percurso/apiReactTailwind';
+import { percursoClipId } from '../percurso/narration';
 import LessonPage from '../pages/LessonPage';
 import PercursoPage from '../pages/PercursoPage';
 import { extractLessonNarrationSpec } from './extractor';
@@ -129,7 +130,7 @@ describe('Narração sincronizada — extrator, manifesto e player piloto', () =
     expect(sha256Hex('')).toBe('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
 
     const pilotMeta = must(lessons.find((l) => l.id === 'integracao-front-e-api'));
-    const spec = extractLessonNarrationSpec(pilotMeta, pilotContent);
+    const spec = extractLessonNarrationSpec(pilotMeta, pilotContent, 'all');
 
     expect(spec.uncoveredBlocks).toHaveLength(0);
     const joinedAudioScript = spec.clips
@@ -836,4 +837,49 @@ describe('Narração sincronizada — extrator, manifesto e player piloto', () =
       }
     }
   });
+});
+
+it('publica as duas vozes para os trechos novos de cada etapa sem misturar aulas nem revelar respostas', async () => {
+  for (const stage of apiReactTailwindPercurso.stages) {
+    if (stage.kind !== 'lesson') continue;
+    const meta = must(
+      lessons.find(({ id }) => id === stage.lessonId),
+      stage.lessonId,
+    );
+    const { content } = await stage.load();
+    const scoped = extractLessonNarrationSpec(meta, content, { stageSlug: stage.slug });
+    const standalone = extractLessonNarrationSpec(meta, content);
+    const manifestPath = path.resolve(__dirname, `../../public/narration/${meta.id}/manifest.json`);
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as NarrationLessonManifest;
+    const parts = ['foco', 'exemplo', 'exercicio', 'resolucao'] as const;
+    const ids = parts.map((part) => percursoClipId(stage.slug, part));
+    if (stage.recap) ids.push(percursoClipId(stage.slug, 'resumo'));
+
+    expect(standalone.clips.some(({ id }) => id.startsWith('percurso:'))).toBe(false);
+    expect(
+      scoped.clips
+        .filter(({ id }) => id.startsWith('percurso:'))
+        .map(({ id }) => id)
+        .sort(),
+    ).toEqual(ids.sort());
+
+    for (const id of ids) {
+      const clip = must(
+        scoped.clips.find((item) => item.id === id),
+        id,
+      );
+      const audio = must(
+        manifest.clips.find((item) => item.id === id),
+        id,
+      );
+      expect(!!clip.onDemand).toBe(id.endsWith(':resolucao'));
+      expect(audio.kind).toBe(clip.kind);
+      expect(audio.textHash).toBe(clip.textHash);
+      for (const voice of ['santa', 'dora'] as const) {
+        const file = must(audio.audio[voice], `${id} ${voice}`);
+        expect(file.durationMs).toBeGreaterThan(0);
+        expect(fs.statSync(path.join(path.dirname(manifestPath), file.src)).size).toBe(file.bytes);
+      }
+    }
+  }
 });

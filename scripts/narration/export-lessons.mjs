@@ -58,7 +58,7 @@ async function main() {
     for (const lesson of targets) {
       const loaded = await lesson.load();
       const content = loaded.content ?? loaded.default ?? loaded;
-      const script = extractLessonNarrationSpec(lesson, content);
+      const script = extractLessonNarrationSpec(lesson, content, 'all');
 
       if (args.all || lesson.id === args.lesson) {
         const outPath = path.join(scriptsDir, `${lesson.id}.script.json`);

@@ -37,6 +37,7 @@ import { resolveSectionPosition } from '../lessons/sectionPosition';
 import { publishedStageOrder } from '../percurso/publishedSectionOrder';
 import { useStudyInterface } from '../learning/useStudyInterface';
 import { MissionReview } from '../percurso/MissionReview';
+import { percursoClipId } from '../percurso/narration';
 import { webExamPractice } from '../percurso/webExamPractice';
 import {
   diagnosticoWebSlug,
@@ -326,7 +327,10 @@ function PercursoLessonStageView({
   }, [content, stage.cardIds]);
 
   const recap = stage.recap ?? content?.recap ?? [];
-  const recapClipId = stage.recap ? undefined : 'fechamento:recap';
+  const recapClipId = stage.recap ? percursoClipId(stage.slug, 'resumo') : 'fechamento:recap';
+  const exampleClipId = percursoClipId(stage.slug, 'exemplo');
+  const exerciseClipId = percursoClipId(stage.slug, 'exercicio');
+  const solutionClipId = percursoClipId(stage.slug, 'resolucao');
   const total = sections.length + 1;
   const ids = useMemo(() => [...sections.map((section) => section.id), closingId], [sections]);
   const savedReached = percursoStore.reached[percurso.id]?.[stage.slug];
@@ -382,6 +386,7 @@ function PercursoLessonStageView({
       containerRef={stageContainerRef}
       scopeKey={`${stage.lessonId}:percurso:${stage.slug}`}
       scopeSectionIds={stage.sectionIds}
+      scopeStageSlug={stage.slug}
       hasMoreHiddenSections={!showAll && navigation.index < total - 1}
     >
       <LessonContext.Provider value={{ lessonId: stage.lessonId, revision: content?.revision }}>
@@ -513,6 +518,7 @@ function PercursoLessonStageView({
                           text: stage.focusNote,
                         }}
                         guideId={`percurso-${percurso.id}-${stage.slug}`}
+                        narrationClipId={percursoClipId(stage.slug, 'foco')}
                       />
                     </>
                   )}
@@ -582,16 +588,14 @@ function PercursoLessonStageView({
                       <div className="lesson-recap" data-narration-clip={recapClipId}>
                         <div className="narration-heading-row">
                           <h3>O que levar desta etapa</h3>
-                          {recapClipId && (
-                            <NarrationBlockButton clipId={recapClipId} label="Ouvir fechamento" />
-                          )}
+                          <NarrationBlockButton
+                            clipId={recapClipId}
+                            label="Ouvir resumo da etapa"
+                          />
                         </div>
                         <ul className="guide-list">
                           {recap.map((item, recapIndex) => (
-                            <li
-                              key={item}
-                              data-narration-field={recapClipId ? `item:${recapIndex}` : undefined}
-                            >
+                            <li key={item} data-narration-field={`item:${recapIndex}`}>
                               <Inline text={item} />
                             </li>
                           ))}
@@ -600,22 +604,35 @@ function PercursoLessonStageView({
                       {practice && (
                         <div className="lesson-mission">
                           <h3>Exercício da etapa</h3>
-                          <p className="guide-text">
-                            <Inline text={practice.example} />
-                          </p>
-                          <ol className="guide-list" data-ordered>
-                            {practice.steps.map((step) => (
-                              <li key={step}>
-                                <Inline text={step} />
-                              </li>
-                            ))}
-                          </ol>
+                          <div data-narration-clip={exampleClipId}>
+                            <p className="guide-text" data-narration-field="text">
+                              <Inline text={practice.example} />
+                            </p>
+                            <NarrationBlockButton clipId={exampleClipId} label="Ouvir exemplo" />
+                          </div>
+                          <div data-narration-clip={exerciseClipId}>
+                            <ol className="guide-list" data-ordered>
+                              {practice.steps.map((step, index) => (
+                                <li key={step} data-narration-field={`item:${index}`}>
+                                  <Inline text={step} />
+                                </li>
+                              ))}
+                            </ol>
+                            <NarrationBlockButton
+                              clipId={exerciseClipId}
+                              label="Ouvir exercício passo a passo"
+                            />
+                          </div>
                           <details className="lesson-reveal lesson-reveal-simple">
                             <summary>Conferir a resolução</summary>
-                            <div>
-                              <p>
+                            <div data-narration-clip={solutionClipId}>
+                              <p data-narration-field="text">
                                 <Inline text={practice.solution} />
                               </p>
+                              <NarrationBlockButton
+                                clipId={solutionClipId}
+                                label="Ouvir resolução"
+                              />
                             </div>
                           </details>
                         </div>

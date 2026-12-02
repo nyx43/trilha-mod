@@ -2,6 +2,9 @@ import { plain } from '../components/Guide/inline';
 import { GuideBlock } from '../guides/types';
 import { LessonBlock, LessonContent, LessonMeta } from '../lessons/types';
 import { classifyRetry, classifySuccess, stableShuffle } from '../lessons/tools';
+import { apiReactTailwindPercurso } from '../percurso/apiReactTailwind';
+import { percursoClipId } from '../percurso/narration';
+import { webExamPractice } from '../percurso/webExamPractice';
 import { sha256Hex } from './hash';
 import {
   NarrationBlockKind,
@@ -576,6 +579,7 @@ function extractBlockSpec(
 export function extractLessonNarrationSpec(
   lesson: LessonMeta,
   content: LessonContent,
+  percursoScope?: { stageSlug: string } | 'all',
 ): NarrationLessonScript {
   const clips: NarrationClipSpec[] = [];
   const uncoveredBlocks: NarrationUncoveredBlock[] = [];
@@ -605,6 +609,26 @@ export function extractLessonNarrationSpec(
       label: 'Abertura da aula',
     }),
   );
+
+  const percursoStages = apiReactTailwindPercurso.stages.filter(
+    (stage) =>
+      stage.kind === 'lesson' &&
+      stage.lessonId === lesson.id &&
+      (percursoScope === 'all' || stage.slug === percursoScope?.stageSlug),
+  );
+  for (const stage of percursoStages) {
+    if (stage.kind !== 'lesson') continue;
+    pushClip(
+      createClipSpec({
+        id: percursoClipId(stage.slug, 'foco'),
+        sectionId: 'hook',
+        kind: 'callout',
+        blockIndex: -1,
+        fields: [makeField('title', 'Como estudar esta etapa'), makeField('text', stage.focusNote)],
+        label: 'Como estudar esta etapa',
+      }),
+    );
+  }
 
   for (const section of content.sections) {
     pushClip(
@@ -685,6 +709,55 @@ export function extractLessonNarrationSpec(
       label: 'Síntese de fechamento',
     }),
   );
+
+  for (const stage of percursoStages) {
+    if (stage.kind !== 'lesson') continue;
+    const practice = webExamPractice[stage.slug];
+    if (stage.recap) {
+      pushClip(
+        createClipSpec({
+          id: percursoClipId(stage.slug, 'resumo'),
+          sectionId: 'fechamento',
+          kind: 'fechamento-recap',
+          blockIndex: -1,
+          fields: stage.recap.map((item, index) => makeField(`item:${index}`, item)),
+          label: 'Resumo da etapa',
+        }),
+      );
+    }
+    if (!practice) continue;
+    pushClip(
+      createClipSpec({
+        id: percursoClipId(stage.slug, 'exemplo'),
+        sectionId: 'fechamento',
+        kind: 'prose',
+        blockIndex: -1,
+        fields: [makeField('text', practice.example)],
+        label: 'Exemplo da etapa',
+      }),
+    );
+    pushClip(
+      createClipSpec({
+        id: percursoClipId(stage.slug, 'exercicio'),
+        sectionId: 'fechamento',
+        kind: 'steps',
+        blockIndex: -1,
+        fields: practice.steps.map((step, index) => makeField(`item:${index}`, step)),
+        label: 'Exercício passo a passo',
+      }),
+    );
+    pushClip(
+      createClipSpec({
+        id: percursoClipId(stage.slug, 'resolucao'),
+        sectionId: 'fechamento',
+        kind: 'revealed-answer',
+        blockIndex: -1,
+        fields: [makeField('text', practice.solution)],
+        label: 'Resolução da etapa',
+        onDemand: true,
+      }),
+    );
+  }
 
   for (const card of content.cards) {
     pushClip(
