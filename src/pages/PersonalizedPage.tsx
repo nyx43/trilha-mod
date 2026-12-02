@@ -15,7 +15,8 @@ const entries = [
   {
     id: 'api-react-tailwind',
     title: 'Percurso Web',
-    summary: 'Revise Node e Express, React, integração com API e Tailwind para preparar a entrega.',
+    summary:
+      'Dos fundamentos da Web ao simulado, com exemplos e exercícios de REST, Node, arquitetura, filas, React e Tailwind.',
     action: 'Abrir Percurso Web',
     url: '/percurso/api-react-tailwind',
   },

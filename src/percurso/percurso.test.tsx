@@ -1,11 +1,11 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { reviewStoreKey } from '../lessons/progress';
+import { readLessons, reviewStoreKey } from '../lessons/progress';
 import { studyInterfaceKey } from '../learning/useStudyInterface';
-import { findLesson, lessonPlace } from '../lessons';
 import PercursoPage from '../pages/PercursoPage';
 import { apiReactTailwindPercurso, webExamLinks } from './apiReactTailwind';
 import { percursoStoreKey } from './progress';
+import { webExamPractice } from './webExamPractice';
 
 function renderPercurso(path: string) {
   return render(
@@ -18,7 +18,7 @@ function renderPercurso(path: string) {
   );
 }
 
-describe('Percurso curto API Node, React e Tailwind', () => {
+describe('Percurso Web para a prova', () => {
   beforeEach(() => {
     localStorage.clear();
     localStorage.setItem(studyInterfaceKey, 'classic');
@@ -34,6 +34,8 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Usar interface minimalista' }));
     expect(container.querySelector('.site-shell')).toHaveAttribute('data-interface', 'minimal');
     expect(article()).toHaveAttribute('data-study-interface', 'minimal');
+    expect(screen.queryByRole('heading', { name: 'A anatomia de um servidor Express' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Mostrar todas as seções' }));
     expect(
       screen.getByRole('heading', { name: 'A anatomia de um servidor Express' }),
     ).toBeVisible();
@@ -42,10 +44,10 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     fireEvent.click(
       within(screen.getByRole('navigation', { name: 'Etapa anterior e próxima' })).getByRole(
         'link',
-        { name: /Próxima etapa.*Requisições no React/i },
+        { name: /Próxima etapa.*Monolito e microsserviços/i },
       ),
     );
-    await screen.findByRole('heading', { level: 1, name: 'Requisições no React' });
+    await screen.findByRole('heading', { level: 1, name: 'Monolito e microsserviços' });
     expect(article()).toHaveAttribute('data-study-interface', 'minimal');
     fireEvent.click(screen.getByRole('button', { name: 'Usar interface clássica' }));
     expect(article()).toHaveAttribute('data-study-interface', 'classic');
@@ -55,6 +57,7 @@ describe('Percurso curto API Node, React e Tailwind', () => {
   it('referencia somente seções e cartões existentes nas aulas originais e na aula nova', async () => {
     for (const stage of apiReactTailwindPercurso.stages) {
       if (stage.kind !== 'lesson') continue;
+      expect(webExamPractice[stage.slug]?.steps.length).toBeGreaterThanOrEqual(3);
       const { content } = await stage.load();
       const availableSections = new Set(content.sections.map((section) => section.id));
       for (const id of stage.sectionIds) {
@@ -69,40 +72,99 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     }
   });
 
-  it('exibe as 5 etapas no índice inicial do percurso', () => {
+  it('apresenta as etapas em ordem de estudo, com fundamentos no ponto de entrada', () => {
     renderPercurso('/percurso/api-react-tailwind');
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /API Node, requisições no React, integração e Tailwind na prática/,
+        name: 'Percurso Web: da primeira requisição à prova',
       }),
-    ).toBeInTheDocument();
+    ).toBeVisible();
+    expect(screen.getByRole('link', { name: /Começar: Fundamentos da Web/ })).toHaveAttribute(
+      'href',
+      '/percurso/api-react-tailwind/fundamentos-web',
+    );
     const list = screen
-      .getByRole('heading', { name: /Etapas do percurso/ })
+      .getByRole('heading', { name: 'Etapas do percurso' })
       .closest('section') as HTMLElement;
-    expect(within(list).getByRole('link', { name: /Node\.js e Express/ })).toBeInTheDocument();
-    expect(within(list).getByRole('link', { name: /Requisições no React/ })).toBeInTheDocument();
     expect(
-      within(list).getByRole('link', { name: /Integração entre frontend e API/ }),
-    ).toBeInTheDocument();
-    expect(within(list).getByRole('link', { name: /Tailwind na prática/ })).toBeInTheDocument();
-    expect(within(list).getByRole('link', { name: /Missão final/ })).toBeInTheDocument();
+      within(list)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')?.split('/').pop()),
+    ).toEqual([
+      'fundamentos-web',
+      'http-e-api-rest',
+      'node-e-express',
+      'arquitetura-web',
+      'mensageria-rabbitmq',
+      'react-componentes',
+      'react-estado',
+      'requisicoes-react',
+      'integracao-front-api',
+      'diagnostico-web',
+      'laboratorio-react-django',
+      'tailwind-na-pratica',
+      'missao-final',
+    ]);
   });
 
-  it('aponta a revisão da prova para seções das trilhas individuais de 26.2', async () => {
+  it('abre os atalhos de revisão nas próprias etapas, com seções que fazem parte do recorte', () => {
     renderPercurso('/percurso/api-react-tailwind');
     const revisao = within(screen.getByRole('navigation', { name: 'Revisão para a prova' }));
     for (const link of webExamLinks) {
-      const lesson = findLesson(link.lessonId);
-      expect(lessonPlace(link.lessonId, link.courseId)?.course.id).toBe(`es-26-2-${link.lessonId}`);
-      expect((await lesson?.load())?.content.sections.some(({ id }) => id === link.sectionId)).toBe(
-        true,
-      );
+      const stage = apiReactTailwindPercurso.stages.find(({ slug }) => slug === link.stageSlug);
+      expect(stage?.kind === 'lesson' && stage.sectionIds.includes(link.sectionId)).toBe(true);
       expect(revisao.getByRole('link', { name: link.label })).toHaveAttribute(
         'href',
-        `/aula/${link.lessonId}?trilha=es-26-2-${link.lessonId}#${link.sectionId}`,
+        `/percurso/api-react-tailwind/${link.stageSlug}#${link.sectionId}`,
       );
     }
+  });
+
+  it('mostra exemplo e exercício de fundamentos com resolução fechada até a tentativa', async () => {
+    localStorage.setItem(studyInterfaceKey, 'minimal');
+    renderPercurso('/percurso/api-react-tailwind/fundamentos-web');
+    await screen.findByRole('heading', { name: 'Quem pede e quem responde', level: 2 });
+    expect(screen.queryByRole('heading', { name: 'O endereço: a URL' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Continuar: O endereço/ }));
+    expect(screen.getByRole('heading', { name: 'O endereço: a URL' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Mostrar todas as seções' }));
+    const resolution = screen
+      .getByText('Conferir a resolução')
+      .closest('details') as HTMLDetailsElement;
+    expect(screen.getByRole('heading', { name: 'Exercício da etapa' })).toBeVisible();
+    expect(resolution.open).toBe(false);
+    fireEvent.click(within(resolution).getByText('Conferir a resolução'));
+    expect(resolution.open).toBe(true);
+  });
+
+  it('mantém arquitetura e laboratório independentes apesar da aula de origem compartilhada', async () => {
+    const architecture = renderPercurso('/percurso/api-react-tailwind/arquitetura-web#fechamento');
+    fireEvent.click(await screen.findByRole('button', { name: 'Concluir etapa' }));
+    expect(readLessons().lessons['web-django-arquitetura-e-depuracao']?.done).toBeUndefined();
+    architecture.unmount();
+
+    renderPercurso('/percurso/api-react-tailwind/laboratorio-react-django');
+    await screen.findByRole('heading', { name: /Django MVT \+ React/, level: 2 });
+    expect(screen.getByText('0% da etapa')).toBeVisible();
+    expect(screen.queryByText('Etapa concluída')).not.toBeInTheDocument();
+  });
+
+  it('distingue PATCH de PUT quando somente um campo do recurso muda', async () => {
+    renderPercurso('/percurso/api-react-tailwind/http-e-api-rest');
+    const exercise = await screen.findByRole('region', {
+      name: 'Complete o método de cada rota da API de despesas.',
+    });
+    const fields = within(exercise).getAllByRole('textbox');
+    const submit = within(exercise).getByRole('button', { name: 'Verificar' });
+    ['GET', 'POST', 'PUT', 'DELETE'].forEach((value, index) =>
+      fireEvent.change(fields[index], { target: { value } }),
+    );
+    fireEvent.click(submit);
+    expect(fields[2]).toHaveAttribute('data-state', 'wrong');
+    fireEvent.change(fields[2], { target: { value: 'PATCH' } });
+    fireEvent.click(submit);
+    expect(fields[2]).toHaveAttribute('data-state', 'right');
   });
 
   async function entrarNaBuscaReact() {
@@ -254,6 +316,22 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     expect(screen.getByText('40% da etapa')).toBeInTheDocument();
   });
 
+  it('preserva a posição numérica de Node após inserir os assuntos da prova', async () => {
+    localStorage.setItem(
+      percursoStoreKey,
+      JSON.stringify({
+        schemaVersion: 1,
+        completed: {},
+        reached: { 'api-react-tailwind': { 'node-e-express': 2 } },
+      }),
+    );
+    renderPercurso('/percurso/api-react-tailwind/node-e-express');
+    expect(
+      await screen.findByRole('heading', { name: 'A anatomia de um servidor Express' }),
+    ).toBeVisible();
+    expect(screen.queryByRole('heading', { name: /comandos do npm/ })).not.toBeInTheDocument();
+  });
+
   it('apresenta a aula Tailwind na prática com pergunta inicial, feedback, cartões e missão', async () => {
     renderPercurso('/percurso/api-react-tailwind/tailwind-na-pratica');
     expect(
@@ -319,7 +397,7 @@ describe('Percurso curto API Node, React e Tailwind', () => {
     });
     localStorage.setItem(percursoStoreKey, saved);
     const view = renderPercurso('/percurso/api-react-tailwind');
-    expect(screen.getByText('2 de 5 etapas concluídas')).toBeInTheDocument();
+    expect(screen.getByText('2 de 12 etapas concluídas')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: /Prática opcional: diagnóstico/ }));
     expect(screen.getByRole('heading', { name: 'Rota errada (404)' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Cadastro rejeitado (400)' })).toBeInTheDocument();

@@ -1,7 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  revision: 3,
+  revision: 4,
   hook: 'Quando você paga um Pix, pede um lanche no iFood ou consulta o saldo no app do banco, a tela do celular não guarda nada: ela pergunta a uma **API**, um programa no servidor que responde a pedidos de outros programas. Quem trabalha com backend constrói essas APIs; quem faz frontend e quem testa conversa com elas todo dia. Saber pedir do jeito certo e entender cada resposta é o idioma comum entre essas três profissões.',
   sections: [
     {
@@ -41,13 +41,13 @@ export const content: LessonContent = {
         },
         {
           type: 'fill',
-          activityId: 'recursos-e-metodos:5',
+          activityId: 'recursos-e-metodos-atualizacao-parcial',
           prompt: 'Complete o método de cada rota da API de despesas.',
           language: 'http',
           template:
-            '[[GET]]    /despesas      → lista as despesas\n[[POST]]   /despesas      → cria uma despesa\n[[PATCH|PUT]]  /despesas/42   → corrige o valor da despesa 42\n[[DELETE]] /despesas/42   → apaga a despesa 42',
+            '[[GET]]    /despesas      → lista as despesas\n[[POST]]   /despesas      → cria uma despesa\n[[PATCH]]  /despesas/42   → corrige só o valor da despesa 42, preservando os outros campos\n[[DELETE]] /despesas/42   → apaga a despesa 42',
           explanation:
-            'Repare que as URLs se repetem: `/despesas` serve para listar e criar, `/despesas/42` serve para ler, alterar e apagar. É o método que muda o sentido do pedido.',
+            'A URL identifica o recurso e o método dá sentido ao pedido. Use PATCH para corrigir só o valor e preservar os demais campos. PUT é usado para substituir o recurso inteiro.',
         },
         {
           type: 'quiz',

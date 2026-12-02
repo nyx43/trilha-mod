@@ -37,6 +37,7 @@ import { resolveSectionPosition } from '../lessons/sectionPosition';
 import { publishedStageOrder } from '../percurso/publishedSectionOrder';
 import { useStudyInterface } from '../learning/useStudyInterface';
 import { MissionReview } from '../percurso/MissionReview';
+import { webExamPractice } from '../percurso/webExamPractice';
 import {
   diagnosticoWebSlug,
   findPercurso,
@@ -63,17 +64,9 @@ const LazyLessonTutor = OFFLINE_APP_BUILD
   ? null
   : lazy(() => import('../tutor/LessonTutor').then((m) => ({ default: m.LessonTutor })));
 
-function PercursoLessonLinks({
-  id,
-  title,
-  links,
-}: {
-  id?: string;
-  title: string;
-  links: PercursoLessonLink[];
-}) {
+function PercursoLessonLinks({ title, links }: { title: string; links: PercursoLessonLink[] }) {
   return (
-    <nav id={id} className="lesson-prereq-banner" aria-label={title}>
+    <nav className="lesson-prereq-banner" aria-label={title}>
       <h2>{title}</h2>
       <ul className="guide-list">
         {links.map(({ label, lessonId, sectionId, courseId }) => (
@@ -99,7 +92,7 @@ function PercursoOverview({ percurso }: { percurso: Percurso }) {
   const isStageDone = (stage: PercursoStage) =>
     completed.includes(stage.slug) ||
     (stage.kind === 'lesson' &&
-      stage.slug !== 'requisicoes-react' &&
+      stage.syncLessonCompletion === true &&
       !!lessonStore.lessons[stage.lessonId]?.done);
 
   const doneCount = percurso.stages.filter(isStageDone).length;
@@ -108,7 +101,12 @@ function PercursoOverview({ percurso }: { percurso: Percurso }) {
   const started =
     doneCount > 0 ||
     Object.values(percursoStore.reached[percurso.id] || {}).some((reached) => reached > 0) ||
-    percurso.stages.some((s) => s.kind === 'lesson' && !!lessonStore.lessons[s.lessonId]);
+    percurso.stages.some(
+      (stage) =>
+        stage.kind === 'lesson' &&
+        stage.syncLessonCompletion &&
+        !!lessonStore.lessons[stage.lessonId],
+    );
 
   useEffect(() => {
     document.title = `${percurso.title} · Trilha Info`;
@@ -142,24 +140,15 @@ function PercursoOverview({ percurso }: { percurso: Percurso }) {
         </ul>
         <div className="lesson-objectives">
           <p>
-            <PiTarget aria-hidden="true" /> Foco da sua entrega
+            <PiTarget aria-hidden="true" /> O que você vai praticar
           </p>
           <ul>
+            <li>Seguir uma requisição do DNS até a resposta de uma API.</li>
+            <li>Explicar camadas, monolito e microsserviços, calcular filas e interpretar ACK.</li>
             <li>
-              Revisar Node/Express para construir e testar <code>GET /heroes</code> e{' '}
-              <code>POST /heroes</code>
+              Montar uma tela com React, testar consulta, cadastro e exclusão e prever o layout com
+              Tailwind.
             </li>
-            <li>
-              Tratar <code>useEffect</code>, carregando, vazio, erro e condições de corrida no React
-            </li>
-            <li>
-              Conectar frontend e API com <code>fetch</code>, JSON, CORS/proxy e tratamento de{' '}
-              <code>400</code>
-            </li>
-            <li>
-              Estilizar com Tailwind: classes utilitárias, foco acessível e layout mobile-first
-            </li>
-            <li>Executar a missão prática por conta própria e validar os 2 links do GitHub</li>
           </ul>
         </div>
         <div className="lessons-actions">
@@ -167,24 +156,17 @@ function PercursoOverview({ percurso }: { percurso: Percurso }) {
             {started ? `Continuar: ${nextStage.title}` : `Começar: ${nextStage.title}`}
             <PiArrowRight aria-hidden="true" />
           </Link>
-          <Link className="lesson-button-quiet" to={`/percurso/${percurso.id}/missao-final`}>
-            <PiFlagCheckered aria-hidden="true" /> Ir direto para a missão final
-          </Link>
           {percurso.id === 'api-react-tailwind' && (
             <Link className="lesson-button-quiet" to={webExamPath}>
               Fazer o simulado <PiArrowRight aria-hidden="true" />
             </Link>
           )}
+          <Link className="lesson-button-quiet" to={`/percurso/${percurso.id}/missao-final`}>
+            <PiFlagCheckered aria-hidden="true" /> Ir direto para a missão final
+          </Link>
         </div>
       </header>
 
-      {percurso.id === 'api-react-tailwind' && (
-        <PercursoLessonLinks
-          id={webExamReviewId}
-          title="Revisão para a prova"
-          links={webExamLinks}
-        />
-      )}
       <section aria-labelledby="percurso-etapas-title">
         <h2 id="percurso-etapas-title" className="lessons-modules-title">
           Etapas do percurso
@@ -196,7 +178,9 @@ function PercursoOverview({ percurso }: { percurso: Percurso }) {
           {percurso.stages.map((stage, index) => {
             const done = isStageDone(stage);
             const record =
-              stage.kind === 'lesson' ? lessonStore.lessons[stage.lessonId] : undefined;
+              stage.kind === 'lesson' && stage.syncLessonCompletion
+                ? lessonStore.lessons[stage.lessonId]
+                : undefined;
             const answered = record ? Object.keys(record.answers).length : 0;
             return (
               <Fragment key={stage.slug}>
@@ -242,6 +226,31 @@ function PercursoOverview({ percurso }: { percurso: Percurso }) {
           })}
         </ol>
       </section>
+
+      {percurso.id === 'api-react-tailwind' && (
+        <nav
+          id={webExamReviewId}
+          className="lesson-prereq-banner"
+          aria-labelledby="percurso-revisao-title"
+        >
+          <h2 id="percurso-revisao-title">Revisão para a prova</h2>
+          <p className="guide-text">
+            Depois da primeira leitura, use estes atalhos para voltar direto ao assunto.
+          </p>
+          <ul className="guide-list">
+            {webExamLinks.map(({ label, stageSlug, sectionId }) => (
+              <li key={sectionId}>
+                <Link
+                  className="lesson-trail-link"
+                  to={`/percurso/${percurso.id}/${stageSlug}#${sectionId}`}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
   );
 }
@@ -257,9 +266,9 @@ function PercursoLessonStageView({
 }) {
   const [content, setContent] = useState<LessonContent | null>(null);
   const [failed, setFailed] = useState(false);
-  const [showFullClassic, setShowAll] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const { minimal } = useStudyInterface();
-  const showAll = minimal || showFullClassic;
+  const practice = webExamPractice[stage.slug];
   const stageContainerRef = useRef<HTMLElement>(null);
   const sourceLesson = useMemo(
     () =>
@@ -281,7 +290,7 @@ function PercursoLessonStageView({
   const completed = percursoStore.completed[percurso.id] || [];
   const done =
     completed.includes(stage.slug) ||
-    (stage.slug !== 'requisicoes-react' && !!lessonStore.lessons[stage.lessonId]?.done);
+    (stage.syncLessonCompletion === true && !!lessonStore.lessons[stage.lessonId]?.done);
 
   useEffect(() => {
     document.title = `${stage.title} · ${percurso.title} · Trilha Info`;
@@ -316,6 +325,8 @@ function PercursoLessonStageView({
     return content.cards.filter((card) => wanted.has(card.id));
   }, [content, stage.cardIds]);
 
+  const recap = stage.recap ?? content?.recap ?? [];
+  const recapClipId = stage.recap ? undefined : 'fechamento:recap';
   const total = sections.length + 1;
   const ids = useMemo(() => [...sections.map((section) => section.id), closingId], [sections]);
   const savedReached = percursoStore.reached[percurso.id]?.[stage.slug];
@@ -345,7 +356,7 @@ function PercursoLessonStageView({
   function completeStage() {
     if (!content) return;
     markStageDone(percurso.id, stage.slug, content.revision ?? 1);
-    if (stage.slug !== 'requisicoes-react') {
+    if (stage.syncLessonCompletion) {
       updateLesson(stage.lessonId, (prev) =>
         prev.done
           ? prev
@@ -387,13 +398,13 @@ function PercursoLessonStageView({
                   <Link to="/">Início</Link>
                 </li>
                 <li>
-                  <Link to={`/percurso/${percurso.id}`}>Percurso rápido</Link>
+                  <Link to={`/percurso/${percurso.id}`}>Percurso Web</Link>
                 </li>
                 <li>{stage.title}</li>
               </ol>
             </nav>
             <p className="lesson-number">
-              Etapa {index + 1} de {percurso.stages.length} · Percurso curto
+              Etapa {index + 1} de {percurso.stages.length} · Percurso Web
             </p>
             <h1 id="lesson-title">{stage.title}</h1>
             <p className="guide-summary">{stage.summary}</p>
@@ -411,24 +422,19 @@ function PercursoLessonStageView({
               <p>{done ? 'Etapa concluída' : `${percent}% da etapa`}</p>
             </div>
             <div className="lessons-actions">
-              {!minimal && (
-                <button
-                  type="button"
-                  className="lesson-button-quiet"
-                  onClick={() => setShowAll((prev) => !prev)}
-                >
-                  {showAll ? 'Voltar para leitura passo a passo' : 'Mostrar todas as seções'}
-                </button>
-              )}
+              <button
+                type="button"
+                className="lesson-button-quiet"
+                onClick={() => setShowAll((prev) => !prev)}
+              >
+                {showAll ? 'Voltar para leitura passo a passo' : 'Mostrar todas as seções'}
+              </button>
               <Link className="lesson-button-quiet" to={`/aula/${stage.lessonId}`}>
                 Abrir aula completa avulsa <PiArrowUpRight aria-hidden="true" />
               </Link>
             </div>
             {stage.preparationLinks && (
               <PercursoLessonLinks title="Antes de praticar React" links={stage.preparationLinks} />
-            )}
-            {stage.examLinks && (
-              <PercursoLessonLinks title="Revisão para a prova" links={stage.examLinks} />
             )}
           </header>
 
@@ -503,7 +509,7 @@ function PercursoLessonStageView({
                         block={{
                           type: 'callout',
                           tone: 'tip',
-                          title: 'Como aproveitar esta etapa na entrega',
+                          title: 'Como estudar esta etapa',
                           text: stage.focusNote,
                         }}
                         guideId={`percurso-${percurso.id}-${stage.slug}`}
@@ -541,7 +547,7 @@ function PercursoLessonStageView({
                           activityId={activityKey(section.id, blockIndex)}
                         />
                       ))}
-                      {minimal && (
+                      {minimal && showAll && (
                         <div className="lesson-section-next">
                           <button
                             className="lesson-button-quiet"
@@ -573,22 +579,47 @@ function PercursoLessonStageView({
                       <div className="narration-clip-controls">
                         <NarrationBlockButton clipId="fechamento:heading" label="Ouvir título" />
                       </div>
-                      <div className="lesson-recap" data-narration-clip="fechamento:recap">
+                      <div className="lesson-recap" data-narration-clip={recapClipId}>
                         <div className="narration-heading-row">
                           <h3>O que levar desta etapa</h3>
-                          <NarrationBlockButton
-                            clipId="fechamento:recap"
-                            label="Ouvir fechamento"
-                          />
+                          {recapClipId && (
+                            <NarrationBlockButton clipId={recapClipId} label="Ouvir fechamento" />
+                          )}
                         </div>
                         <ul className="guide-list">
-                          {content.recap.map((item, recapIndex) => (
-                            <li key={item} data-narration-field={`item:${recapIndex}`}>
+                          {recap.map((item, recapIndex) => (
+                            <li
+                              key={item}
+                              data-narration-field={recapClipId ? `item:${recapIndex}` : undefined}
+                            >
                               <Inline text={item} />
                             </li>
                           ))}
                         </ul>
                       </div>
+                      {practice && (
+                        <div className="lesson-mission">
+                          <h3>Exercício da etapa</h3>
+                          <p className="guide-text">
+                            <Inline text={practice.example} />
+                          </p>
+                          <ol className="guide-list" data-ordered>
+                            {practice.steps.map((step) => (
+                              <li key={step}>
+                                <Inline text={step} />
+                              </li>
+                            ))}
+                          </ol>
+                          <details className="lesson-reveal lesson-reveal-simple">
+                            <summary>Conferir a resolução</summary>
+                            <div>
+                              <p>
+                                <Inline text={practice.solution} />
+                              </p>
+                            </div>
+                          </details>
+                        </div>
+                      )}
                       {stageCards.length > 0 && (
                         <div className="lesson-recall">
                           <h3>Cartões de revisão</h3>
@@ -639,6 +670,11 @@ function PercursoLessonStageView({
                             to={`/percurso/${percurso.id}/${diagnosticoWebSlug}`}
                           >
                             Abrir prática opcional de diagnóstico
+                          </Link>
+                        )}
+                        {stage.slug === 'tailwind-na-pratica' && (
+                          <Link className="lesson-button-quiet" to={webExamPath}>
+                            Fazer o simulado
                           </Link>
                         )}
                         {next && (
@@ -744,7 +780,7 @@ function PercursoMissionStageView({
               <Link to="/">Início</Link>
             </li>
             <li>
-              <Link to={`/percurso/${percurso.id}`}>Percurso rápido</Link>
+              <Link to={`/percurso/${percurso.id}`}>Percurso Web</Link>
             </li>
             <li>Missão final</li>
           </ol>
@@ -908,10 +944,10 @@ export default function PercursoPage() {
         <section className="site-empty">
           <p className="home-eyebrow">Percurso não encontrado</p>
           <h1>Este percurso não existe, ou mudou de nome</h1>
-          <p>Veja o percurso curto de API Node, React e Tailwind ou as aulas da plataforma.</p>
+          <p>Veja as etapas de Desenvolvimento Web ou o catálogo de aulas.</p>
           <div className="lessons-actions">
             <Link className="home-button home-button-primary" to="/percurso/api-react-tailwind">
-              Abrir percurso curto
+              Abrir Percurso Web
             </Link>
             <Link className="lesson-button-quiet" to="/aulas">
               Ver todas as aulas
