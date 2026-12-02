@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: '“Na minha máquina funciona” é provavelmente a frase mais repetida da história da programação. A API roda no seu notebook, mas quebra no servidor porque lá a versão do Python é outra, falta uma biblioteca ou o banco está configurado diferente. Containers resolvem isso empacotando o programa junto com tudo de que ele precisa. Hoje, quase toda vaga de backend, DevOps ou engenharia de dados espera que você saiba subir um projeto com Docker.',
   sections: [
     {
@@ -295,6 +296,16 @@ export const content: LessonContent = {
               text: 'Abre um terminal dentro do container em execução, para olhar arquivos e variáveis por dentro.',
             },
           ],
+        },
+        {
+          type: 'text',
+          text: 'Leia a publicação de porta como host seguido de contêiner. Em `-p 8080:3000`, o cliente acessa 8080 no computador e o processo escuta em 3000 no contêiner. Use a saída do processo em `docker logs` para separar falha de inicialização de porta incorreta. Para laboratório local, limite a publicação a `127.0.0.1` quando o acesso externo for desnecessário.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'A aplicação escuta na porta 3000 dentro do contêiner. Qual porta você testa no host com o mapeamento acima?',
+          answer: '8080. Se nada responde, confira também se o processo do contêiner ficou ativo.',
         },
         {
           type: 'terminal',

@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Pergunte a alguém como foi criado o servidor da empresa e muitas vezes a resposta é “o Carlos clicou no console, mas ele saiu faz um ano”. Ninguém sabe recriar, ninguém sabe o que muda se mexer. Infraestrutura como código resolve isso: o ambiente vira um arquivo que se lê, se revisa num pull request e se recria com um comando. Terraform é a ferramenta mais pedida para isso em vagas de DevOps.',
   sections: [
     {
@@ -152,6 +153,17 @@ export const content: LessonContent = {
               note: 'A linha mais importante. Uma substituição conta duas vezes: uma em “add” e uma em “destroy”. Se você esperava só adicionar e aparece “to destroy”, pare e entenda antes de aplicar.',
             },
           ],
+        },
+        {
+          type: 'text',
+          text: '`plan` calcula alterações e permite revisar o que seria criado, modificado ou removido. `apply` executa mudanças; `destroy` solicita remoção dos recursos gerenciados. Confira ambiente, workspace, credenciais e alvo antes de ações com efeito real. Faça este exercício em ambiente descartável, sem apontar para recursos de trabalho.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Se o plano mostra substituição para um recurso com dados, qual passo vem antes de aplicar?',
+          answer:
+            'Investigue a causa da substituição, o impacto sobre os dados e as opções de migração. Só aplique depois de validar a transição e a recuperação no ambiente de prática.',
         },
         {
           type: 'terminal',

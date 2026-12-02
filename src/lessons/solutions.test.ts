@@ -77,6 +77,28 @@ function runPythonLocally(code: string, tests: string[], where: string) {
 }
 
 describe('Exercícios de SQL e Python', () => {
+  it('aceita a frase do primeiro programa em minúsculas e rejeita uma frase diferente', () => {
+    if (!hasPython) return;
+    const exercise = blocks.find(
+      ([where, block]) =>
+        where.startsWith('python-do-zero › ') && block.activityId === 'primeiro-programa:4',
+    )?.[1];
+    if (exercise?.type !== 'python' || !exercise.checks) {
+      throw new Error('O exercício do primeiro programa em Python não foi encontrado.');
+    }
+
+    const checks = exercise.checks.map(({ test }) => test);
+    const run = (phrase: string) =>
+      runPythonLocally(
+        exercise.code + `print("${phrase}")\nprint(7*8)\n`,
+        checks,
+        'Primeiro programa em Python',
+      );
+
+    expect(run('estou aprendendo python')).toEqual({ error: null, checks: [true, true] });
+    expect(run('estou aprendendo javascript')).toEqual({ error: null, checks: [false, true] });
+  });
+
   it('verifica os saldos gravados e diferencia confirmar de desfazer uma transferência', async () => {
     const confirmacao = blocks.find(
       ([, block]) => block.activityId === 'java-sql-n1-transferencia-confirmada',

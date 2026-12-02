@@ -1,7 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  revision: 2,
+  revision: 3,
   hook: 'Você já tentou copiar um backup de 5 GB para um pendrive de 64 GB e recebeu *"arquivo grande demais"* mesmo com 50 GB livres? Ou perdeu um banco inteiro após uma queda de energia — ou descobriu meses depois que uma foto antiga corrompeu silenciosamente no HD (*bit-rot*)? Tudo isso é decidido por uma camada invisível: o **Sistema de Arquivos**.',
   sections: [
     {
@@ -202,7 +202,36 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Valide seu domínio nos três níveis: inspecione montagens, inodes e links no terminal Linux (**Nível 1**), classifique cenários técnicos entre os 6 sistemas de arquivos (**Nível 2**) e implemente um motor de recomendação técnica em Python com justificativas objetivas (**Nível 3**).',
+          text: 'Valide seu domínio nos três níveis: inspecione montagens, inodes e links no terminal Linux (**Nível 1**), classifique cenários técnicos entre os 6 sistemas de arquivos (**Nível 2**) e implemente um motor de recomendação técnica em Python com justificativas objetivas (**Nível 3**). Antes de digitar os comandos, observe cada opção (`-T`, `-h`, `-i`, `-l`) abaixo.',
+        },
+        {
+          type: 'anatomy',
+          caption: 'Anatomia das flags de diagnóstico em df e ls usadas no laboratório',
+          language: 'bash',
+          parts: [
+            {
+              text: 'df -Th\n',
+              label: 'Espaço e tipo de FS (`df -Th`)',
+              note: '`-T` exibe a coluna `Type` (ext4, zfs, tmpfs); `-h` formata tamanhos em G/T legíveis em vez de blocos de 1 KB.',
+            },
+            {
+              text: 'df -i\n',
+              label: 'Tabela de inodes livres (`df -i`)',
+              note: '`-i` mede inodes usados (`IUsed`) e livres (`IFree`); se `IUse%` chegar a 100%, não é possível criar arquivos mesmo havendo GB livres.',
+            },
+            {
+              text: 'ls -li',
+              label: 'Inode e contagem de links (`ls -li`)',
+              note: '`-i` mostra o número do inode na 1ª coluna e `-l` mostra permissões e contador de hard links (2 no arquivo original compartilhado vs 1 no atalho `->`).',
+            },
+          ],
+        },
+        {
+          type: 'reveal',
+          question:
+            'Previsão antes do terminal: se `df -Th` mostra 37 GB livres na raiz `/` (`ext4`), por que o servidor ainda pode responder “No space left on device” ao gravar uma nova sessão?',
+          answer:
+            'Porque milhões de arquivos minúsculos podem esgotar 100% dos inodes livres em `df -i`. Cada novo arquivo precisa de um inode livre além de blocos de dados.',
         },
         {
           type: 'terminal',

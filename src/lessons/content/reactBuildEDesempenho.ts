@@ -20,6 +20,7 @@ ${corpo}
 }`;
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Seu app funciona no seu notebook, com internet boa. Agora imagine a pessoa que abre o mesmo link num celular simples, com 4G oscilando dentro do ônibus: cada megabyte de JavaScript vira segundos olhando uma tela branca. Nesta aula você vai entender o que acontece quando o projeto React vira uma versão de produção, como dividir o código para carregar só o necessário e como provar, com números, que uma otimização valeu a pena.',
   sections: [
     {
@@ -289,18 +290,21 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);`,
           checks: [
             {
               label: 'Logo após o clique aparece “Carregando relatório...”',
-              test: verificar(`const abrir = botao('Abrir relatório');
-if (!abrir) return false;
+              test: verificar(`const root = document.querySelector('#root');
+const abrir = botao('Abrir relatório');
+if (!root || !abrir) return false;
 abrir.click();
 await esperar(60);
-return /carregando/i.test(texto(document.body)) && !document.querySelector('#relatorio');`),
+return /carregando/i.test(texto(root)) && !root.querySelector('#relatorio');`),
             },
             {
               label: 'Depois de carregar, o relatório de vendas aparece',
-              test: verificar(`const abrir = botao('Abrir relatório');
+              test: verificar(`const root = document.querySelector('#root');
+const abrir = botao('Abrir relatório');
+if (!root) return false;
 if (abrir) abrir.click();
 await esperar(1300);
-return !!document.querySelector('#relatorio') && !/carregando/i.test(texto(document.body));`),
+return !!root.querySelector('#relatorio') && !/carregando/i.test(texto(root));`),
             },
           ],
           solution: {

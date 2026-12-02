@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Um importador recebe trabalho mais depressa do que consegue processar. Modele o que acontece quando a fila enche e garanta que o processo consegue encerrar depois de consumir as tarefas aceitas.',
   sections: [
     {
@@ -33,6 +34,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: '`try_send` volta imediatamente. Se estiver cheia, `Full(tarefa)` devolve o que ainda precisa ser enviado. `send` aguarda o consumidor abrir espaço e volta com erro se ele foi desconectado. Antes de escolher esperar, confirme que existe um consumidor independente capaz de liberar espaço.',
+        },
+        {
+          type: 'text',
+          text: 'O canal devolve dois extremos: o remetente envia, o receptor consome. `try_send` nunca espera por vaga. Em `Err(TrySendError::Full(tarefa))`, o padrão recupera o valor que o canal não aceitou. A closure `move || ...` transfere o receptor para a thread. `drop` encerra o último remetente, e `join` espera a thread terminar.',
+        },
+        {
+          type: 'reveal',
+          question: 'Qual resultado espera do terceiro `try_send` antes de o worker iniciar?',
+          answer:
+            'Fila cheia. Os dois primeiros ocuparam as vagas. Com o worker ativo, a ordem de consumo pode variar, então o teste força esse estado antes de iniciá-lo.',
         },
         {
           type: 'code',

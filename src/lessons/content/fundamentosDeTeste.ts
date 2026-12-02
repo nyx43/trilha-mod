@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Um aplicativo de banco que mostra o saldo errado, um Pix que sai duas vezes, um site de vacinação que trava no dia da campanha: alguém poderia ter visto isso antes. Quem trabalha com testes e qualidade (QA, de quality assurance) é a pessoa paga para fazer as perguntas incômodas antes de o problema chegar a milhões de pessoas. Você não precisa programar para começar: precisa de curiosidade, método e um vocabulário que o time inteiro entende.',
   sections: [
     {
@@ -489,6 +490,16 @@ document.getElementById('total').textContent = reais(calcularTotal(itens));`,
               note: 'O que deve acontecer, escrito antes de executar e de forma verificável. É contra isso que o resultado obtido será comparado.',
             },
           ],
+        },
+        {
+          type: 'text',
+          text: 'Escreva o contexto inicial, a ação e o resultado observável antes de testar. Uma regra de frete precisa indicar se o valor no limite entra e qual subtotal está sendo usado. Registre os dados de entrada para que outra pessoa consiga repetir.',
+        },
+        {
+          type: 'reveal',
+          question: 'Como demonstrar que o limite do frete é inclusivo?',
+          answer:
+            'Compare um valor logo abaixo com o valor exatamente no limite, mantendo os demais fatores iguais.',
         },
         {
           type: 'fill',

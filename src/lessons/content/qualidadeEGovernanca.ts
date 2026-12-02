@@ -26,6 +26,7 @@ INSERT INTO pedidos VALUES
   (1007, 7, 42.00, 'pago', '2026-10-13');`;
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Um painel bonito com um número errado é pior do que nenhum painel: alguém vai tomar uma decisão com ele. E uma tabela com CPF e diagnóstico aberta para a empresa inteira pode virar multa e manchete. Qualidade e governança são as práticas que fazem as pessoas **confiarem** nos dados e garantem que eles sejam usados do jeito certo, por quem deve. É o que separa um pipeline que funciona de um pipeline em que dá para apostar o negócio.',
   sections: [
     {
@@ -115,6 +116,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'A maioria das checagens de qualidade é uma consulta que procura **linhas problemáticas**: se ela volta vazia, está tudo certo. É a mesma ideia dos testes do dbt, que você viu na aula anterior, só que escrita à mão. Vamos investigar uma tabela de pedidos que acabou de chegar.',
+        },
+        {
+          type: 'text',
+          text: 'Uma consulta de qualidade precisa indicar qual linha falhou ou devolver uma medida e seu limite. Compare contagem de chaves vazias, duplicadas e sem correspondência separadamente. Em uma verificação de atualidade, `MAX` pode devolver `NULL` quando não há carga, então defina o que a base vazia deve sinalizar.',
+        },
+        {
+          type: 'reveal',
+          question: 'Uma tabela vazia com zero duplicatas prova que o processo está saudável?',
+          answer:
+            'Zero duplicatas responde só à unicidade. Confira se há dados e se a última carga atende ao prazo antes de concluir que o processo está saudável.',
         },
         {
           type: 'sql',

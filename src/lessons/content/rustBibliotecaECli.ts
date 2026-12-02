@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'O terminal já consegue mostrar as aulas. Agora uma API e os testes também precisam chamar o filtro. Transforme a regra em biblioteca e deixe a interface pública pequena o bastante para entender olhando a assinatura.',
   sections: [
     {
@@ -34,6 +35,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Crie um pacote com `cargo new catalogo` em uma pasta de prática. Salve cada aba abaixo no arquivo indicado. `mod filtro` declara o módulo interno. `pub use filtro::titulos_ate` expõe uma função pelo caminho `catalogo::titulos_ate`, que é o caminho usado pelo executável e pelo teste.',
+        },
+        {
+          type: 'text',
+          text: 'O pacote tem consumidores diferentes. `src/lib.rs` define a raiz da biblioteca e `mod filtro;` carrega o módulo interno. `pub use` oferece um caminho público curto sem expor o módulo inteiro. O executável e o teste em `tests/` importam esse caminho pelo nome do pacote. Em `cargo test --test contrato`, `--test` seleciona o arquivo de teste de integração chamado `contrato.rs`.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Se a regra continuar pública e você mover sua implementação para outro módulo interno, qual caminho o consumidor precisa atualizar?',
+          answer: 'Nenhum, desde que a reexportação pública conserve o mesmo nome e contrato.',
         },
         {
           type: 'codeTabs',

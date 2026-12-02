@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: '“O site caiu” é a frase mais vaga que existe, e você vai ouvi-la muitas vezes. Pode ser um nome digitado errado, um servidor desligado, uma porta bloqueada ou um programa travado, e cada caso tem um conserto diferente. Quem sabe seguir a requisição passo a passo descobre o culpado em minutos, em vez de reiniciar tudo e torcer.',
   sections: [
     {
@@ -151,6 +152,17 @@ export const content: LessonContent = {
           tone: 'warning',
           title: 'Ping sem resposta não prova que o servidor caiu',
           text: 'Muitos provedores de nuvem e firewalls bloqueiam o `ping` de propósito. Se o `ping` falha, mas o `curl` funciona, está tudo bem. Use o `ping` como pista, nunca como veredito.',
+        },
+        {
+          type: 'text',
+          text: 'Teste em ordem de dependência: resolver o nome, encontrar o serviço na porta e então ler a resposta HTTP. Em Linux, `ss -tlnp` lista sockets TCP em escuta, usa números para portas e endereços e tenta mostrar o processo. A visibilidade do processo depende das permissões. Compare uma porta em escuta com o endereço em que ela está vinculada.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Se o nome resolve e a conexão à porta é recusada, qual camada você investiga agora?',
+          answer:
+            'Confira se há um processo ouvindo no endereço e porta corretos. A resolução do nome já ocorreu, e ainda não houve resposta HTTP.',
         },
         {
           type: 'order',

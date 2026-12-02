@@ -13,6 +13,7 @@ ${corpo}
 }`;
 
 export const content: LessonContent = {
+  revision: 3,
   hook: 'Num projeto React com Vite, ficar pulando entre o componente JSX e arquivos CSS cheios de nomes inventados atrasa cada ajuste de margem, botão ou coluna no celular. Com Tailwind CSS, você descreve espaçamento, layout responsivo e foco acessível direto no `className` usando classes utilitárias pequenas e previsíveis. Nesta aula você vai construir e revisar um **Painel de Oficinas da Semana** para dominar utilitários, foco por teclado e mobile-first.',
   sections: [
     {
@@ -119,8 +120,8 @@ export const content: LessonContent = {
         {
           type: 'callout',
           tone: 'warning',
-          title: 'Nunca use outline-none sozinho',
-          text: 'Muita gente escreve `outline-none` para esconder o contorno padrão do navegador e esquece de colocar um indicador alternativo. Quem usa teclado (ou leitor de tela) deixa de enxergar em qual botão ou campo está. Sempre combine `focus-visible:outline-none` com um anel nítido, como `focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2`.',
+          title: 'Nunca apague o outline sem preservar o alto contraste',
+          text: 'Muita gente escreve `outline-none` para esconder o contorno padrão do navegador e troca só por `focus-visible:ring-2` (que usa `box-shadow`). O problema é que no modo **Alto Contraste** do sistema operacional (`forced-colors: active`), sombras como `ring-2` desaparecem completamente e quem usa teclado fica sem ver o foco. Por isso, estilize o próprio contorno com `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600` (ele continua visível em `forced-colors`). Só use `outline-hidden` no Tailwind v4 quando quiser um contorno transparente no modo normal que reaparece no alto contraste junto de um anel.',
         },
         {
           type: 'code',
@@ -130,7 +131,7 @@ export const content: LessonContent = {
           code: `<button
   type="button"
   disabled={enviando}
-  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
 >
   {enviando ? 'Salvando inscrição…' : 'Inscrever-se na oficina'}
 </button>`,
@@ -145,7 +146,7 @@ export const content: LessonContent = {
               text: 'O campo recebe o foco, mas não mostra nenhum destaque visual — a pessoa não sabe onde está digitando',
               correct: true,
               feedback:
-                'Exato. O navegador continua movendo o foco, mas `outline-none` apagou o único aviso visual. Troque por `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:border-indigo-600`.',
+                'Exato. O navegador continua movendo o foco, mas `outline-none` apagou o único aviso visual (e mesmo combinando com `ring-*`, ele some em `forced-colors`). Prefira `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600`.',
             },
             {
               text: 'A tecla `Tab` para de entrar no campo',
@@ -163,17 +164,17 @@ export const content: LessonContent = {
           type: 'fill',
           activityId: 'foco-e-estados:4',
           prompt:
-            'Complete as classes do botão para reagir ao mouse, mostrar anel de foco pelo teclado e ficar opaco quando `disabled`.',
+            'Complete as classes do botão para reagir ao mouse, mostrar contorno de foco pelo teclado e ficar opaco quando `disabled`.',
           language: 'jsx',
           template: `<button
   type="submit"
   disabled={carregando}
-  className="min-h-[44px] rounded-lg bg-indigo-600 px-4 py-2 text-white [[hover]]:bg-indigo-700 [[focus-visible]]:outline-none [[focus-visible]]:ring-2 focus-visible:ring-indigo-600 [[disabled]]:opacity-50"
+  className="min-h-[44px] rounded-lg bg-indigo-600 px-4 py-2 text-white [[hover]]:bg-indigo-700 [[focus-visible]]:outline-2 [[focus-visible]]:outline-offset-2 focus-visible:outline-indigo-600 [[disabled]]:opacity-50"
 >
   Enviar
 </button>`,
           explanation:
-            '`hover:` estiliza ao passar o mouse; `focus-visible:` destaca o foco quando vem do teclado sem poluir cliques simples; e `disabled:` aplica a aparência bloqueada automaticamente quando o atributo `disabled` é verdadeiro.',
+            '`hover:` estiliza ao passar o mouse; `focus-visible:outline-2` com `outline-offset-2` destaca o foco pelo teclado e continua funcionando no modo `forced-colors`; e `disabled:` aplica a aparência bloqueada automaticamente quando o atributo `disabled` é verdadeiro.',
         },
       ],
     },
@@ -259,11 +260,102 @@ export const content: LessonContent = {
             'Escrever o HTML semântico (`main`, `header`, `h1`, `button`, `label`)',
             'Aplicar o layout base para celular sem prefixo (`flex-col`, `grid-cols-1`, `w-full`)',
             'Adicionar adaptações para telas maiores com `sm:`, `md:` e `lg:`',
-            'Garantir foco visível (`focus-visible:ring-2`) e altura confortável de toque (`min-h-[44px]`)',
+            'Garantir foco visível (`focus-visible:outline-2 focus-visible:outline-offset-2`) e altura confortável de toque (`min-h-[44px]`)',
             'Abrir o DevTools em `360px` e percorrer com `Tab` para confirmar que nada quebrou',
           ],
           explanation:
             'Semântica primeiro, celular como base, breakpoints só quando o conteúdo pedir, foco acessível nos controles interativos e conferência real em largura estreita e teclado.',
+        },
+      ],
+    },
+    {
+      id: 'breakpoints-e-medidas-da-prova',
+      title: 'Resolva questões de largura, padding e tamanho da fonte',
+      blocks: [
+        {
+          type: 'table',
+          caption: 'Larguras mínimas do Tailwind v4 na escala padrão dos slides',
+          head: ['Prefixo', 'A partir de', 'Em pixels com 1rem = 16 px'],
+          rows: [
+            ['Sem prefixo', 'Qualquer largura', 'Estilo base'],
+            ['`sm:`', '40rem', '640 px'],
+            ['`md:`', '48rem', '768 px'],
+            ['`lg:`', '64rem', '1024 px'],
+            ['`xl:`', '80rem', '1280 px'],
+            ['`2xl:`', '96rem', '1536 px'],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Leia uma propriedade por vez. Em `grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5`, comece com uma coluna. Ao chegar a 768 px, a grade ganha três. Aos 1279 px, `xl:` ainda está inativo. No pixel seguinte, 1280 px, a grade passa a cinco. O prefixo inclui sua largura mínima.',
+        },
+        {
+          type: 'table',
+          caption: 'Três exemplos resolvidos',
+          head: ['Classes e largura', 'Raciocínio', 'Resultado'],
+          rows: [
+            [
+              '`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4` em 1023 px',
+              '640 já passou. 1024 ainda falta.',
+              '2 colunas',
+            ],
+            [
+              '`p-4 md:p-8` em 768 px',
+              'Já vale `md:p-8`. Na escala padrão, 8 × 0,25rem = 2rem.',
+              '32 px por lado',
+            ],
+            [
+              '`text-xl md:text-3xl lg:text-5xl` em 1280 px',
+              'O maior prefixo presente para a fonte que já está ativo é `lg:`.',
+              '`text-5xl`',
+            ],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Para fixar a fonte em 10 px, use `text-[10px]`. Para manter o tamanho de base abaixo de 768 px e mudar a partir desse ponto, escreva `text-xl md:text-[10px]`. Os colchetes aceitam um valor personalizado. Se precisar compartilhar o valor, defina uma variável CSS como `--tamanho-fonte: 10px` e use `text-[length:var(--tamanho-fonte)]`. A indicação `length:` diz ao Tailwind que a variável representa um tamanho. A forma curta no Tailwind v4 é `text-(length:--tamanho-fonte)`.',
+        },
+        {
+          type: 'text',
+          text: 'Leia o prefixo da utilidade: `p-4` aplica 1rem de espaço interno por lado, `px-6` atua nas duas laterais, `py-6` em cima e embaixo e `m-6` aplica margem externa. `w-full` dá 100% de largura. Use `hover:bg-blue-700` para mudar a cor de fundo ao passar o ponteiro. Em um catálogo, `grid` organiza linhas e colunas. Para uma barra de botões em uma direção, `flex` costuma bastar.',
+        },
+        {
+          type: 'fill',
+          activityId: 'breakpoints-colunas-no-limite',
+          prompt:
+            'Use grid-cols-1 sm:grid-cols-2 lg:grid-cols-4. Preveja quantas colunas aparecem imediatamente antes e no começo de lg.',
+          language: 'text',
+          template: '1023 px → [[2]] colunas\n1024 px → [[4]] colunas',
+          explanation:
+            'O prefixo sm já vale nas duas larguras. A mudança lg começa em 1024 px e redefine o número de colunas a partir daí.',
+        },
+        {
+          type: 'quiz',
+          activityId: 'breakpoints-fonte-personalizada',
+          question:
+            'A fonte deve manter text-xl em 700 px e passar a 10 px em 768 px. Qual classe acompanha text-xl?',
+          options: [
+            {
+              text: '`md:text-[10px]`',
+              correct: true,
+              feedback: 'md começa em 768 px e text-[10px] define a fonte em 10 px.',
+            },
+            {
+              text: '`sm:text-[10px]`',
+              feedback: 'sm começa em 640 px. Em 700 px a fonte já estaria em 10 px.',
+            },
+            {
+              text: '`md:p-[10px]`',
+              feedback: 'O momento está certo, mas p muda o espaço interno. Para fonte, use text.',
+            },
+          ],
+        },
+        {
+          type: 'reveal',
+          question:
+            'Sem consultar a tabela: com p-4 md:p-8 e text-xl md:text-3xl, qual padding por lado e qual fonte valem em 700 px e em 800 px?',
+          answer:
+            'Em 700 px: p-4 dá 16 px por lado e text-xl define a fonte. Em 800 px: md já vale, então p-8 dá 32 px por lado e text-3xl define a fonte.',
         },
       ],
     },
@@ -274,8 +366,8 @@ export const content: LessonContent = {
         {
           type: 'callout',
           tone: 'note',
-          title: 'Como funciona este playground',
-          text: 'A prévia interativa do Trilha executa React 18 com CSS comum dentro de um iframe isolado — ela **não** roda o compilador do Tailwind CSS. Por isso, no exercício abaixo já deixamos pequenas classes utilitárias equivalentes no arquivo CSS (`.u-grid`, `.u-cols-1`, `.sm-cols-2`, `.u-alvo`, `.u-foco`) para você praticar a **composição no JSX** e testar a largura com o controle deslizante. Logo depois estão os passos exatos para rodar o Tailwind real no seu projeto React + Vite.',
+          title: 'Como funciona este playground (e a diferença para o projeto real)',
+          text: 'Esta prévia no navegador executa React 18 em um iframe isolado com CSS comum já escrito — ela **não** roda o compilador do Tailwind CSS v4. No exercício abaixo, você pratica composição mobile-first e acessibilidade com utilitários CSS equivalentes (`.u-grid`, `.u-cols-1`, `.sm-cols-2`, `.u-alvo`, `.u-foco`). Quando clicar em **Verificar objetivos**, o Trilha testa sua interface em `320px`, `360px`, `639px`, `640px` e `800px` e lê as regras reais de `:focus-visible`. No computador, a seção logo abaixo mostra o setup oficial real com **Node.js 20+**, **Vite 6**, **React** e **Tailwind CSS v4 (`@tailwindcss/vite`)**.',
         },
         {
           type: 'playground',
@@ -356,25 +448,73 @@ ReactDOM.createRoot(document.getElementById('root')).render(<PainelOficinas />);
           checks: [
             {
               label:
-                'A lista usa layout mobile-first (`u-cols-1` + `sm-cols-2`) e os cards ficam em 2 colunas em telas >= 640px',
+                'A lista usa layout mobile-first (`u-cols-1` + `sm-cols-2`): fica em 1 coluna em `360px`/`639px` e passa a 2 colunas a partir de `640px`',
               test: verificar(`const grade = document.querySelector('section[aria-label="Lista de oficinas"]');
 const cards = [...document.querySelectorAll('.card')];
-if (!grade || cards.length < 2) return false;
+if (!grade || cards.length < 2 || !window.__trilhaSetViewport) return false;
 const temClasses = grade.classList.contains('u-grid') && grade.classList.contains('u-cols-1') && grade.classList.contains('sm-cols-2');
-const mesmaLinha = Math.abs(cards[0].getBoundingClientRect().top - cards[1].getBoundingClientRect().top) < 2;
-return temClasses && mesmaLinha;`),
-            },
-            {
-              label: 'Não há rolagem horizontal na página',
-              test: verificar(`const root = document.documentElement;
-return root.scrollWidth <= root.clientWidth + 1;`),
+await window.__trilhaSetViewport(360, 640);
+const r0Mob = cards[0].getBoundingClientRect();
+const r1Mob = cards[1].getBoundingClientRect();
+const umaColunaMobile = r1Mob.top >= r0Mob.bottom - 2 && r0Mob.width <= 360;
+await window.__trilhaSetViewport(639, 640);
+const umaColunaAntesSm = cards[1].getBoundingClientRect().top >= cards[0].getBoundingClientRect().bottom - 2;
+await window.__trilhaSetViewport(640, 640);
+const duasColunasSm = Math.abs(cards[0].getBoundingClientRect().top - cards[1].getBoundingClientRect().top) < 2;
+await window.__trilhaSetViewport(800, 600);
+const duasColunasDesktop = Math.abs(cards[0].getBoundingClientRect().top - cards[1].getBoundingClientRect().top) < 2;
+return temClasses && umaColunaMobile && umaColunaAntesSm && duasColunasSm && duasColunasDesktop;`),
             },
             {
               label:
-                'Os botões têm foco visível (`u-foco`), altura mínima de toque (44px) e alternam para **Inscrito** ao clicar',
+                'Não há rolagem horizontal no celular (`320px`, `360px`) nem no desktop (`800px`)',
+              test: verificar(`if (!window.__trilhaSetViewport) return false;
+for (const largura of [320, 360, 800]) {
+  await window.__trilhaSetViewport(largura, 640);
+  const root = document.documentElement;
+  if (root.scrollWidth > root.clientWidth + 1) return false;
+}
+await window.__trilhaSetViewport(800, 600);
+return true;`),
+            },
+            {
+              label:
+                'Os botões têm foco visível real no CSS (`outline` nítido em `:focus-visible`), altura mínima de toque (`44px`) e alternam para **Inscrito** ao clicar',
               test: verificar(`const botoes = [...document.querySelectorAll('button')];
 if (!botoes.length) return false;
-const acessiveis = botoes.every((b) => b.classList.contains('u-foco') && b.classList.contains('u-alvo') && b.getBoundingClientRect().height >= 44);
+function focoVisivelNoCss(el) {
+  let estado = null;
+  for (const sheet of document.styleSheets) {
+    let rules;
+    try { rules = sheet.cssRules; } catch { continue; }
+    for (const rule of rules || []) {
+      if (!rule.selectorText) continue;
+      for (const sel of rule.selectorText.split(',')) {
+        if (!/:focus(?:-visible)?\\b/.test(sel)) continue;
+        const base = sel.replace(/:focus-visible\\b/g, '').replace(/:focus\\b/g, '').trim() || '*';
+        try { if (!el.matches(base)) continue; } catch { continue; }
+        const ow = parseFloat(rule.style.outlineWidth || '0');
+        const os = rule.style.outlineStyle;
+        const bs = rule.style.boxShadow;
+        if (os && os !== 'none' && ((!Number.isNaN(ow) && ow >= 2) || /solid|auto|dashed|dotted/i.test(os))) {
+          estado = true;
+        } else if (bs && bs !== 'none') {
+          estado = true;
+        } else if (os === 'none' || rule.style.outline === 'none') {
+          estado = false;
+        }
+      }
+    }
+  }
+  return estado === true;
+}
+const acessiveis = botoes.every((b) =>
+  !b.classList.contains('btn-sem-foco') &&
+  b.classList.contains('u-foco') &&
+  b.classList.contains('u-alvo') &&
+  b.getBoundingClientRect().height >= 44 &&
+  focoVisivelNoCss(b),
+);
 if (!acessiveis) return false;
 botoes[0].click();
 await esperar(60);
@@ -429,8 +569,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(<PainelOficinas />);
         {
           type: 'terminal',
           activityId: 'pratica-no-playground-e-vite:2',
-          title: 'Prática real: ligando o Tailwind CSS num projeto React + Vite',
-          task: 'Execute estes comandos no computador para criar um projeto React com Vite e instalar o plugin oficial do Tailwind.',
+          title: 'Prática real: ligando o Tailwind v4 num projeto React + Vite',
+          task: 'Pré-requisitos locais: Node.js 20+ (com npm 10+), Vite 6 e React 18+. Execute estes comandos para criar o projeto e instalar o Tailwind CSS v4 com `@tailwindcss/vite` (sem `tailwind.config.js` manual).',
           prompt: '~$',
           steps: [
             {
@@ -533,7 +673,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => alternar(item.id)}
-              className="min-h-[44px] w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
+              className="min-h-[44px] w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
             >
               {item.inscrito ? 'Inscrito' : 'Inscrever'}
             </button>
@@ -551,10 +691,10 @@ export default function App() {
   ],
   recap: [
     'Classes utilitárias colocam espaçamento (`p-4`, `gap-3`), cor e borda direto no JSX; padrões repetidos viram componentes React.',
-    'Nunca use `outline-none` sem alternativa: combine com `focus-visible:ring-2 focus-visible:ring-offset-2` e mantenha área de toque mínima (`min-h-[44px]`).',
+    'Nunca use `outline-none` sem alternativa: prefira `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600` (que permanece visível em `forced-colors`) e mantenha área de toque mínima (`min-h-[44px]`).',
     'Tailwind é mobile-first: classes sem prefixo valem no celular, e `sm:`, `md:` e `lg:` ampliam o layout em telas maiores.',
     'Para evitar rolagem horizontal no celular, use `w-full`/`max-w-*`, `min-w-0` e comece grades com `grid-cols-1`.',
-    'No React + Vite, o setup oficial usa `@tailwindcss/vite` no `vite.config.js` e `@import "tailwindcss";` em `src/index.css`.',
+    'No React + Vite 6, o setup oficial do Tailwind v4 usa `@tailwindcss/vite` no `vite.config.js` e `@import "tailwindcss";` em `src/index.css` (requer Node 20+).',
   ],
   cards: [
     {
@@ -569,8 +709,9 @@ export default function App() {
     },
     {
       id: 'tailwind-focus-visible',
-      front: 'Qual o jeito acessível de customizar o foco de um botão no Tailwind?',
-      back: 'Usar `focus-visible:outline-none` junto com `focus-visible:ring-2 focus-visible:ring-offset-2` e cor de bom contraste, nunca `outline-none` sozinho.',
+      front:
+        'Qual o jeito acessível de customizar o foco de um botão no Tailwind v4 (inclusive em alto contraste)?',
+      back: 'Usar `focus-visible:outline-2 focus-visible:outline-offset-2` com cor de bom contraste (ex.: `focus-visible:outline-indigo-600`), pois o contorno real sobrevive ao modo `forced-colors` diferentemente de `outline-none` com `ring-2`.',
     },
     {
       id: 'tailwind-gap-vs-margin',
@@ -590,12 +731,12 @@ export default function App() {
   ],
   mission: {
     title: 'Monte o Painel de Oficinas real com React + Vite + Tailwind',
-    text: 'Tire o exercício do playground e rode o Tailwind de verdade no seu computador antes de partir para a entrega da faculdade.',
+    text: 'Tire o exercício do playground e rode o Tailwind v4 de verdade no seu computador (Node 20+, Vite 6) antes de partir para a entrega da faculdade.',
     steps: [
       'Crie um projeto React com Vite (`npm create vite@latest painel-oficinas -- --template react`) e instale `tailwindcss` e `@tailwindcss/vite`',
       'Ative o plugin em `vite.config.js` e coloque `@import "tailwindcss";` em `src/index.css`',
-      'Implemente o Painel de Oficinas com `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`, botões com `min-h-[44px]` e foco com `focus-visible:ring-2`',
-      'Teste no navegador com `Tab` (foco visível em todos os botões) e no modo dispositivo em `360px` (sem rolagem horizontal)',
+      'Implemente o Painel de Oficinas com `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`, botões com `min-h-[44px]` e foco com `focus-visible:outline-2 focus-visible:outline-offset-2`',
+      'Teste no navegador com `Tab` (foco visível em todos os botões, inclusive em alto contraste) e no modo dispositivo em `360px` (sem rolagem horizontal)',
     ],
   },
   sources: [
@@ -612,8 +753,16 @@ export default function App() {
       url: 'https://tailwindcss.com/docs/hover-focus-and-other-states',
     },
     {
+      title: 'Tailwind CSS: Outline style (outline vs outline-hidden vs outline-none)',
+      url: 'https://tailwindcss.com/docs/outline-style',
+    },
+    {
       title: 'Tailwind CSS: Instalação com Vite',
       url: 'https://tailwindcss.com/docs/installation/using-vite',
+    },
+    {
+      title: 'MDN: forced-colors media feature',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors',
     },
   ],
 };

@@ -47,7 +47,7 @@ export const lessons: LessonMeta[] = [
     summary:
       'Sincronize componentes com o mundo fora do React usando useEffect com limpeza, evite efeitos desnecessários e use refs para foco e valores guardados.',
     minutes: 15,
-    groupIds: ['react.effects-e-refs'],
+    groupIds: ['react.effects-e-refs', 'es262.web-react-e-tailwind'],
     objectives: [
       'Explicar quando um código pertence a um efeito, a um evento ou à renderização',
       'Declarar corretamente a lista de dependências de um efeito',

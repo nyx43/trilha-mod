@@ -9,6 +9,7 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
+import { forkRepositoryUrl } from '../config/site';
 import { Code } from './Code';
 import { extractRules } from './cssRules';
 import { toDisplayJSON } from './json';
@@ -16,8 +17,6 @@ import { isRecording, NetworkEntry, networkEntries, subscribeNetwork } from './n
 import { DevEntry, registry, Source } from './registry';
 import { DevComponentId, devTitles } from './titles';
 import './devpanel.css';
-
-const repository = 'https://github.com/flaviojmendes/trilhainfo';
 
 type TabId = 'notes' | 'code' | 'css' | 'network' | 'data';
 const tabs: TabId[] = ['notes', 'code', 'css', 'network', 'data'];
@@ -217,7 +216,7 @@ function SourceView({ files }: { files: Source[] }) {
         title={file.path}
         text={text}
         meta={text === undefined ? undefined : `${text.split('\n').length} linhas`}
-        href={`${repository}/blob/main/${file.path}`}
+        href={`${forkRepositoryUrl}/blob/main/${file.path}`}
       />
       {failed ? (
         <p className="dev-muted">Não foi possível carregar este arquivo agora.</p>
@@ -264,7 +263,9 @@ function StyleView({ styles }: { styles: DevEntry['styles'] }) {
         title={style.file.path}
         text={text === undefined ? undefined : extracted}
         meta={text === undefined ? undefined : `${rules.length} regras`}
-        href={`${repository}/blob/main/${style.file.path}${rules[0] ? `#L${rules[0].line}` : ''}`}
+        href={`${forkRepositoryUrl}/blob/main/${style.file.path}${
+          rules[0] ? `#L${rules[0].line}` : ''
+        }`}
       />
       {failed ? (
         <p className="dev-muted">Não foi possível carregar este arquivo agora.</p>

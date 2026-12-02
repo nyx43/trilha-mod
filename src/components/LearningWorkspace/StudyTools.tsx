@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { developmentPath } from '../../lessons/development';
 import {
   downloadJSON,
   exportStudyContext,
@@ -125,8 +126,8 @@ export function StudyTools({
           <button ref={proposeRef} type="button" className="learning-primary" onClick={propose}>
             Montar meu plano
           </button>
-          <Link className="learning-button" to="/aulas/o-que-estudar">
-            Planejar a partir de um enunciado
+          <Link className="learning-button" to={developmentPath}>
+            Ferramentas em desenvolvimento
           </Link>
           <button
             type="button"

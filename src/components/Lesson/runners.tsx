@@ -580,6 +580,15 @@ export function PythonLab({
     Boolean(result?.checks.every(Boolean));
   const passed = allChecksPassed && lastRunKind === 'attempt';
   const escaped = useRef(false);
+  const runSeq = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const busy = status === 'loading' || status === 'running';
 
@@ -588,6 +597,7 @@ export function PythonLab({
     kind: 'attempt' | 'solution' = solutionLoaded ? 'solution' : 'attempt',
   ) {
     if (busy) return;
+    const seq = ++runSeq.current;
     setStatus(pythonLoaded() ? 'running' : 'loading');
     setOutput('');
     try {
@@ -595,10 +605,12 @@ export function PythonLab({
         text,
         checks.map((check) => check.test),
         (line) => {
+          if (!mountedRef.current || seq !== runSeq.current) return;
           setStatus('running');
           setOutput((previous) => `${previous}${line}\n`);
         },
       );
+      if (!mountedRef.current || seq !== runSeq.current) return;
       setOutput(run.output);
       setResult(run);
       setLastRunKind(kind);
@@ -612,6 +624,7 @@ export function PythonLab({
         }
       }
     } catch {
+      if (!mountedRef.current || seq !== runSeq.current) return;
       setStatus('failed');
     }
   }
@@ -642,6 +655,8 @@ export function PythonLab({
             <button
               type="button"
               onClick={() => {
+                runSeq.current += 1;
+                setStatus('idle');
                 setCode(block.code);
                 setResult(null);
                 setOutput('');

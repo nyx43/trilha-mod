@@ -55,4 +55,5 @@ export const siteUrl = resolveSiteUrl();
 export const siteHost = new URL(siteUrl).hostname;
 export const forkRepository = resolveForkRepository();
 export const forkRepositoryUrl = `https://github.com/${forkRepository}`;
+export const forkRepositoryApiUrl = `https://api.github.com/repos/${forkRepository}`;
 export const forkIssuesUrl = `${forkRepositoryUrl}/issues/new`;

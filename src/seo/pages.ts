@@ -1,5 +1,7 @@
 import { categoryOf, guideCategories, guides } from '../guides';
 import { courseLessons, courses, lessonPlace, lessons } from '../lessons';
+import { personalizedPath } from '../lessons/personalized';
+import { developmentPath } from '../lessons/development';
 import { reservationsPracticeUrl } from '../lessons/persistencePilot';
 import type { RoadmapCatalog } from '../learning/types';
 import { diagnosticoWebSlug, percursos } from '../percurso/apiReactTailwind';
@@ -246,6 +248,20 @@ export function socialPages(catalogs: RoadmapCatalog[], posts: BlogPost[]): Soci
     ...guidePages,
     lessonsIndex,
     studyPage(
+      personalizedPath,
+      'Personalizado',
+      'Aulas e matérias do seu percurso pessoal no Trilha Mod.',
+      'Estudo pessoal',
+      [],
+    ),
+    studyPage(
+      developmentPath,
+      'Em desenvolvimento',
+      'Ferramentas e práticas do Trilha Mod que ainda estão em validação.',
+      'Ferramentas de estudo',
+      [],
+    ),
+    studyPage(
       reservationsPracticeUrl,
       'Caso das reservas',
       'Escolha e execute um teste para descobrir se uma reserva pode ser recuperada depois de reabrir o serviço.',
@@ -262,9 +278,16 @@ export function socialPages(catalogs: RoadmapCatalog[], posts: BlogPost[]): Soci
     studyPage(
       '/aulas/freelancer/reservas',
       'Simulação freelancer · Agenda de salas',
-      'Converse com um cliente fictício, combine as regras de uma agenda de salas e adapte sua entrega quando o escopo mudar.',
+      'Converse com um cliente fictício, investigue registros operacionais, compare opções e adapte sua entrega quando o escopo mudar.',
       'Prática por projeto',
-      ['Cliente simulado', 'Duas entregas'],
+      ['Cliente simulado', 'Dados fictícios'],
+    ),
+    studyPage(
+      '/carreiras/resolucao-de-problemas',
+      'Resolução de Problemas por Carreira',
+      'Mapa de competências e rubrica de evidências em Desenvolvimento, Análise de Dados, Engenharia de Dados, QA e Operações.',
+      'Prática por carreira',
+      ['5 carreiras · 5 etapas', 'Níveis Júnior a Sênior'],
     ),
     ...coursePages,
     ...lessonPages,

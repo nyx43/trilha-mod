@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Um formulário com um campo de idade e um de valor da compra já tem milhões de combinações possíveis. Ninguém testa todas, e mesmo assim os melhores profissionais de QA acham os bugs que importam em poucos minutos. O segredo não é sorte nem testar mais: são técnicas simples para escolher **quais** testes fazer e um jeito honesto de decidir **o que vem primeiro**.',
   sections: [
     {
@@ -214,6 +215,16 @@ let idadeComDefeito = 18;`,
             ['Compra a partir de R$ 100?', 'Sim', 'Não', 'Sim', 'Não'],
             ['**Resultado: frete**', 'Grátis', 'Grátis', 'Grátis', 'Cobrado'],
           ],
+        },
+        {
+          type: 'text',
+          text: 'Cada coluna ou linha da tabela representa uma combinação de condições. Determine primeiro quais combinações são possíveis no negócio e associe o resultado. Use um caso por regra relevante antes de escolher muitos valores dentro da mesma condição.',
+        },
+        {
+          type: 'reveal',
+          question: 'Dois pedidos de mesmo valor podem exigir casos diferentes?',
+          answer:
+            'Sim, se outra condição também mudar o resultado, como uma região com exceção. Mantenha o valor e varie a condição para isolar o efeito.',
         },
         {
           type: 'quiz',

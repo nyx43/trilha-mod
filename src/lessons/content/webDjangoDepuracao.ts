@@ -1,7 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  revision: 2,
+  revision: 4,
   hook: 'Subir um tutorial que funciona no `localhost` é a parte fácil. O trabalho real em desenvolvimento web começa quando o React recebe **CORS bloqueado**, o endpoint Django retorna `500` num campo vazio, a página de catálogo dispara **41 consultas SQL (N+1)** para listar 40 jogos, ou o time precisa decidir se quebra o sistema em microsserviços cedo demais.',
   sections: [
     {
@@ -158,7 +158,15 @@ itens = qs[inicio : inicio + limite]`,
       blocks: [
         {
           type: 'text',
-          text: 'Os slides de arquitetura da disciplina comparam Monólito e Microsserviços. A armadilha mais cara da indústria moderna é achar que microsserviços são automaticamente "melhores". Na vida real, times pequenos que adotam microsserviços cedo demais trocam chamadas de função em nanosegundos por falhas de rede, deploy coordenado e debug distribuído.',
+          text: 'Comece pela publicação. Imagine uma escola com módulos de matrículas, aulas, boletins e provas. Se uma mudança em provas exige publicar o mesmo pacote que contém os quatro módulos, a aplicação é um **monolito**. Os módulos podem estar bem organizados em pastas e continuar sendo publicados juntos.',
+        },
+        {
+          type: 'text',
+          text: 'Agora imagine que provas virou um serviço que pode ser publicado sozinho. Se receber um pico de acesso e precisar de três réplicas, a escola pode subir três cópias do serviço de provas. No monolito, três réplicas do pacote carregam os quatro módulos em cada cópia.',
+        },
+        {
+          type: 'text',
+          text: 'Em microsserviços, relatórios pode usar uma linguagem diferente de matrículas desde que preserve o contrato que os outros serviços usam. A autonomia facilita mudanças independentes. O custo aparece quando chamadas locais viram chamadas de rede, que podem demorar, falhar e exigir investigação em mais de um serviço.',
         },
         {
           type: 'table',
@@ -172,12 +180,12 @@ itens = qs[inicio : inicio + limite]`,
             ],
             [
               'Latência interna',
-              'Chamada de método em memória (~ns)',
-              'Rede + serialização JSON/gRPC + retries (~ms)',
+              'Chamada local no mesmo processo',
+              'Chamadas de rede podem acrescentar latência e falhas',
             ],
             [
               'Escala de times e deploy',
-              'Simples até ~15–30 devs; deploy único rápido',
+              'Deploy conjunto e testes de ponta a ponta geralmente mais simples no início',
               'Brilha quando vários squads precisam escalar e publicar independentemente',
             ],
             [
@@ -218,6 +226,95 @@ itens = qs[inicio : inicio + limite]`,
               text: 'Colocar toda a lógica de regras de negócio no frontend React para eliminar o backend.',
               feedback:
                 'O navegador é ambiente não confiável: regras de cobrança, permissões e integridade precisam estar protegidas no servidor.',
+            },
+          ],
+        },
+        {
+          type: 'quiz',
+          activityId: 'monolito-provas-autonomia',
+          question:
+            'Um protótipo já funciona em um monolito de quatro módulos. Só provas precisa de deploy independente e de mais réplicas. Qual mudança atende à necessidade com a menor divisão?',
+          options: [
+            {
+              text: 'Extrair só provas como serviço com contrato explícito.',
+              correct: true,
+              feedback:
+                'O serviço pode ser publicado e escalado sozinho. As demais partes continuam no formato que já atende ao projeto.',
+            },
+            {
+              text: 'Triplicar todo o monolito.',
+              feedback:
+                'Triplicar o pacote pode aumentar a capacidade, mas cada réplica leva os quatro módulos e o deploy continua conjunto.',
+            },
+            {
+              text: 'Separar cada rota em um serviço.',
+              feedback:
+                'A necessidade de autonomia é de um módulo. Separar cada rota acrescenta comunicação e operação sem atender a uma necessidade extra do enunciado.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'laboratorio-react-django-passo-a-passo',
+      title: 'Monte o fluxo de consulta, cadastro e exclusão sem recarregar',
+      blocks: [
+        {
+          type: 'text',
+          text: 'No laboratório dos slides, o Django guarda os dados e expõe a API. Para um catálogo, modele um jogo com `titulo`, `genero`, `ano` e `disponivel` como `BooleanField`. Comece conferindo só o GET. Teste `GET /api/jogos/?nome=mario` e verifique se a resposta traz os jogos que correspondem à pesquisa.',
+        },
+        {
+          type: 'table',
+          caption: 'Implemente e confira uma etapa por vez',
+          head: ['Etapa', 'O que fazer', 'Como conferir'],
+          rows: [
+            [
+              '1. Ler',
+              'No React, guarde a lista em useState. Use useEffect para carregar os jogos ao montar, com fetch para chamar a API. Renderize com map e key por ID.',
+              'Abra Network e confira a requisição GET e o JSON. Mostre uma mensagem enquanto carrega e outra quando a lista estiver vazia.',
+            ],
+            [
+              '2. Cadastrar',
+              'O formulário chama POST no evento de envio. Quando a API devolver o registro salvo, acrescente-o ao estado com setJogos(atuais => [...atuais, salvo]).',
+              'O jogo novo aparece com o ID retornado pelo Django, sem uma nova navegação do documento.',
+            ],
+            [
+              '3. Excluir',
+              'O botão chama DELETE /api/jogos/ID/. Quando o servidor confirmar, use setJogos(atuais => atuais.filter(jogo => jogo.id !== id)).',
+              'O jogo some da tela e uma consulta posterior ao backend confirma que foi excluído.',
+            ],
+            [
+              '4. Buscar e dividir',
+              'Dê à tela pelo menos três componentes além de App, por exemplo Busca, FormularioJogo e ListaJogos. Passe valores e callbacks por props.',
+              'Pesquise pelo nome. Use renderização condicional para carregando, erro ou lista vazia.',
+            ],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Para o efeito de leitura, coloque nas dependências os valores usados pelo efeito que podem mudar, como o termo aplicado à busca. A entrada aparece na tela na montagem, renderiza de novo quando o estado ou as props mudam e sai na desmontagem. O React calcula a próxima interface na renderização e aplica ao DOM as mudanças necessárias. Os slides chamam a comparação das representações de **reconciliação**. A limpeza de um efeito pode ocorrer na desmontagem e antes de ele rodar de novo.',
+        },
+        {
+          type: 'quiz',
+          activityId: 'laboratorio-react-django-remover-apos-sucesso',
+          question:
+            'A API retornou 500 ao tentar excluir um jogo. O que o componente deve fazer neste fluxo?',
+          options: [
+            {
+              text: 'Manter o jogo na lista e mostrar um erro.',
+              correct: true,
+              feedback:
+                'O fluxo só remove o item do estado após sucesso. Assim, a tela evita exibir uma exclusão que a API ainda não confirmou.',
+            },
+            {
+              text: 'Remover sempre o jogo do estado.',
+              feedback:
+                'Um erro do servidor pode deixar o dado no banco. Mantenha o jogo visível até obter uma confirmação.',
+            },
+            {
+              text: 'Recarregar a página inteira.',
+              feedback:
+                'O exercício pede atualização pelo estado do React. Mostre o erro e mantenha a interação na página.',
             },
           ],
         },
@@ -265,7 +362,36 @@ itens = qs[inicio : inicio + limite]`,
       blocks: [
         {
           type: 'text',
-          text: 'Pratique nos dois lados do full-stack: corrija validação, paginação e filtro de uma view estilo Django em Python (**Nível 1**), construa o filtro + cadastro sem reload no Catálogo de Jogos em React (**Nível 2**) e estruture a investigação de um bug de produção (**Nível 3**).',
+          text: 'Antes de corrigir a view de catálogo (**Nível 1**) e a integração sem reload (**Nível 2**), examine como `select_related`, códigos HTTP `400`/`500` em `JsonResponse` e validação explícita no React se encaixam ponta a ponta.',
+        },
+        {
+          type: 'anatomy',
+          caption: 'Anatomia de uma View Django segura contra N+1 e parâmetros inválidos',
+          language: 'python',
+          parts: [
+            {
+              text: 'if pagina < 1 or limite < 1: return JsonResponse({"erro": "Parâmetro inválido"}, status=400)\n',
+              label: 'Borda HTTP explícita (`400`, nunca `500`)',
+              note: 'Entradas inválidas vindas da query string devolvem erro de cliente `400`, em vez de quebrar com exceção `500` ou ignorar silenciosamente.',
+            },
+            {
+              text: 'limite = min(limite, 20)\n',
+              label: 'Teto de paginação no servidor',
+              note: 'Mesmo que o cliente envie `limite=9999`, a API limita o máximo devolvido por página.',
+            },
+            {
+              text: 'qs = Jogo.objects.select_related("categoria").order_by("titulo")',
+              label: 'Evitando N+1 com `.select_related(...)`',
+              note: 'Busca a chave estrangeira em um único `JOIN` SQL em vez de disparar 1 consulta extra por jogo.',
+            },
+          ],
+        },
+        {
+          type: 'reveal',
+          question:
+            'Previsão antes do lab: se `fetch("/api/jogos/")` receber HTTP `400` com `{"erro": "pagina inválida"}`, `fetch` lança exceção no `catch` automaticamente?',
+          answer:
+            'Não! O `fetch` só rejeita em erro de rede. Para HTTP `400`/`500`, é preciso verificar `if (!resposta.ok)` antes de atualizar a lista do React.',
         },
         {
           type: 'python',

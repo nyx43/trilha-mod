@@ -32,7 +32,7 @@ const consultarCatalogo = `
 SELECT id, titulo_exibicao AS titulo, estudada FROM aulas ORDER BY id;`;
 
 export const content: LessonContent = {
-  revision: 2,
+  revision: 3,
   hook: 'A versão nova do catálogo quer separar o título de exibição do campo antigo. Planeje a mudança para que a versão anterior ainda consiga ler e escrever durante a troca, e teste uma sequência que preserva títulos e progresso.',
   sections: [
     {
@@ -69,6 +69,17 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Depois de pausar os escritores antigos, copie de `titulo` as linhas em que as colunas divergem. No SQLite, `IS NOT` detecta tanto um título diferente quanto um valor NULL na coluna nova. Repita essa reconciliação após uma volta de versão, pois a aplicação anterior pode mudar um título que já havia sido copiado.',
+        },
+        {
+          type: 'text',
+          text: 'O preenchimento usa `UPDATE` para copiar do título canônico. No SQLite, neste caso `IS NOT` identifica a diferença mesmo se `titulo_exibicao` for `NULL`. A comparação `<>` não teria o mesmo efeito com `NULL`. Rode com o escritor antigo pausado, compare contagens e amostras por ID e repita para conferir que não resta diferença.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'O que deve acontecer se você rodar a mesma atualização pela segunda vez, com os escritores ainda pausados?',
+          answer:
+            'Nenhuma linha continua divergente. Se houver diferença, confira se o filtro inclui nulos ou se algum processo ainda escreve entre as verificações.',
         },
         {
           type: 'sql',

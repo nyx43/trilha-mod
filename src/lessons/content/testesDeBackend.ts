@@ -93,6 +93,7 @@ const dublesSolucao = dublesInicial
   );
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Imagine mudar uma linha no cálculo de reembolso numa sexta-feira e, na segunda, descobrir que metade das pessoas recebeu valor em dobro. No backend, um erro não quebra só uma tela: ele grava dados errados, cobra a mais e se espalha para todo sistema que usa a API. Testes automatizados são a rede de segurança que deixa você mudar o código sem medo, e saber escrevê-los é uma das primeiras coisas que se espera de quem entra num time.',
   sections: [
     {
@@ -177,6 +178,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Os melhores casos de teste ficam nas **bordas**: zero, um, o limite exato, valores que não dividem certinho. É onde moram os bugs. Um teste que só usa números redondos passa até em código errado, como você vai ver agora.',
+        },
+        {
+          type: 'text',
+          text: 'Em pytest, funções cujo nome começa com `test_` são descobertas como testes no arranjo apresentado. Prepare dados da regra, chame a função uma vez e use `assert` para comparar com o resultado esperado. Rode `python -m pytest` na pasta do projeto com pytest disponível.',
+        },
+        {
+          type: 'reveal',
+          question: 'Como verificar que seu teste pega um defeito real?',
+          answer:
+            'Altere localmente a condição da regra para errar o caso de borda e execute o teste. Ele deve falhar pelo motivo previsto. Restaure a implementação e confirme que volta a passar.',
         },
         {
           type: 'python',

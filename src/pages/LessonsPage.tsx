@@ -13,6 +13,7 @@ import MainLayout from '../components/layouts/MainLayout';
 import { Review } from '../components/Lesson/Review';
 import { mainRoadmapsData } from '../components/MainRoadmaps/mainRoadmapsData';
 import { courseLessons, courses, lessonPlace, lessons, lessonUrl } from '../lessons';
+import { isPersonalizedCourse } from '../lessons/personalized';
 import { useLessonStore } from '../lessons/progress';
 import { toggleFavoriteCourse, toggleSavedLesson, useBookmarks } from '../offline/bookmarks';
 import { lessonPlanStepUrl, nextPendingPlanStep } from '../recommender/LessonPlanPanel';
@@ -41,6 +42,12 @@ const method = [
 ];
 
 const order = mainRoadmapsData.map((roadmap) => roadmap.id as string);
+const standardCourses = courses.filter(({ id }) => !isPersonalizedCourse(id));
+const standardLessonIds = new Set(
+  standardCourses.flatMap((course) => courseLessons(course).map(({ id }) => id)),
+);
+const standardLessons = lessons.filter(({ id }) => standardLessonIds.has(id));
+
 const rankCourse = (id: string) => {
   const index = order.indexOf(id);
   return index === -1 ? Number.POSITIVE_INFINITY : index;
@@ -60,7 +67,7 @@ export default function LessonsPage() {
   const savedCount = Object.keys(bookmarks.savedLessons).length;
   const favoriteCount = Object.keys(bookmarks.favoriteCourses).length;
   const sorted = useMemo(
-    () => [...courses].sort((a, b) => rankCourse(a.id) - rankCourse(b.id)),
+    () => [...standardCourses].sort((a, b) => rankCourse(a.id) - rankCourse(b.id)),
     [],
   );
 
@@ -68,7 +75,7 @@ export default function LessonsPage() {
   const matchedLessons = useMemo(() => {
     if (!normalizedQuery) return [];
     const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
-    return lessons.filter((lesson) => {
+    return standardLessons.filter((lesson) => {
       const haystack = normalizeText(
         [lesson.title, lesson.summary, ...lesson.objectives].join(' '),
       );
@@ -92,38 +99,24 @@ export default function LessonsPage() {
               <li>Aulas</li>
             </ol>
           </nav>
-          <h1>Aulas que você faz, para cada trilha</h1>
+          <h1>Catálogo de aulas</h1>
           <p className="guide-summary">
-            Cursos gratuitos para quem está começando do zero. Cada aula explica um conceito, deixa
-            você mexer nele e confere se ficou. Sem cadastro: o progresso fica no seu navegador.
+            Escolha uma trilha ou busque uma aula pelo assunto que quer praticar.
           </p>
           <ul className="guide-facts">
-            <li>{lessons.length} aulas</li>
-            <li>{courses.length} cursos</li>
-            <li>Aulas em comum aparecem em mais de uma trilha, e o progresso vale para todas</li>
+            <li>{standardLessons.length} aulas</li>
+            <li>{standardCourses.length} cursos</li>
           </ul>
           <div className="lessons-actions">
-            <Link className="lesson-button" to="/estudando">
+            <Link className="lesson-button" to="/aulas/fundamentos">
+              Começar do zero
+            </Link>
+            <Link className="lesson-button-quiet" to="/estudando">
               Estudando agora ({inProgressCount} em andamento · {savedCount} salvas ·{' '}
               {favoriteCount} favoritas) <PiArrowRight aria-hidden="true" />
             </Link>
           </div>
         </header>
-
-        <section aria-labelledby="method-title" className="lessons-method">
-          <h2 id="method-title">Como as aulas ensinam</h2>
-          <ol>
-            {method.map((step, index) => (
-              <li key={step.title}>
-                <span aria-hidden="true">{index + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <Review />
 
         {savedPlan && (
           <section aria-labelledby="saved-plan-title" className="lessons-saved-plan">
@@ -148,47 +141,6 @@ export default function LessonsPage() {
           </section>
         )}
 
-        <div className="lessons-tools-grid">
-          <section aria-labelledby="o-que-estudar-title" className="lessons-tool-card">
-            <p className="lessons-course-kind">Busca por enunciado · Sem IA</p>
-            <h2 id="o-que-estudar-title">O que preciso estudar?</h2>
-            <p>
-              Cole o enunciado de um trabalho, lista de prova ou requisitos de projeto e receba uma
-              sequência curta de aulas do catálogo para abrir, com pré-requisitos e trechos não
-              cobertos sinalizados.
-            </p>
-            <Link className="lesson-button" to="/aulas/o-que-estudar">
-              Abrir recomendador por enunciado <PiArrowRight aria-hidden="true" />
-            </Link>
-          </section>
-
-          <section aria-labelledby="percurso-rapido-title" className="lessons-tool-card">
-            <p className="lessons-course-kind">Percurso curto · Entrega API + Tailwind</p>
-            <h2 id="percurso-rapido-title">Node e Express, React + Fetch, Integração e Tailwind</h2>
-            <p>
-              Roteiro enxuto para revisar API Node, requisições no React, CORS/fetch e Tailwind na
-              prática antes de construir sua entrega com <code>GET /heroes</code> e{' '}
-              <code>POST /heroes</code>.
-            </p>
-            <Link className="lesson-button" to="/percurso/api-react-tailwind">
-              Abrir percurso curto <PiArrowRight aria-hidden="true" />
-            </Link>
-          </section>
-        </div>
-
-        <section aria-labelledby="freelancer-title" className="lessons-review">
-          <div>
-            <h2 id="freelancer-title">Simulação freelancer</h2>
-            <p>
-              Combine o escopo de uma agenda de salas com um cliente fictício, faça a primeira
-              entrega e adapte sua solução quando surgir um novo requisito.
-            </p>
-            <Link className="lesson-button" to="/aulas/freelancer/reservas">
-              Começar simulação <PiArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
-
         <section aria-labelledby="courses-title">
           <div className="lessons-catalog-head">
             <h2 id="courses-title" className="lessons-modules-title">
@@ -201,7 +153,7 @@ export default function LessonsPage() {
                 <input
                   type="search"
                   value={query}
-                  placeholder={`Buscar entre as ${lessons.length} aulas (ex.: CORS, SQL, React)`}
+                  placeholder={`Buscar entre as ${standardLessons.length} aulas (ex.: CORS, SQL, React)`}
                   onChange={(event) => setQuery(event.target.value)}
                 />
               </label>
@@ -327,6 +279,54 @@ export default function LessonsPage() {
               })}
             </ul>
           )}
+        </section>
+        <section aria-labelledby="method-title" className="lessons-method">
+          <h2 id="method-title">Como as aulas ensinam</h2>
+          <ol>
+            {method.map((step, index) => (
+              <li key={step.title}>
+                <span aria-hidden="true">{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <Review />
+
+        <section aria-labelledby="fundamentos-base-title" className="lessons-review">
+          <div>
+            <h2 id="fundamentos-base-title">
+              Comece aqui se estiver partindo do zero: Base comum (Fundamentos)
+            </h2>
+            <p>
+              Antes de escolher uma trilha ou caso trave em caminhos, terminal, variáveis, funções
+              ou mensagens de erro, estude as 6 aulas curtas de Fundamentos — reaproveitadas por
+              todas as carreiras.
+            </p>
+            <Link className="lesson-button" to="/aulas/fundamentos">
+              Abrir Fundamentos <PiArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        <section aria-labelledby="carreiras-pratica-title" className="lessons-review">
+          <div>
+            <h2 id="carreiras-pratica-title">Resolução de problemas no trabalho real</h2>
+            <p>
+              Compare como Desenvolvimento, Análise de Dados, Engenharia de Dados, QA e Operações
+              investigam problemas antes de propor código — e pratique no caso da agenda de salas.
+            </p>
+            <div className="lessons-saved-plan-actions">
+              <Link className="lesson-button" to="/carreiras/resolucao-de-problemas">
+                Mapa por carreira <PiArrowRight aria-hidden="true" />
+              </Link>
+              <Link className="lesson-button-quiet" to="/aulas/freelancer/reservas">
+                Simulação de trabalho com cliente
+              </Link>
+            </div>
+          </div>
         </section>
       </div>
     </MainLayout>

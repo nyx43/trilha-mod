@@ -19,7 +19,7 @@ const inicio = comandos.findIndex(comando =>
 );`;
 
 export const content: LessonContent = {
-  revision: 2,
+  revision: 3,
   hook: 'Na pasta da disciplina, você começa modelando `Lampada`, `ContaCorrente` e `Aluno` em Java orientado a objetos e logo salta para um Web Service Spring Boot (`demo1` com `SoftwareEngineer`). Na vida real — em bancos, fintechs e ERPs corporativos — é exatamente essa ponte entre **POO com invariantes fortes**, **Injeção de Dependências no Spring** e **persistência JPA/transacional** que sustenta sistemas críticos sem transformar o código em espaguete.',
   sections: [
     {
@@ -260,7 +260,36 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Comece com uma transferência confirmada e outra cancelada em **SQLite** sobre a tabela `conta_corrente` (**Nível 1**). Depois use uma simulação local em Python para praticar encapsulamento, injeção de dependências e DTOs (**Nível 2**) e feche com um diagnóstico de API Spring (**Nível 3**).',
+          text: 'Como o navegador executa **SQLite** e **Python** localmente (sem JVM no cliente), os laboratórios abaixo reproduzem exatamente as mesmas invariantes da aula em Java/Spring: **transação atômica** (`BEGIN TRANSACTION ... COMMIT` equivalente a `@Transactional`) no Nível 1 e **encapsulamento de saldo + DTO sem expor dados sensíveis** no Nível 2. Veja primeiro as anotações Java que correspondem a cada regra:',
+        },
+        {
+          type: 'anatomy',
+          caption: 'Anatomia das garantias Java/Spring traduzidas para os laboratórios locais',
+          language: 'java',
+          parts: [
+            {
+              text: '@RestController\npublic record ContaDto(String numero, BigDecimal saldo) {}\n',
+              label: 'Borda HTTP + Record DTO + `BigDecimal`',
+              note: 'Controller recebe e devolve um DTO sem senha/hash, e dinheiro usa `BigDecimal` exato em vez de `double` com erro de arredondamento.',
+            },
+            {
+              text: '@Transactional\npublic void transferir(Conta origem, Conta destino, BigDecimal valor) {\n',
+              label: 'Atomicidade (`@Transactional` ↔ `BEGIN TRANSACTION`)',
+              note: 'Garante que débito e crédito falhem juntos ou confirmem juntos; equivale à transação SQL do laboratório abaixo.',
+            },
+            {
+              text: '    origem.debitar(valor); destino.creditar(valor);\n}',
+              label: 'Invariante encapsulada na entidade',
+              note: 'Quem valida `saldo + limiteEspecial >= valor` é o método da própria entidade, nunca um setter solto externo.',
+            },
+          ],
+        },
+        {
+          type: 'reveal',
+          question:
+            'Previsão antes do SQLite e Python: se uma transferência tentar debitar `350.0` de uma conta com saldo `200.0` e limite especial `100.0`, o que protege a regra mesmo se alguém esquecer um `if` na interface?',
+          answer:
+            'Na camada de domínio, o método `debitar` bloqueia; no banco SQLite, a restrição `CHECK (saldo >= -limite_especial)` impede a gravação e desfaz a operação.',
         },
         {
           type: 'sql',

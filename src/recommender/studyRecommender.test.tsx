@@ -4,7 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { LessonView } from '../components/Lesson/LessonView';
 import { findLesson, lessonPlace } from '../lessons';
 import { lessonStoreKey } from '../lessons/progress';
+import DevelopmentPage from '../pages/DevelopmentPage';
+import LessonCoursePage from '../pages/LessonCoursePage';
 import LessonsPage from '../pages/LessonsPage';
+import PersonalizedPage from '../pages/PersonalizedPage';
 import StudyRecommenderPage from '../pages/StudyRecommenderPage';
 import { lessonPlanStorageKey } from './savedLessonPlan';
 import { recommendStudyPlan } from './studyRecommender';
@@ -165,18 +168,94 @@ describe('recommendStudyPlan', () => {
 });
 
 describe('páginas de Aulas, Recomendador e abertura na seção certa', () => {
-  it('mantém acesso ao recomendador e ao percurso curto na página de Aulas', () => {
+  it('mostra os materiais pessoais em Personalizado, separados do catálogo geral', async () => {
     render(
       <MemoryRouter initialEntries={['/aulas']}>
-        <LessonsPage />
+        <Routes>
+          <Route path="/aulas" element={<LessonsPage />} />
+          <Route path="/personalizado" element={<PersonalizedPage />} />
+          <Route path="/aulas/:trilha" element={<LessonCoursePage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    const catalog = within(screen.getByRole('main'));
+    expect(catalog.queryByRole('link', { name: 'Abrir percurso curto' })).toBeNull();
+    expect(catalog.queryByRole('link', { name: /Engenharia de Software 26.2/ })).toBeNull();
+    fireEvent.change(catalog.getByRole('searchbox'), { target: { value: 'Tailwind na prática' } });
+    expect(catalog.queryByRole('link', { name: /Tailwind na prática/ })).toBeNull();
+
+    const navigation = screen.getByRole('navigation', { name: 'navegação principal' });
+    fireEvent.click(within(navigation).getByRole('link', { name: 'Personalizado' }));
+    await screen.findByRole('heading', { name: 'Personalizado' });
+    expect(screen.getByRole('link', { name: 'Abrir Percurso Web' })).toHaveAttribute(
+      'href',
+      '/percurso/api-react-tailwind',
+    );
+    expect(within(navigation).queryByRole('link', { name: 'Percurso Web' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Abrir aula' })).toHaveAttribute(
+      'href',
+      '/aula/tailwind-na-pratica',
+    );
+    const semester = screen.getByRole('region', { name: 'Engenharia de Software 26.2' });
+    expect(
+      within(semester).getByRole('heading', { name: 'Desenvolvimento de Softwares para Web' }),
+    ).toBeVisible();
+    expect(within(semester).getAllByRole('link', { name: /^Abrir trilha de / })).toHaveLength(32);
+    fireEvent.click(within(semester).getByRole('link', { name: /Abrir trilha de Mensageria/ }));
+    await screen.findByRole('heading', { level: 1, name: /Mensageria assíncrona/ });
+    expect(screen.getByRole('link', { name: 'Começar aula' })).toHaveAttribute(
+      'href',
+      '/aula/web-mensageria-rabbitmq-e-eventos?trilha=es-26-2-web-mensageria-rabbitmq-e-eventos',
+    );
+  });
+
+  it('redireciona o endereço anterior do semestre para as trilhas individuais', async () => {
+    render(
+      <MemoryRouter initialEntries={['/aulas/es-26-2']}>
+        <Routes>
+          <Route path="/aulas/:trilha" element={<LessonCoursePage />} />
+          <Route path="/personalizado" element={<PersonalizedPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByRole('region', { name: 'Engenharia de Software 26.2' }),
+    ).toBeVisible();
+  });
+
+  it('oferece o atalho do trabalho com cliente em Aulas e agrupa as práticas em Em desenvolvimento', async () => {
+    render(
+      <MemoryRouter initialEntries={['/aulas']}>
+        <Routes>
+          <Route path="/aulas" element={<LessonsPage />} />
+          <Route path="/em-desenvolvimento" element={<DevelopmentPage />} />
+          <Route path="/aulas/o-que-estudar" element={<StudyRecommenderPage />} />
+        </Routes>
       </MemoryRouter>,
     );
 
-    const recLink = screen.getByRole('link', { name: /Abrir recomendador por enunciado/i });
-    expect(recLink.getAttribute('href')).toBe('/aulas/o-que-estudar');
+    const main = screen.getByRole('main');
+    expect(within(main).queryByRole('link', { name: /abrir recomendador/i })).toBeNull();
+    expect(
+      within(main).getByRole('link', { name: 'Simulação de trabalho com cliente' }),
+    ).toHaveAttribute('href', '/aulas/freelancer/reservas');
 
-    const percursoLink = screen.getByRole('link', { name: /Abrir percurso curto/i });
-    expect(percursoLink.getAttribute('href')).toBe('/percurso/api-react-tailwind');
+    const navigation = screen.getByRole('navigation', { name: 'navegação principal' });
+    fireEvent.click(within(navigation).getByRole('link', { name: 'Em desenvolvimento' }));
+    await screen.findByRole('heading', { name: 'Em desenvolvimento' });
+    expect(
+      screen.getByRole('heading', { name: 'Simulação de trabalho com cliente' }),
+    ).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Abrir simulação' })).toHaveAttribute(
+      'href',
+      '/aulas/freelancer/reservas',
+    );
+    expect(screen.getByRole('link', { name: 'Abrir prática piloto' })).toHaveAttribute(
+      'href',
+      '/aula/onde-o-dado-mora/reservas',
+    );
+    fireEvent.click(screen.getByRole('link', { name: 'Abrir recomendador' }));
+    await screen.findByRole('heading', { name: 'O que preciso estudar?' });
   });
 
   it('exibe validação de entrada vazia, foco por teclado e links diretos para seções do catálogo', () => {

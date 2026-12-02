@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Até aqui, todo o seu JavaScript rodou dentro do navegador, numa aba que some quando a pessoa fecha. Mas a lista de despesas, o login e o carrinho precisam morar em algum lugar que fique ligado o tempo todo e atenda muita gente ao mesmo tempo. Com Node.js e Express você usa a mesma linguagem para escrever esse outro lado: o servidor que recebe pedidos e devolve respostas. É o primeiro passo para dizer em uma entrevista “eu fiz o front e a API”.',
   sections: [
     {
@@ -490,6 +491,176 @@ Content-Length: 43
 });`,
           explanation:
             'O método da rota (`delete`) combina com o método HTTP. O `:id` marca o trecho variável, que aparece em `req.params.id`. O 204 significa “deu certo e não há nada para mostrar”, por isso a resposta termina com `end()` em vez de `json()`.',
+        },
+      ],
+    },
+    {
+      id: 'node-comandos-de-revisao',
+      title: 'Escolha o comando certo para o estado do projeto',
+      blocks: [
+        {
+          type: 'table',
+          caption: 'Do computador sem projeto ao servidor rodando',
+          head: ['Situação', 'Comando', 'O que verificar'],
+          rows: [
+            [
+              'Quero verificar o Node instalado.',
+              '`node -v`',
+              'O terminal mostra a versão do ambiente que executa JavaScript.',
+            ],
+            [
+              'Comecei uma pasta vazia.',
+              '`npm init -y`',
+              'Surge o package.json, que declara dependências e scripts.',
+            ],
+            [
+              'O projeto precisa do Express.',
+              '`npm install express`',
+              'Express passa a constar nas dependências do projeto.',
+            ],
+            [
+              'Recebi package.json e package-lock.json, mas falta node_modules.',
+              '`npm install`',
+              'As dependências declaradas voltam para node_modules. O lockfile registra as versões da instalação.',
+            ],
+            [
+              'Quero rodar o código do servidor.',
+              '`node server.js`',
+              'O Node executa o arquivo. Dentro dele, app.listen abre a escuta e app.get associa um GET a um handler.',
+            ],
+          ],
+        },
+        {
+          type: 'quiz',
+          activityId: 'node-comandos-restaurar-pacotes',
+          question:
+            'Você baixou uma API pronta. Já existem package.json e package-lock.json, mas o Express não está instalado localmente. Qual comando instala o conjunto de dependências declarado pelo projeto?',
+          options: [
+            {
+              text: '`npm init -y`',
+              feedback:
+                'Esse comando inicializa os metadados de um projeto. Aqui a declaração de dependências já existe.',
+            },
+            {
+              text: '`npm install`',
+              correct: true,
+              feedback:
+                'Com o manifesto na pasta atual, npm install instala as dependências declaradas.',
+            },
+            {
+              text: '`node server.js`',
+              feedback:
+                'Esse comando tenta rodar o código. O Express precisa estar disponível antes.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'controller-service-repository',
+      title: 'Siga um cadastro por Controller, Service e Repository',
+      blocks: [
+        {
+          type: 'text',
+          text: 'Imagine um catálogo de jogos. A API aceita um jogo com título preenchido. Hoje os dados ficam num array e depois podem ir para um banco. Divida o caminho da requisição em três responsabilidades.',
+        },
+        {
+          type: 'flow',
+          caption: 'Um POST /jogos cria um registro e devolve 201',
+          actors: ['Cliente', 'Controller', 'Service', 'Repository'],
+          steps: [
+            {
+              from: 0,
+              to: 1,
+              label: '1. POST /jogos',
+              text: 'O controller lê o título no corpo da requisição e chama o service.',
+            },
+            {
+              from: 1,
+              to: 2,
+              label: '2. cadastrar(titulo)',
+              text: 'O service aplica a regra de negócio: o título precisa ter algum texto.',
+            },
+            {
+              from: 2,
+              to: 3,
+              label: '3. criar(titulo)',
+              text: 'O repository guarda o jogo. Nesta versão, ele usa um array.',
+            },
+            {
+              from: 3,
+              to: 2,
+              label: '4. Jogo salvo',
+              text: 'O repository devolve o registro com ID. O service devolve o resultado ao controller.',
+            },
+            {
+              from: 1,
+              to: 0,
+              label: '5. HTTP 201',
+              text: 'O controller transforma o sucesso em uma resposta HTTP. Título inválido recebe 400.',
+            },
+          ],
+        },
+        {
+          type: 'code',
+          language: 'js',
+          caption: 'As três responsabilidades no mesmo arquivo para acompanhar o fluxo',
+          code: `import express from 'express';
+
+const app = express();
+app.use(express.json());
+const jogos = [];
+
+// Repository: sabe como guardar dados.
+function criarJogo(titulo) {
+  const jogo = { id: jogos.length + 1, titulo };
+  jogos.push(jogo);
+  return jogo;
+}
+
+// Service: aplica a regra antes de salvar.
+function cadastrarJogo(titulo) {
+  if (typeof titulo !== 'string' || !titulo.trim()) return null;
+  return criarJogo(titulo.trim());
+}
+
+// Controller: recebe a requisição e escolhe a resposta HTTP.
+function postJogo(req, res) {
+  const jogo = cadastrarJogo(req.body?.titulo);
+  if (!jogo) return res.status(400).json({ erro: 'Informe o título' });
+  return res.status(201).json(jogo);
+}
+
+app.post('/jogos', postJogo);
+app.listen(3000);`,
+        },
+        {
+          type: 'text',
+          text: 'Para executar, use o projeto com Express e `"type": "module"` configurados nas etapas anteriores e salve o trecho em `server.js`. Rode `node server.js`. No cliente HTTP, envie um POST para `http://localhost:3000/jogos` com Content-Type application/json. O corpo `{"titulo":"Celeste"}` dá 201 com ID. O corpo `{"titulo":"  "}` dá 400. A segunda requisição para no service, antes de guardar um registro.',
+        },
+        {
+          type: 'classify',
+          activityId: 'controller-service-repository-responsabilidades',
+          prompt: 'Em outra API, de pedidos, onde cada responsabilidade deve ficar?',
+          buckets: ['Controller', 'Service', 'Repository'],
+          items: [
+            { text: 'Ler o JSON da requisição e devolver o status HTTP', bucket: 0 },
+            { text: 'Aplicar a regra de desconto usada por três rotas', bucket: 1 },
+            { text: 'Consultar o estoque no PostgreSQL', bucket: 2 },
+          ],
+          explanation:
+            'O controller trata HTTP, o service concentra regras que podem ser reutilizadas e o repository conhece a persistência. Se trocar o banco mantendo o contrato do repository, a regra de desconto continua no service.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'O mesmo desconto é calculado em três controllers. Que mudança você faria? E onde isolaria uma troca de banco?',
+          answer:
+            'Extraia a regra de desconto para um service chamado pelas três rotas. Isole as consultas no repository para trocar como os dados são lidos e gravados sem espalhar mudanças pelas rotas.',
+        },
+        {
+          type: 'text',
+          text: 'Nos slides, **MVC** organiza a interação entre View, Controller e Model: a View apresenta, o Controller coordena a entrada e o Model representa dados e domínio. As camadas detalham responsabilidades do backend, como aplicar regras no Service e acessar dados no Repository. Os dois arranjos podem coexistir.',
         },
       ],
     },

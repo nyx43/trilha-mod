@@ -14,6 +14,9 @@ import { DevModeBar } from './devmode/DevModeControls';
 import HomePage from './pages/HomePage';
 import E404Page from './pages/E404Page';
 import MainLayout from './components/layouts/MainLayout';
+import { developmentPath } from './lessons/development';
+import { personalizedPath } from './lessons/personalized';
+import { careerProblemSolvingPath } from './freelancer/careerSkillsMap';
 import { reservationsPracticeUrl } from './lessons/persistencePilot';
 import { safeDecodeHash } from './support/hash';
 import { buildPageviewEvent } from './analytics/routeTracking';
@@ -32,10 +35,13 @@ const GuidesPage = lazy(() => import('./pages/GuidesPage'));
 const LessonPage = lazy(() => import('./pages/LessonPage'));
 const ReservationsPracticePage = lazy(() => import('./pages/ReservationsPracticePage'));
 const LessonsPage = lazy(() => import('./pages/LessonsPage'));
+const PersonalizedPage = lazy(() => import('./pages/PersonalizedPage'));
+const DevelopmentPage = lazy(() => import('./pages/DevelopmentPage'));
 const StudyingPage = lazy(() => import('./pages/StudyingPage'));
 const LessonCoursePage = lazy(() => import('./pages/LessonCoursePage'));
 const StudyRecommenderPage = lazy(() => import('./pages/StudyRecommenderPage'));
 const FreelancerPage = lazy(() => import('./pages/FreelancerPage'));
+const CareerProblemSolvingPage = lazy(() => import('./pages/CareerProblemSolvingPage'));
 const PercursoPage = lazy(() => import('./pages/PercursoPage'));
 const HorizontalRoadmapPage = lazy(() => import('./pages/HorizontalRoadmapPage'));
 
@@ -265,10 +271,13 @@ function App() {
             <Route path="/guias" element={<GuidesPage />} />
             <Route path="/guide/:guide" element={<GuidePage />} />
             <Route path="/aulas" element={<LessonsPage />} />
+            <Route path={personalizedPath} element={<PersonalizedPage />} />
+            <Route path={developmentPath} element={<DevelopmentPage />} />
             <Route path="/estudando" element={<StudyingPage />} />
             <Route path="/aulas/o-que-estudar" element={<StudyRecommenderPage />} />
             <Route path="/aulas/freelancer/reservas" element={<FreelancerPage />} />
             <Route path="/aulas/freelancer/reservas/:etapa" element={<FreelancerPage />} />
+            <Route path={careerProblemSolvingPath} element={<CareerProblemSolvingPage />} />
             <Route path="/aulas/:trilha" element={<LessonCoursePage />} />
             <Route path="/aula/:lesson" element={<LessonPage />} />
             <Route path={reservationsPracticeUrl} element={<ReservationsPracticePage />} />

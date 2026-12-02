@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'O último item de um lote pode falhar depois que uma linha já foi gravada. Use uma transação para proteger o catálogo inteiro e confirme que uma atualização de título preserva o progresso que o aluno já tem.',
   sections: [
     {
@@ -37,6 +38,17 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Em um projeto novo, rode `cargo add sqlx@0.8 --no-default-features --features runtime-tokio,sqlite` e `cargo add tokio@1 --features macros,rt-multi-thread`. O exemplo usa um banco em memória com uma conexão. `bind` fornece os valores para os parâmetros SQL. A função grava todos os itens na mesma transação e reverte as mudanças quando uma escrita falha.',
+        },
+        {
+          type: 'text',
+          text: '`pool.begin().await` inicia uma transação. `.bind(...)` associa cada valor ao respectivo marcador SQL sem misturar dados e texto da consulta. `&mut *tx` empresta a conexão da transação para o comando. `ON CONFLICT(id) DO UPDATE` muda apenas as colunas em `SET`. Um erro propagado por `?` sai antes de `commit`; a transação aberta é descartada com reversão.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Se o primeiro item altera um título e o segundo viola uma restrição, qual título deve ficar depois da falha?',
+          answer:
+            'O título anterior ao lote, porque a alteração ficou na mesma transação que falhou. Compare os dados antes e depois, além de conferir o erro devolvido.',
         },
         {
           type: 'code',

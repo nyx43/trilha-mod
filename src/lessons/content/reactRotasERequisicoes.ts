@@ -29,6 +29,7 @@ ${corpo}
 }`;
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'No app do banco, você vai do extrato para a área Pix e volta, e a tela troca sem aquela piscada de página nova. Você pode mandar o link de um produto para alguém no grupo da família e a pessoa cai direto nele. E, quando a internet do ônibus oscila, um app bem-feito mostra “carregando” e “tente de novo” em vez de ficar em branco. Nesta aula você junta rotas e dados do servidor, o par que transforma componentes soltos numa aplicação.',
   sections: [
     {
@@ -490,7 +491,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);`,
         {
           type: 'code',
           language: 'jsx',
-          caption: 'O formato básico: um efeito que depende do id e três estados',
+          caption:
+            'O formato básico: um efeito que depende do id, guarda os estados e descarta respostas antigas',
           code: `function DetalheProduto() {
   const { id } = useParams();
   const [produto, setProduto] = useState(null);
@@ -498,18 +500,33 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);`,
   const [erro, setErro] = useState(null);
 
   useEffect(() => {
+    let ignorar = false;
     setCarregando(true);
     setErro(null);
     buscarProduto(id)
-      .then((dados) => setProduto(dados))
-      .catch((e) => setErro(e.message))
-      .finally(() => setCarregando(false));
+      .then((dados) => {
+        if (!ignorar) setProduto(dados);
+      })
+      .catch((e) => {
+        if (!ignorar) setErro(e.message);
+      })
+      .finally(() => {
+        if (!ignorar) setCarregando(false);
+      });
+    return () => {
+      ignorar = true;
+    };
   }, [id]);
 
   if (carregando) return <p>Carregando...</p>;
   if (erro) return <p role="alert">{erro}</p>;
+  if (!produto) return null;
   return <h1>{produto.nome}</h1>;
 }`,
+        },
+        {
+          type: 'text',
+          text: 'Repare na variável `ignorar` e na função devolvida no final do `useEffect`: se o `id` mudar antes do servidor responder, a limpeza marca `ignorar = true` para que uma resposta ou falha antiga nunca sobrescreva a tela atual. Na próxima seção vamos explorar esse problema em detalhe.',
         },
         {
           type: 'callout',
@@ -522,7 +539,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);`,
           activityId: 'dados-no-efeito:3',
           title: 'Pedidos por cliente',
           framework: 'react',
-          task: 'Crie os estados `carregando` e `erro`. No efeito, ligue o carregando antes de buscar, trate a falha com `.catch` e desligue o carregando no `.finally`. Na tela, mostre **Carregando...** durante a busca; o erro num elemento com `role="alert"`, sem a lista; e **Nenhum pedido ainda.** quando a lista vier vazia.',
+          task: 'Crie os estados `carregando` e `erro`. No efeito, proteja a busca contra respostas antigas (`let ignorar = false` e função de limpeza `ignorar = true`), ligue o carregando antes de buscar, trate a falha com `.catch` e desligue o carregando no `.finally`. Na tela, mostre **Carregando...** durante a busca; o erro num elemento com `role="alert"`, sem a lista; e **Nenhum pedido ainda.** quando a lista vier vazia.',
           html: '<div id="root"></div>',
           css: `body { font-family: system-ui, sans-serif; margin: 16px; }
 button { margin-right: 6px; padding: 4px 12px; cursor: pointer; }
@@ -534,14 +551,15 @@ const banco = {
   Bruno: ['Coxinha', 'Suco de laranja', 'Pudim'],
   Carla: [],
 };
+const atrasos = { Ana: 250, Bruno: 120, Carla: 220, Davi: 600 };
 
-// Uma API falsa: responde em 400 ms e falha para clientes desconhecidos.
+// Uma API falsa: clientes têm tempos diferentes e Davi falha depois de 600 ms.
 function buscarPedidos(cliente) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (cliente in banco) resolve(banco[cliente]);
       else reject(new Error('Servidor fora do ar. Tente de novo.'));
-    }, 400);
+    }, atrasos[cliente] || 300);
   });
 }
 
@@ -551,11 +569,11 @@ function Pedidos() {
   // TODO 1: crie os estados carregando e erro
 
   useEffect(() => {
-    // TODO 2: antes de buscar, ligue o carregando e limpe o erro
+    // TODO 2: crie let ignorar = false, ligue o carregando e limpe o erro
     buscarPedidos(cliente).then((lista) => {
       setPedidos(lista);
     });
-    // TODO 3: trate a falha com .catch e desligue o carregando com .finally
+    // TODO 3: trate .catch e .finally checando if (!ignorar), e devolva () => { ignorar = true; }
   }, [cliente]);
 
   return (
@@ -605,6 +623,23 @@ return await ate(() => {
   return !!aviso && /fora do ar/i.test(texto(aviso)) && document.querySelectorAll('#pedidos li').length === 0;
 });`),
             },
+            {
+              label:
+                'Trocar rápido de **Davi** (erro lento) para **Bruno** (rápido) mantém Bruno sem ser sobrescrito pelo erro atrasado',
+              test: verificar(`const ana = botao('Ana');
+const davi = botao('Davi');
+const bruno = botao('Bruno');
+if (!ana || !davi || !bruno) return false;
+ana.click();
+if (!(await ate(() => document.querySelectorAll('#pedidos li').length === 2))) return false;
+davi.click();
+await esperar(30);
+bruno.click();
+const inicio = performance.now();
+while (performance.now() - inicio < 850) await esperar(80);
+const root = document.querySelector('#root');
+return document.querySelectorAll('#pedidos li').length === 3 && !document.querySelector('[role="alert"]') && !/carregando/i.test(texto(root));`),
+            },
           ],
           solution: {
             js: `const { useState, useEffect } = React;
@@ -614,13 +649,14 @@ const banco = {
   Bruno: ['Coxinha', 'Suco de laranja', 'Pudim'],
   Carla: [],
 };
+const atrasos = { Ana: 250, Bruno: 120, Carla: 220, Davi: 600 };
 
 function buscarPedidos(cliente) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (cliente in banco) resolve(banco[cliente]);
       else reject(new Error('Servidor fora do ar. Tente de novo.'));
-    }, 400);
+    }, atrasos[cliente] || 300);
   });
 }
 
@@ -631,12 +667,22 @@ function Pedidos() {
   const [erro, setErro] = useState(null);
 
   useEffect(() => {
+    let ignorar = false;
     setCarregando(true);
     setErro(null);
     buscarPedidos(cliente)
-      .then((lista) => setPedidos(lista))
-      .catch((e) => setErro(e.message))
-      .finally(() => setCarregando(false));
+      .then((lista) => {
+        if (!ignorar) setPedidos(lista);
+      })
+      .catch((e) => {
+        if (!ignorar) setErro(e.message);
+      })
+      .finally(() => {
+        if (!ignorar) setCarregando(false);
+      });
+    return () => {
+      ignorar = true;
+    };
   }, [cliente]);
 
   function conteudo() {
@@ -1042,8 +1088,8 @@ const { data: dados, isPending: carregando, error: erro } = useQuery({
   sources: [
     { title: 'React Router: documentação', url: 'https://reactrouter.com/home' },
     {
-      title: 'React: Buscando dados com efeitos',
-      url: 'https://react.dev/learn/synchronizing-with-effects#fetching-data',
+      title: 'React: Buscando dados com efeitos (referência de useEffect)',
+      url: 'https://react.dev/reference/react/useEffect#fetching-data-with-effects',
     },
     {
       title: 'MDN: AbortController',

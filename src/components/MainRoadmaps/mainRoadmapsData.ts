@@ -1,8 +1,9 @@
 import { roadmapGuides } from '../../roadmaps/guides';
 import { roadmapTitles } from '../../roadmaps/titles';
 
-// Carreiras primeiro; especialização e preparação complementar depois.
+// Carreiras primeiro; base comum, especialização e preparação complementar depois.
 const featuredRoadmaps = [
+  'fundamentos',
   'frontend',
   'backend',
   'fullstack',
@@ -15,7 +16,7 @@ const featuredRoadmaps = [
   'rust',
 ] as const;
 
-const complementary: readonly string[] = ['react', 'entrevistas', 'es-26-2', 'rust'];
+const complementary: readonly string[] = ['fundamentos', 'react', 'entrevistas', 'es-26-2', 'rust'];
 
 export const mainRoadmapsData = featuredRoadmaps.map((name) => {
   const guide = roadmapGuides[name];

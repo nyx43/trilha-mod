@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { reviewStoreKey } from '../lessons/progress';
+import { studyInterfaceKey } from '../learning/useStudyInterface';
 import PercursoPage from '../pages/PercursoPage';
 import { apiReactTailwindPercurso } from './apiReactTailwind';
 import { percursoStoreKey } from './progress';
@@ -17,7 +18,38 @@ function renderPercurso(path: string) {
 }
 
 describe('Percurso curto API Node, React e Tailwind', () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    localStorage.setItem(studyInterfaceKey, 'classic');
+  });
+
+  it('troca a interface pelo cabeçalho e conserva a preferência entre etapas', async () => {
+    const { container } = renderPercurso('/percurso/api-react-tailwind/node-e-express');
+    const article = () => container.querySelector('article.lesson-page');
+    await screen.findByRole('heading', { name: 'JavaScript fora do navegador' });
+    expect(article()).toHaveAttribute('data-study-interface', 'classic');
+    expect(screen.queryByRole('heading', { name: 'A anatomia de um servidor Express' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Usar interface minimalista' }));
+    expect(container.querySelector('.site-shell')).toHaveAttribute('data-interface', 'minimal');
+    expect(article()).toHaveAttribute('data-study-interface', 'minimal');
+    expect(
+      screen.getByRole('heading', { name: 'A anatomia de um servidor Express' }),
+    ).toBeVisible();
+    expect(localStorage.getItem(studyInterfaceKey)).toBe('minimal');
+
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Etapa anterior e próxima' })).getByRole(
+        'link',
+        { name: /Próxima etapa.*Requisições no React/i },
+      ),
+    );
+    await screen.findByRole('heading', { level: 1, name: 'Requisições no React' });
+    expect(article()).toHaveAttribute('data-study-interface', 'minimal');
+    fireEvent.click(screen.getByRole('button', { name: 'Usar interface clássica' }));
+    expect(article()).toHaveAttribute('data-study-interface', 'classic');
+    expect(localStorage.getItem(studyInterfaceKey)).toBe('classic');
+  });
 
   it('referencia somente seções e cartões existentes nas aulas originais e na aula nova', async () => {
     for (const stage of apiReactTailwindPercurso.stages) {

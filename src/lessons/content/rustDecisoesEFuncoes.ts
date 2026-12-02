@@ -1,20 +1,43 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  hook: 'O catálogo precisa dizer quais aulas cabem no tempo disponível. Você vai transformar “até 20 minutos” em uma regra que pode ser chamada com outros valores e ver, linha por linha, como o resultado é produzido.',
+  revision: 2,
+  hook: 'O catálogo precisa dizer quais aulas cabem no tempo disponível. Antes de encapsular “até 20 minutos” numa função, você vai entender por que `if` em Rust devolve valor, o que `-> bool` significa, por que esquecer ou sobrar `;` na última linha muda o tipo para `()` (`E0308`) e como `{}` posicional difere de `{variavel}`.',
   sections: [
     {
       id: 'expressoes-e-condicoes',
-      title: 'Decida com um valor booleano',
+      title: 'Expressão vs instrução: decida com um valor booleano',
       blocks: [
         {
           type: 'text',
-          text: 'Uma **expressão** produz um valor. `minutos <= limite` produz `true` ou `false`. Rust exige um `bool` após `if`. Você também pode guardar o resultado de um `if` em uma variável quando os dois ramos produzem valores do mesmo tipo.',
+          text: 'Em Rust, **instrução** faz uma ação terminada em `;` e não devolve nada (ou devolve `()`, unidade vazia). Já **expressão** calcula e produz um valor (`minutos <= limite` produz `bool`). Por isso `if` em Rust também é expressão: os dois blocos `{ "Cabe" }` e `{ "Não cabe" }` não terminam com `;`, têm de produzir valores do **mesmo tipo** (`&str`), e podem ir direto para `let mensagem = if ...`.',
+        },
+        {
+          type: 'anatomy',
+          caption: 'Anatomia de um if usado como expressão atribuída a let',
+          language: 'rust',
+          parts: [
+            {
+              text: 'let mensagem = ',
+              label: 'Alvo da atribuição',
+              note: '`mensagem` receberá o texto retornado por um dos dois blocos do `if`.',
+            },
+            {
+              text: 'if minutos <= limite ',
+              label: 'Condição `bool`',
+              note: 'Não precisa de parênteses em volta da condição, mas exige tipo estrito `bool` (`if 1` falha!).',
+            },
+            {
+              text: '{ "Cabe" } else { "Não cabe" };',
+              label: 'Dois ramos do mesmo tipo (`&str`)',
+              note: 'Repare na ausência de `;` dentro das chaves (são expressões!) e no `;` apenas no fim fechando a instrução `let`.',
+            },
+          ],
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'Compare no limite e use o resultado do if',
+          caption: 'Compare no limite e guarde a mensagem produzida pelo if',
           code: `fn main() {
     let minutos = 20;
     let limite = 20;
@@ -50,16 +73,23 @@ export const content: LessonContent = {
     },
     {
       id: 'regra-em-funcao',
-      title: 'Dê nome à regra e devolva seu resultado',
+      title: 'Assinatura -> bool, retorno sem `;` e marcador posicional {}',
       blocks: [
         {
           type: 'text',
-          text: 'Em `fn cabe(minutos: u32, limite: u32) -> bool`, os dois parâmetros são inteiros e o retorno é booleano. Rust usa o valor da última expressão como retorno se ela estiver sem ponto e vírgula. Manter a lógica em uma função permite conferir a regra chamando-a com dados diferentes.',
+          text: 'Na assinatura `fn cabe(minutos: u32, limite: u32) -> bool`: cada parâmetro exige seu tipo explícito (`nome: tipo`), e a seta `-> bool` declara o tipo devolvido pela função. Dentro dela, escrever `minutos <= limite` **sem `;`** na última linha devolve automaticamente o booleano (você também pode usar `return` explícito para saídas antecipadas). **Armadilha clássica:** se você colocar `;` no fim (`minutos <= limite;`), a linha vira uma instrução vazia `()` e `cargo check` barra com `error[E0308]: expected `bool`, found `()``! E em `println!("{}", cabe(20, 20))`, os `{}` vazios são **marcadores posicionais**: recebem o resultado da chamada `cabe(20, 20)` passada após a vírgula.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Previsão PRIMM antes de compilar: o que `cargo check` diz se alguém escrever `minutos <= limite;` com ponto e vírgula dentro de `fn cabe(...) -> bool`?',
+          answer:
+            'Ele barra com `error[E0308]: mismatched types: expected `bool`, found `()``. O `;` transformou a expressão booleana em instrução vazia (`()`), que não bate com o `-> bool` prometido.',
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'A função calcula e main mostra o resultado',
+          caption: 'A função calcula sem `;` final e main imprime o retorno via marcador `{}`',
           code: `fn cabe(minutos: u32, limite: u32) -> bool {
     minutos <= limite
 }

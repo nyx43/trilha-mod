@@ -24,7 +24,9 @@ import { curriculumReviewLabel } from '../../roadmaps/guides';
 import { lessonsByGroup } from '../../lessons';
 import { groupsToCredit, markCredited, readLessons } from '../../lessons/progress';
 import { rustMissions } from '../../roadmaps/rustMissions';
+import { EntryPathPanel } from '../Lesson/EntryPathPanel';
 import { RustMissions } from './RustMissions';
+import { MinimalRoadmap } from './MinimalRoadmap';
 import './workspace.css';
 
 const viewLabels: Record<LearningView, string> = { study: 'Estudar', map: 'Mapa', list: 'Lista' };
@@ -54,9 +56,11 @@ function ProgressRing({ percent }: { percent: number }) {
 export default function LearningWorkspace({
   catalog,
   onExportNotes,
+  minimal = false,
 }: {
   catalog: RoadmapCatalog;
   onExportNotes?: () => Promise<void>;
+  minimal?: boolean;
 }) {
   const { prefs, update, storageIssue, plan, planIssue, setPlan } = useStudyState(catalog);
   const [pending, startTransition] = useTransition();
@@ -321,6 +325,36 @@ export default function LearningWorkspace({
     );
   }
 
+  if (minimal && !missionsOpen) {
+    const linkedGroup = location.hash ? resolveGroup(catalog, location.hash) : undefined;
+    const linkedNode = linkedGroup
+      ? Object.keys(catalog.nodes).find((id) => location.hash === `#${encodeURIComponent(id)}`)
+      : undefined;
+    return (
+      <div className="learning-workspace" data-period={period}>
+        <MinimalRoadmap
+          catalog={catalog}
+          prefs={prefs}
+          upcoming={upcoming}
+          linkedGroup={linkedGroup}
+          linkedNode={linkedNode}
+          onNode={onNode}
+          onResource={onResource}
+          notice={
+            storageIssue && (
+              <p className="learning-error" role="status">
+                Não foi possível salvar o progresso neste navegador.
+              </p>
+            )
+          }
+        />
+        <p className="sr-only" role="status">
+          {announcement}
+        </p>
+      </div>
+    );
+  }
+
   const groupProps = { catalog, prefs, onDepth, onNode, onResource };
   return (
     <div
@@ -378,6 +412,8 @@ export default function LearningWorkspace({
             </div>
           </div>
         </header>
+
+        {catalog.id !== 'fundamentos' && <EntryPathPanel courseId={catalog.id} compact />}
 
         <div className="learning-toolbar">
           <div

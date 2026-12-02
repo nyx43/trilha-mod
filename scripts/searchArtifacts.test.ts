@@ -106,6 +106,18 @@ describe('Conteúdo acessível a buscadores e assistentes', () => {
     }
   });
 
+  it('aponta a contribuição da home estática ao Trilha Mod e identifica o projeto original', async () => {
+    const html = await staticPageBody(getPage('/'), catalogs, posts, root);
+    const document = new JSDOM(html).window.document;
+    const links = Array.from(document.querySelectorAll('a'));
+    const contribution = links.find(
+      (link) => link.textContent === 'Ver o código e contribuir no GitHub',
+    );
+    const credit = links.find((link) => link.textContent === 'Trilha Info, o projeto original');
+    expect(contribution?.href).toBe('https://github.com/nyx43/trilha-mod');
+    expect(credit?.href).toBe('https://github.com/flaviojmendes/trilhainfo');
+  });
+
   it('inclui blog e aulas no sitemap sem duplicatas, variantes de URL ou páginas pessoais', () => {
     const xml = sitemapXML(pages);
     const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);

@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Imagine mandar um pull request e, em dois minutos, um robô avisar: “o teste do frete quebrou na linha 12”. Ninguém precisou lembrar de rodar nada, e o erro não chegou a quem usa o site. Em quase toda vaga de tecnologia, esse robô existe e se chama CI. Saber ler o que ele diz, e configurar o seu, é o que faz um projeto de portfólio parecer trabalho de verdade.',
   sections: [
     {
@@ -194,6 +195,17 @@ export const content: LessonContent = {
               note: 'Todo comando termina com um número. `0` significa sucesso; qualquer outro, falha. É esse número que a CI usa para decidir verde ou vermelho.',
             },
           ],
+        },
+        {
+          type: 'text',
+          text: 'No workflow, `uses` carrega uma ação e `run` executa um comando no ambiente do job. Abra a primeira etapa com falha e registre seu nome, comando, mensagem e código de saída. Um erro de instalação pede uma investigação diferente de uma asserção que falhou depois da instalação.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Qual evidência distingue problema no ambiente de uma regressão no comportamento?',
+          answer:
+            'Compare a etapa que falhou e tente o mesmo comando com a mesma versão e dependências. Uma instalação que falha nem chega a exercitar a regra do programa.',
         },
         {
           type: 'terminal',

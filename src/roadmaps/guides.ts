@@ -12,6 +12,15 @@ export const curriculumReviewedAt = '2026-10-12';
 export const curriculumReviewLabel = 'outubro de 2026';
 
 export const roadmapGuides: Partial<Record<keyof RoadmapFileModel, RoadmapGuide>> = {
+  fundamentos: {
+    kind: 'Base comum',
+    audience:
+      'Para quem está começando do zero absoluto ou quer firmar arquivos, terminal e lógica básica antes de escolher uma trilha.',
+    start:
+      'Comece pelo núcleo comum (arquivos, caminhos e terminal) e siga para valores, decisões, funções e depuração de erros.',
+    outcome:
+      'Um primeiro fluxo organizado em pasta própria com código salvo, testado por asserções e executado no terminal.',
+  },
   frontend: {
     kind: 'Carreira',
     audience: 'Para quem quer criar interfaces web e está começando a programar.',

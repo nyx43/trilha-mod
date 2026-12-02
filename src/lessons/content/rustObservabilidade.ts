@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'O suporte recebeu um ID de lote e a frase “algumas aulas sumiram”. Instrumente o importador para seguir o lote, ver onde houve rejeições e medir tempo sem descrever nos logs o conteúdo de cada registro.',
   sections: [
     {
@@ -33,6 +34,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Em um projeto Cargo, rode `cargo add tracing@0.1 --features attributes` e `cargo add tracing-subscriber@0.3 --no-default-features --features fmt`. `instrument` abre um span para a função. Use `skip(payload)` para deixar o conteúdo fora e registre o tamanho em bytes. Guarde o resultado do lote como uma contagem que o suporte possa comparar à quantidade enviada.',
+        },
+        {
+          type: 'text',
+          text: '`#[instrument]` cria um span ao redor da função. `skip` omite os argumentos indicados, e `fields` nomeia dados úteis para localizar uma execução. `info!` e `warn!` geram eventos em níveis diferentes. Em um caso real, registre identificadores sem dados pessoais, contagens e o erro necessário para o diagnóstico.',
+        },
+        {
+          type: 'reveal',
+          question: 'Qual comparação mostra a diferença entre os lotes 101 e 102?',
+          answer:
+            'Compare aceitas e rejeitadas agrupadas por ID. Uma duração diferente, sozinha, não mostra que um lote rejeitou uma entrada.',
         },
         {
           type: 'code',

@@ -56,6 +56,7 @@ const col = (n) => result.columns.map((c) => c.toLowerCase()).indexOf(n);
 const perto = (a, b) => a !== null && a !== undefined && Math.abs(Number(a) - b) < 0.01;`;
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Imagine uma rede de supermercados com milhões de vendas por dia. A diretoria pergunta quanto a categoria Padaria vendeu no Nordeste nos feriados, e quer a resposta em segundos, não em horas. Isso depende de duas decisões que a engenharia de dados toma bem antes da pergunta chegar: como organizar as tabelas e em que formato guardar os arquivos. Nesta aula você aprende as duas.',
   sections: [
     {
@@ -220,6 +221,16 @@ ORDER BY l.regiao, d.feriado;`,
         {
           type: 'text',
           text: 'Na aula de SQL analítico você viu que somar coisas de granularidades diferentes gera dupla contagem. Na modelagem, a granularidade é a **primeira decisão**: antes de escolher colunas, você escreve numa frase o que uma linha do fato representa. No exercício anterior: “uma linha por produto vendido, por loja, por dia”.',
+        },
+        {
+          type: 'text',
+          text: 'Escreva a unidade representada por uma linha antes de somar valores. Uma linha por pedido e uma linha por item respondem a perguntas diferentes. Se você repetir o total do pedido em cada item e somar a coluna, pedidos com mais itens contam mais vezes.',
+        },
+        {
+          type: 'reveal',
+          question: 'Como verificar a dupla contagem com uma entrada pequena?',
+          answer:
+            'Monte um pedido de dois itens e outro de um item. Compare a soma do total no nível do pedido com a soma depois da junção com os itens.',
         },
         {
           type: 'quiz',

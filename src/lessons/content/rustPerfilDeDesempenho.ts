@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Uma sugestão de revisão promete acelerar a busca por aulas usando um índice. Meça a mudança em modo release, conte o custo para criar o índice e confira se a posição de uma resposta ausente continua no lugar certo.',
   sections: [
     {
@@ -33,6 +34,17 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Rode com `cargo run --release`. `Instant` mede durações. `black_box` pede ao compilador que trate os dados como opacos para reduzir a chance de uma otimização eliminar o trabalho medido. Ainda há ruído de execução. Compare repetições e use o mesmo formato de saída nas duas versões.',
+        },
+        {
+          type: 'text',
+          text: 'Na versão linear, `iter().find` percorre referências até encontrar o ID. Na indexada, um `HashMap` associa cada ID a uma referência. Meça a construção antes das consultas. `black_box` dificulta que o compilador elimine um resultado sem uso, mas não transforma tempos locais em garantia de produção.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Qual versão pode ser mais barata para um catálogo pequeno consultado uma única vez?',
+          answer:
+            'A linear, porque evita criar o índice. Some a construção e a busca antes de comparar e confira que as duas devolvem o mesmo resultado.',
         },
         {
           type: 'code',

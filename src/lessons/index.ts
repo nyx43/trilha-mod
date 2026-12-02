@@ -1,5 +1,7 @@
 import { courses, Course, CourseModule } from './courses';
+import { personalizedSemesterId, personalizedTailwindId, semesterCourseId } from './personalized';
 import { LessonMeta } from './types';
+import { lessons as fundamentos } from './meta/fundamentos';
 import { lessons as frontend } from './meta/frontend';
 import { lessons as iaEstudo } from './meta/iaEstudo';
 import { lessons as iaParceria } from './meta/iaParceria';
@@ -26,6 +28,7 @@ export { courses } from './courses';
 
 /** Every lesson, in no particular order; each trail's course defines the teaching order. */
 export const lessons: LessonMeta[] = [
+  ...fundamentos,
   ...frontend,
   ...iaEstudo,
   ...iaParceria,
@@ -55,16 +58,21 @@ export function findLesson(id: string | undefined): LessonMeta | undefined {
 }
 
 export function lessonsForGroup(groupId: string): LessonMeta[] {
-  return lessons.filter((lesson) => lesson.groupIds.includes(groupId));
+  return lessons.filter(
+    (lesson) =>
+      lesson.groupIds.includes(groupId) &&
+      (lesson.id !== personalizedTailwindId || groupId !== 'curriculum.css'),
+  );
 }
 
 export function lessonsByGroup(): Record<string, string[]> {
   const result: Record<string, string[]> = {};
-  lessons.forEach((lesson) =>
-    lesson.groupIds.forEach((groupId) => {
+  for (const lesson of lessons) {
+    for (const groupId of lesson.groupIds) {
+      if (lesson.id === personalizedTailwindId && groupId === 'curriculum.css') continue;
       (result[groupId] ||= []).push(lesson.id);
-    }),
-  );
+    }
+  }
   return result;
 }
 
@@ -90,10 +98,14 @@ export interface LessonPlace {
 
 /** Where a lesson sits in a course: the requested one when it has the lesson, else the first. */
 export function lessonPlace(lessonId: string, courseId?: string | null): LessonPlace | undefined {
+  const preferredCourseId =
+    courseId === personalizedSemesterId
+      ? semesterCourseId(lessonId)
+      : courseId ?? (lessonId === personalizedTailwindId ? personalizedTailwindId : undefined);
   const course =
     courses.find(
       (candidate) =>
-        candidate.id === courseId &&
+        candidate.id === preferredCourseId &&
         candidate.modules.some((module) => module.lessonIds.includes(lessonId)),
     ) ||
     courses.find((candidate) =>
@@ -114,8 +126,10 @@ export function lessonPlace(lessonId: string, courseId?: string | null): LessonP
 }
 
 export function lessonUrl(lessonId: string, courseId?: string) {
-  return courseId && findCourse(courseId)?.groups[lessonId]
-    ? `/aula/${lessonId}?trilha=${encodeURIComponent(courseId)}`
+  const preferredCourseId =
+    courseId === personalizedSemesterId ? semesterCourseId(lessonId) : courseId;
+  return preferredCourseId && findCourse(preferredCourseId)?.groups[lessonId]
+    ? `/aula/${lessonId}?trilha=${encodeURIComponent(preferredCourseId)}`
     : `/aula/${lessonId}`;
 }
 

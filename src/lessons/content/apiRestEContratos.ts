@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 3,
   hook: 'Quando você paga um Pix, pede um lanche no iFood ou consulta o saldo no app do banco, a tela do celular não guarda nada: ela pergunta a uma **API**, um programa no servidor que responde a pedidos de outros programas. Quem trabalha com backend constrói essas APIs; quem faz frontend e quem testa conversa com elas todo dia. Saber pedir do jeito certo e entender cada resposta é o idioma comum entre essas três profissões.',
   sections: [
     {
@@ -70,6 +71,102 @@ export const content: LessonContent = {
                 'Isso. O recurso é `/despesas/42` e a ação é o método `DELETE`. Simples, previsível e igual em qualquer API REST.',
             },
           ],
+        },
+      ],
+    },
+    {
+      id: 'crud-e-principios-rest',
+      title: 'Do CRUD ao contrato REST de um catálogo',
+      blocks: [
+        {
+          type: 'text',
+          text: 'CRUD dá nome ao que você faz com o registro: **Create** cria, **Read** consulta, **Update** altera e **Delete** apaga. Em uma API, o método HTTP indica qual ação o cliente pede para o recurso da URL.',
+        },
+        {
+          type: 'table',
+          caption: 'Siga o jogo Celeste, do cadastro à exclusão',
+          head: ['O que a pessoa faz', 'Operação e chamada', 'Resultado esperado'],
+          rows: [
+            [
+              'Cadastra Celeste.',
+              'Create · POST /jogos com o título no corpo',
+              '201 Created e o ID 42 devolvido pela API.',
+            ],
+            ['Consulta o jogo.', 'Read · GET /jogos/42', '200 OK com a representação do jogo.'],
+            [
+              'Corrige só o título.',
+              'Update · PATCH /jogos/42 com o título corrigido',
+              '200 OK com o registro atualizado, se a API devolver o corpo.',
+            ],
+            [
+              'Exclui o jogo.',
+              'Delete · DELETE /jogos/42',
+              '204 No Content se a API concluir e não devolver corpo.',
+            ],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Faça a sequência em um cliente HTTP como Insomnia ou Postman, ou nos exemplos de curl desta aula. Escolha o método e a URL. Para criar ou alterar, envie um corpo JSON com Content-Type application/json. Depois de criar, copie o ID retornado para as próximas chamadas e confira cada status. Se a aplicação também agendar uma notificação, o cadastro continua sendo Create e o agendamento pode publicar uma mensagem para processamento separado.',
+        },
+        {
+          type: 'table',
+          caption: 'Princípios REST das aulas 3 e 4 em um único caso',
+          head: ['Princípio', 'Como aparece no catálogo'],
+          rows: [
+            [
+              'Cliente e servidor',
+              'O React apresenta a lista. A API valida a entrada e conversa com o banco.',
+            ],
+            [
+              'Sem estado da sessão no servidor (stateless)',
+              'Cada requisição inclui as informações de que precisa, como a autorização. Os jogos continuam gravados.',
+            ],
+            [
+              'Cache',
+              'A API sinaliza quando uma resposta pode ser reaproveitada pelo cliente ou por alguém no caminho.',
+            ],
+            [
+              'Interface uniforme',
+              'O recurso tem um endereço consistente e o método informa a operação. A API usa as regras de HTTP para comunicar o resultado.',
+            ],
+            [
+              'Sistema em camadas',
+              'A requisição pode atravessar um proxy ou gateway sem exigir que o cliente saiba qual instância respondeu.',
+            ],
+          ],
+        },
+        {
+          type: 'classify',
+          activityId: 'crud-e-principios-rest-operacoes',
+          prompt: 'Associe as mudanças no cadastro de clientes às operações CRUD.',
+          buckets: ['Create', 'Read', 'Update', 'Delete'],
+          items: [
+            { text: 'Incluir uma cliente nova', bucket: 0 },
+            { text: 'Consultar o endereço atual', bucket: 1 },
+            { text: 'Alterar o endereço mantendo o mesmo cadastro', bucket: 2 },
+            { text: 'Remover o cadastro pelo ID', bucket: 3 },
+          ],
+          explanation:
+            'A diferença é o efeito no dado. Incluir cria, consultar lê, corrigir altera um registro existente e remover exclui.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Uma API guarda jogos no banco. Isso por si só viola o princípio stateless? Explique antes de abrir.',
+          answer:
+            'A API pode guardar jogos. Stateless descreve como cada requisição é entendida. Para consultar o jogo 42, o cliente envia nessa requisição o ID e a autorização exigida.',
+        },
+        {
+          type: 'text',
+          text: 'Os slides também mostram **HEAD**, que pede os cabeçalhos de uma resposta equivalente a GET, sem o corpo, e **OPTIONS**, que consulta as opções de comunicação de um recurso. Para localizar um erro pelo status, leia o primeiro dígito: 1xx indica informação provisória, 2xx sucesso, 3xx redirecionamento, 4xx problema na requisição e 5xx falha no servidor.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'O cadastro envia dados no corpo de um POST. O que protege os dados durante a viagem pela rede?',
+          answer:
+            'HTTPS protege a comunicação com TLS. POST normalmente envia o formulário no corpo da requisição. O método HTTP, sozinho, não fornece criptografia e o servidor pode limitar o tamanho do corpo.',
         },
       ],
     },
@@ -354,6 +451,17 @@ export const content: LessonContent = {
           text: 'O app do banco não mostra todas as transações desde que você abriu a conta. Ele mostra as mais recentes e um "ver mais". Cada página é um pedido novo, e a resposta diz se ainda existe mais coisa.',
         },
         {
+          type: 'text',
+          text: 'A página do enunciado começa em um. O primeiro índice é `(pagina - 1) * por_pagina`. Ao recortar uma lista em Python, `dados[inicio:fim]` inclui o início e deixa de fora o fim. Compare os IDs recebidos, o total e o que acontece quando há menos itens do que o tamanho pedido.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Com 23 despesas numeradas a partir de 1 e 10 por página, o que aparece na página 3?',
+          answer:
+            'Os IDs 21, 22 e 23. Uma página parcial é válida; a página seguinte seria vazia nesse contrato.',
+        },
+        {
           type: 'code',
           language: 'http',
           caption: 'O cliente pede a página nos parâmetros; a resposta traz os itens e o contexto',
@@ -415,6 +523,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Quando a validação falha, a resposta precisa dizer **o que** está errado e **onde**, num formato que se repete em todas as rotas. Assim o frontend mostra a mensagem ao lado do campo certo, e quem testa consegue conferir cada regra.',
+        },
+        {
+          type: 'text',
+          text: 'Separe a leitura do JSON da validação da regra. Um texto em um campo numérico e um número negativo são problemas distintos. A lista de detalhes permite indicar mais de um campo com erro. Só mantenha a despesa depois de passar por todas as regras.',
+        },
+        {
+          type: 'reveal',
+          question: 'Que evidência mostra que a validação protegeu o estado?',
+          answer:
+            'Confira a resposta e liste as despesas depois da tentativa. O registro inválido deve estar ausente.',
         },
         {
           type: 'code',

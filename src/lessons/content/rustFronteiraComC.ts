@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Uma ferramenta legada escrita em C precisa calcular se uma duração cabe no horário. Exponha uma assinatura pequena, com valores simples e uma convenção compartilhada, e comprove que o consumidor consegue chamá-la.',
   sections: [
     {
@@ -33,6 +34,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Salve os dois arquivos em uma pasta de laboratório. Na edição 2024, `#[unsafe(no_mangle)]` torna explícita a responsabilidade pelo símbolo exportado. O nome contém um prefixo do projeto e uma versão. Confirme que ele é único no conjunto de bibliotecas que serão ligadas. Use o compilador C e o alvo Rust da mesma plataforma.',
+        },
+        {
+          type: 'text',
+          text: '`u32` no Rust corresponde a `uint32_t` no exemplo C; os campos ficam na mesma ordem. `u32::from` converte a comparação em zero ou um e `saturating_sub` produz zero quando subtrair ultrapassaria o mínimo. `--edition=2024` define a edição e `--crate-type cdylib` produz uma biblioteca dinâmica para consumo externo. `-L.` indica onde procurar a biblioteca ao ligar; `-l` indica seu nome e `-o` o executável de saída. Em Linux, `LD_LIBRARY_PATH` indica a pasta para carregar a biblioteca ao executar este exemplo.',
+        },
+        {
+          type: 'reveal',
+          question: 'Para `minutos=20` e `limite=20`, o que o consumidor deve receber?',
+          answer:
+            '`cabe=1` e `restante=0`. O limite é inclusivo. Teste também logo acima, onde os dois campos devem ser zero.',
         },
         {
           type: 'codeTabs',

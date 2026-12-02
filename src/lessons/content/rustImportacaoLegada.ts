@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'O suporte precisa indicar a linha problemática de um arquivo sem perder o diagnóstico da causa. Você vai separar a leitura do arquivo, a interpretação de uma linha e a decisão de continuar a importação.',
   sections: [
     {
@@ -50,6 +51,17 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: '`BufRead::lines` entrega um `Result<String, io::Error>` por leitura. Um erro de I/O encerra este exemplo com `?`. Para erros de formato, o exemplo emite um diagnóstico e continua. Com `enumerate`, some um ao índice para usar a numeração de linhas que a pessoa vê no editor.',
+        },
+        {
+          type: 'text',
+          text: 'Separe três passos. `Cursor` permite ler os bytes em memória pela mesma interface usada para um leitor de arquivo. `enumerate` entrega pares índice e resultado a partir de zero, por isso some um para informar a linha. `linha?` propaga uma falha de leitura. No parser, `ok_or` transforma ausência em erro de domínio e `map_err` troca o erro de conversão por uma mensagem que faz sentido para o importador.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Em um lote com linha válida, linha malformada e outra válida, a terceira pode entrar?',
+          answer:
+            'Sim. O erro de formato é registrado por linha, e a leitura continua. Uma falha de I/O tem outro contrato e sai pelo operador `?`.',
         },
         {
           type: 'code',
@@ -109,6 +121,16 @@ fn main() -> io::Result<()> {
         {
           type: 'text',
           text: 'Acrescente os testes abaixo ao final do arquivo e rode `cargo test`. Cada teste declara uma entrada e o resultado prometido. Use um caso com acento para observar que o título continua válido em UTF-8. Para ler um arquivo de verdade, passe `BufReader::new(File::open(caminho)?)` a `ler`, com os imports de `std::io::BufReader` e `std::fs::File`.',
+        },
+        {
+          type: 'text',
+          text: '`#[test]` marca a função que o Cargo executa como teste. Use `assert_eq!` para comparar o retorno completo. Para diagnosticar um teste falho, compare separadamente a entrada, o erro esperado e o erro real. Rode na raiz com `Cargo.toml`.',
+        },
+        {
+          type: 'reveal',
+          question: 'Que caso distingue separador ausente de título vazio?',
+          answer:
+            'Compare `15` com `15:`. O primeiro não divide em duas partes. O segundo divide normalmente, mas a fatia de título é vazia.',
         },
         {
           type: 'code',

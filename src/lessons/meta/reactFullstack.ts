@@ -25,16 +25,17 @@ export const lessons: LessonMeta[] = [
     title: 'Node.js e Express',
     summary:
       'JavaScript fora do navegador: criar um projeto Node, montar uma API com Express, rotas, middlewares, status e tratamento de erros.',
-    minutes: 16,
-    groupIds: ['fullstack.react-e-node-js'],
+    minutes: 24,
+    groupIds: ['fullstack.react-e-node-js', 'es262.web-node-e-express'],
     objectives: [
       'Explicar o que muda ao rodar JavaScript no Node em vez do navegador',
       'Criar um projeto com npm init, módulos e Express e ligar o servidor',
       'Escrever rotas com parâmetros e corpo que respondem com o status certo',
       'Usar middlewares em ordem, incluindo express.json e um tratador de erros',
       'Testar as rotas de uma API com curl e ler status e cabeçalhos',
+      'Rastrear um cadastro pelas camadas Controller, Service e Repository',
     ],
-    updatedAt,
+    updatedAt: '2026-12-01',
     load: () => import('../content/nodeEExpress'),
   },
   {

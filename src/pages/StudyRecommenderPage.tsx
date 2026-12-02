@@ -12,6 +12,7 @@ import {
 import { Link, useSearchParams } from 'react-router-dom';
 import { Inline } from '../components/Guide/inline';
 import MainLayout from '../components/layouts/MainLayout';
+import { developmentPath } from '../lessons/development';
 import { useLessonStore } from '../lessons/progress';
 import { LessonPlanPanel } from '../recommender/LessonPlanPanel';
 import {
@@ -237,7 +238,7 @@ export default function StudyRecommenderPage() {
                 <Link to="/">Início</Link>
               </li>
               <li>
-                <Link to="/aulas">Aulas</Link>
+                <Link to={developmentPath}>Em desenvolvimento</Link>
               </li>
               <li>O que preciso estudar?</li>
             </ol>
@@ -300,8 +301,8 @@ export default function StudyRecommenderPage() {
                   Limpar
                 </button>
               )}
-              <Link className="lesson-button-quiet" to="/aulas">
-                Voltar para Aulas
+              <Link className="lesson-button-quiet" to={developmentPath}>
+                Voltar para Em desenvolvimento
               </Link>
               <span className="lesson-editor-hint">Atalho: Ctrl+Enter ou Cmd+Enter</span>
             </div>

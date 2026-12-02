@@ -7,6 +7,8 @@ import {
   PiLightning,
 } from 'react-icons/pi';
 import { Link } from 'react-router-dom';
+import { developmentPath } from '../../lessons/development';
+import { personalizedPath } from '../../lessons/personalized';
 import { COURSE_COUNT, LESSON_COUNT } from '../../lessons/counts';
 
 interface StudyMode {
@@ -32,24 +34,24 @@ const modes: StudyMode[] = [
     icon: <PiBookOpenText aria-hidden="true" />,
   },
   {
-    id: 'o-que-estudar',
-    kicker: 'Busca por enunciado · sem IA',
-    title: 'O que preciso estudar?',
+    id: 'em-desenvolvimento',
+    kicker: 'Em validação',
+    title: 'Em desenvolvimento',
     description:
-      'Cole os requisitos de um trabalho ou prova e receba uma sequência curta de aulas com plano salvo localmente.',
-    cta: 'Montar meu plano',
-    to: '/aulas/o-que-estudar',
+      'Experimente o recomendador de estudos, a simulação de cliente e as práticas piloto.',
+    cta: 'Ver o que está em desenvolvimento',
+    to: developmentPath,
     icon: <PiCompass aria-hidden="true" />,
     accent: 'ai',
   },
   {
-    id: 'percurso-web',
-    kicker: 'API Node, React e Tailwind',
-    title: 'Percurso curto Web',
+    id: 'personalizado',
+    kicker: 'Estudo pessoal',
+    title: 'Personalizado',
     description:
-      'Cinco etapas objetivas de revisão, laboratório de falhas HTTP/CORS e missão prática com avaliação de evidências.',
-    cta: 'Seguir percurso',
-    to: '/percurso/api-react-tailwind',
+      'Acesse o Percurso Web, Tailwind na prática e as matérias de Engenharia de Software 26.2.',
+    cta: 'Abrir Personalizado',
+    to: personalizedPath,
     icon: <PiFlagCheckered aria-hidden="true" />,
   },
   {
@@ -71,8 +73,8 @@ export default function StudyModes() {
         <p className="home-eyebrow">Formas de estudar</p>
         <h2 id="modos-title">Escolha como avançar hoje</h2>
         <p>
-          Siga um curso completo do zero, transforme um enunciado em plano de estudo ou revise um
-          conceito pontual sem precisar criar conta.
+          Siga um curso do zero, pratique em um projeto guiado ou revise um conceito sem criar
+          conta.
         </p>
       </header>
       <ul className="study-modes-grid">

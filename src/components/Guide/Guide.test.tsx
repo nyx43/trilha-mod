@@ -5,6 +5,7 @@ import { findGuide, guides, guidesInCategory } from '../../guides';
 import GuidePage from '../../pages/GuidePage';
 import GuidesPage from '../../pages/GuidesPage';
 import { GuideView } from './GuideView';
+import { CodeBlock } from './CodeBlock';
 
 function renderGuide(id: string) {
   const guide = findGuide(id);
@@ -153,5 +154,31 @@ describe('Índice de guias', () => {
     expect(screen.getByText(/Nenhum guia encontrado/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Limpar filtros' }));
     expect(count()).toHaveTextContent(`${total} guias`);
+  });
+});
+
+describe('CodeBlock', () => {
+  it('destaca sintaxe e mantém a linguagem visível mesmo com legenda', () => {
+    const { container } = render(
+      <CodeBlock
+        language="rust"
+        caption="Primeiro programa em Rust"
+        code={'fn main() {\n  println!("Oi");\n}'}
+      />,
+    );
+
+    expect(screen.getByText('Rust')).toBeInTheDocument();
+    expect(screen.getByText('Primeiro programa em Rust')).toBeInTheDocument();
+    const tokens = container.querySelectorAll('.token');
+    expect(tokens.length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('region', { name: 'Código (Rust): Primeiro programa em Rust' }),
+    ).toBeInTheDocument();
+  });
+
+  it('mostra linguagem sem duplicar quando não há legenda e usa fallback em texto simples', () => {
+    render(<CodeBlock language="text" code="linha 1" />);
+    expect(screen.getAllByText('Texto')).toHaveLength(1);
+    expect(screen.getByRole('region', { name: 'Código (Texto)' })).toBeInTheDocument();
   });
 });

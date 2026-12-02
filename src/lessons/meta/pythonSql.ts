@@ -1,6 +1,6 @@
 import { LessonMeta } from '../types';
 
-const updatedAt = '2026-10-14';
+const updatedAt = '2026-11-30';
 
 const pythonGroups = [
   'backend.uma-linguagem-de-backend',

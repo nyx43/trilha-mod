@@ -10,6 +10,8 @@ export interface LessonRecord {
   answerRevisions?: Record<string, number>;
   /** Activity key → eventually solved by the learner (independent of first-attempt score). */
   completed?: Record<string, boolean>;
+  /** Activity key → reference solution was revealed by the learner. */
+  solutionRevealed?: Record<string, boolean>;
   done?: string;
   doneRevision?: number;
 }
@@ -184,13 +186,18 @@ export function recordExerciseOutcome(
     const nextCompleted = shouldMarkCompleted
       ? { ...record.completed, [key]: true }
       : record.completed;
+    const shouldMarkSolution = outcome === 'solution' && !record.solutionRevealed?.[key];
+    const nextSolutionRevealed = shouldMarkSolution
+      ? { ...record.solutionRevealed, [key]: true }
+      : record.solutionRevealed;
 
-    if (hasFirstAttempt && !shouldMarkCompleted) return record;
+    if (hasFirstAttempt && !shouldMarkCompleted && !shouldMarkSolution) return record;
     return {
       ...record,
       answers: nextAnswers,
       answerRevisions: nextAnswerRevisions,
       ...(nextCompleted ? { completed: nextCompleted } : {}),
+      ...(nextSolutionRevealed ? { solutionRevealed: nextSolutionRevealed } : {}),
     };
   });
 }

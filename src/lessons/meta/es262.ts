@@ -56,7 +56,7 @@ export const lessons: LessonMeta[] = [
     title: 'Django full-stack, Capture the Bug e Monólito vs. Microsserviços',
     summary:
       'Conecte React a APIs Django com validação, paginação e prevenção de N+1/CORS, investigue bugs reais por camada e decida entre monólito modular e microsserviços.',
-    minutes: 25,
+    minutes: 33,
     groupIds: ['es262.web-django-depuracao'],
     objectives: [
       'Traçar uma requisição do navegador React até o ORM Django e identificar erros de CORS, 400 vs 500 e N+1',
@@ -64,7 +64,7 @@ export const lessons: LessonMeta[] = [
       'Construir busca e cadastro reativos sem reload em React mantendo atualizações imutáveis',
       'Avaliar trade-offs reais entre monólito modular e microsserviços evitando monólito distribuído',
     ],
-    updatedAt,
+    updatedAt: '2026-12-01',
     load: () => import('../content/webDjangoDepuracao'),
   },
   {
@@ -72,15 +72,16 @@ export const lessons: LessonMeta[] = [
     title: 'Mensageria assíncrona com RabbitMQ, DLQ e Idempotência',
     summary:
       'Desacople serviços com AMQP (Exchanges Direct, Fanout e Topic), proteja workers com Manual ACK, Dead Letter Queue e idempotência, e entenda Transactional Outbox.',
-    minutes: 24,
+    minutes: 38,
     groupIds: ['es262.web-mensageria-rabbitmq'],
     objectives: [
       'Decidir quando usar comunicação síncrona HTTP versus mensageria assíncrona com broker',
+      'Calcular o saldo da fila e prever a conclusão das tarefas com vários consumidores',
       'Configurar e prever roteamento de Exchanges Direct, Fanout e Topic (`*` e `#`) no RabbitMQ',
       'Evitar perda de mensagens, poison messages e duplicidade usando Manual ACK, DLQ e consumidor idempotente',
       'Aplicar o padrão Transactional Outbox para eliminar falhas de dual-write entre banco e fila',
     ],
-    updatedAt,
+    updatedAt: '2026-12-01',
     load: () => import('../content/webMensageriaRabbitmq'),
   },
   {

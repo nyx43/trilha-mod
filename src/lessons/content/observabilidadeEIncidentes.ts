@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Dia 5, dia de pagamento, e as pessoas reclamam nas redes que o app não fecha o pedido. Você tem duas opções: abrir o código e adivinhar, ou abrir um painel e ver em um minuto que só o pagamento falha, desde as 9h12, por causa de um banco sem resposta. Observabilidade é o que permite a segunda opção. Saber operar um sistema quando ele falha é o que faz alguém confiar em você para colocá-lo no ar.',
   sections: [
     {
@@ -278,6 +279,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'O orçamento vira uma regra de decisão: se ainda sobra, o time pode lançar coisas novas com mais liberdade; se acabou, a prioridade passa a ser confiabilidade.',
+        },
+        {
+          type: 'text',
+          text: 'Use a mesma unidade para todas as frações. Para um objetivo por requisições, divida sucessos pelo total elegível para obter o indicador. A tolerância pode ser expressa em requisições falhas, calculando a parcela permitida desse total. Um objetivo por tempo usa outro denominador.',
+        },
+        {
+          type: 'reveal',
+          question: 'Uma hora fora do ar sempre consome o mesmo orçamento por requisições?',
+          answer:
+            'Não. Depende do tráfego que falhou durante a hora e da janela medida. Declare o denominador antes de comparar incidentes.',
         },
         {
           type: 'python',

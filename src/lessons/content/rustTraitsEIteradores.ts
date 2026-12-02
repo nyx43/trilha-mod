@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Você quer testar a recomendação com dados em memória e reaproveitar a regra quando mudar a origem dos dados. Defina a capacidade que a regra precisa e acompanhe os tipos ao percorrer a coleção.',
   sections: [
     {
@@ -49,6 +50,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: '`iter` entrega referências aos itens. `filter` conserva os que passam pelo predicado. `map` transforma cada item que restou em seu título. `collect` consome o iterador para formar o vetor final. Aqui os títulos são referências aos dados da fonte, e a leitura evita copiar as Strings.',
+        },
+        {
+          type: 'text',
+          text: 'Na assinatura genérica, `T: FonteDeAulas` restringe `T` a tipos que oferecem a operação exigida. Em `.iter().filter(...).map(...).collect()`, a coleção permanece com o dono original: `iter` fornece referências, a função curta de `filter` decide se cada aula fica e a de `map` transforma a referência em uma fatia do título. `collect` é a etapa que pede os itens e monta o resultado.',
+        },
+        {
+          type: 'reveal',
+          question: 'Se duas aulas passam pelo limite e uma não, quantos títulos `collect` recebe?',
+          answer:
+            'Dois. A terceira foi descartada antes da transformação. A fonte permanece disponível para uma consulta com outro limite.',
         },
         {
           type: 'code',

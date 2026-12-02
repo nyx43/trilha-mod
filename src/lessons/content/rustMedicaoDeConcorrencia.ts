@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'A versão com duas rotinas de trabalho parece mais rápida. Para defender a mudança, compare com uma referência sequencial, confirme que todos os itens continuam lá e registre onde a medição pode enganar.',
   sections: [
     {
@@ -34,6 +35,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: '`thread::scope` permite emprestar a fatia a uma thread cujo término acontece dentro desse escopo. Um worker processa a primeira metade enquanto o chamador processa a segunda. Elas são reunidas na ordem original. A espera curta simula I/O. Os tempos do exemplo medem esse cenário, e os resultados de um sistema real precisam de uma carga própria.',
+        },
+        {
+          type: 'text',
+          text: '`Instant::now` marca o início de uma medição monotônica e `elapsed` dá o intervalo. Divida o mesmo lote em duas fatias com `split_at`. A thread de escopo recebe uma fatia emprestada porque o escopo impede que ela sobreviva ao empréstimo. `join` espera pelo resultado. `--release` seleciona o perfil otimizado do Cargo.',
+        },
+        {
+          type: 'reveal',
+          question: 'Trocar a versão paralela para um lote menor serviria como comparação?',
+          answer:
+            'Não. Mantenha a carga e confira a mesma saída. Caso contrário, a redução pode vir do trabalho removido em vez da concorrência.',
         },
         {
           type: 'code',

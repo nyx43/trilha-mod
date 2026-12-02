@@ -1,20 +1,48 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  hook: 'Uma lista de durações já permite prever a saída. Agora cada aula precisa ter um título, duração e estado. Você vai organizar esses dados, filtrar o catálogo e escrever testes para duas entradas que costumam revelar erros.',
+  revision: 2,
+  hook: 'Agora que você domina ownership e empréstimos (`&`), vai modelar o catálogo com `struct`, `enum` e `match`, retornar referências emprestadas em `Vec<&Aula>` e comprovar os contratos automatizados com `#[test]` e `assert_eq!`.',
   sections: [
     {
       id: 'dados-do-catalogo',
-      title: 'Modele uma aula com struct e enum',
+      title: 'Modele uma aula com struct, enum, match e vec!',
       blocks: [
         {
           type: 'text',
-          text: 'Uma `struct` reúne campos com nome e tipo. Cada valor de `Aula` guarda um texto em `String`, uma duração em `u32` e um estado. Um `enum` lista as variantes possíveis de um valor. Cada aula tem um único estado, `Pendente` ou `Estudada`. O `match` escolhe o texto associado a cada variante.',
+          text: 'Veja os 4 elementos que montam o modelo antes de olhar o programa completo:\n- **`enum Estado { Pendente, Estudada }`**: lista alternativas fixas e mutuamente exclusivas — um valor só pode ser uma das variantes.\n- **`struct Aula { titulo: String, minutos: u32, estado: Estado }`**: agrupa campos nomeados de tipos diferentes em um tipo próprio.\n- **`vec![ ... ]`**: macro (com `!`) que cria um `Vec` (vetor dinâmico na memória que pode crescer, diferente de arrays fixos).\n- **`match valor { Variante => resultado, ... }`**: parecido com `if`, mas obriga a cobrir **todas** as variantes do `enum` (ou o compilador barra antes de rodar!).\nRepare também em `for aula in &aulas`: o `&` antes de `aulas` empresta o vetor em vez de mover os itens para dentro do laço.',
+        },
+        {
+          type: 'anatomy',
+          caption: 'Anatomia da modelagem e leitura sem mover o catálogo',
+          language: 'rust',
+          parts: [
+            {
+              text: 'enum Estado { Pendente, Estudada }\nstruct Aula { titulo: String, minutos: u32, estado: Estado }\n\n',
+              label: 'Definição do `enum` e da `struct`',
+              note: 'Descreve os formatos; ainda não aloca nenhuma aula na memória.',
+            },
+            {
+              text: 'let aulas = vec![ ... ];\n',
+              label: 'Macro `vec!`',
+              note: 'Cria um `Vec<Aula>` com os dois registros iniciais.',
+            },
+            {
+              text: 'for aula in &aulas {\n    ',
+              label: 'Iteração emprestada (`&aulas`)',
+              note: 'Cada `aula` é `&Aula` (referência); sem o `&`, `aulas` seria movida e consumida pelo laço.',
+            },
+            {
+              text: 'let situacao = match aula.estado {\n        Estado::Pendente => "a estudar",\n        Estado::Estudada => "estudada",\n    };',
+              label: '`match` exaustivo sobre o `enum`',
+              note: 'Cada braço usa `=>`; se adicionarmos uma 3ª variante em `Estado`, o compilador avisa todo `match` desatualizado.',
+            },
+          ],
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'Um catálogo pequeno com dois estados',
+          caption: 'Um catálogo pequeno com enum Estado, struct Aula e match',
           code: `enum Estado {
     Pendente,
     Estudada,
@@ -112,16 +140,23 @@ fn main() {
     },
     {
       id: 'testar-contrato',
-      title: 'Prove o comportamento no limite e com lista vazia',
+      title: 'Atributo #[test], assert_eq!, assert! e .as_str()',
       blocks: [
         {
           type: 'text',
-          text: 'Um teste prepara dados, chama a função e verifica o resultado. Cole os testes abaixo depois de `main` no arquivo do filtro e execute `cargo test`. `#[test]` registra cada função como teste. `assert_eq!` compara o resultado observado com o valor esperado.',
+          text: 'Entenda cada elemento dos testes antes de adicioná-los ao fim de `src/main.rs`:\n- **`#[test]`**: um **atributo** colocado acima da função avisando ao `cargo test` para rodá-la como teste unitário (o `cargo run` ignora funções de teste!).\n- **`assert_eq!(obs, esperado)` e `assert!(condicao)`**: macros de asserção; se os dois lados divergirem ou a condição for `false`, o teste falha indicando linha e valores.\n- **Por que `resultado[0].titulo.as_str()`?**: `titulo` é `String`, enquanto `"Tipos"` é `&str`. A macro `assert_eq!` exige que ambos os lados tenham exatamente o **mesmo tipo** — `.as_str()` devolve uma visão `&str` da `String` para comparar direto com `"Tipos"`.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Previsão PRIMM antes de rodar `cargo test`: se alterarmos `<=` para `<` dentro de `selecionar` e deixarmos o limite em `20`, qual dos dois testes abaixo falha e qual continua passando?',
+          answer:
+            '`inclui_o_limite` falha porque a aula de `20` minutos deixa de entrar (`resultado.len()` cai de `1` para `0`), enquanto `aceita_catalogo_vazio` continua passando porque entrada vazia retorna vazio em ambos.',
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'Acrescente estes testes ao fim de src/main.rs',
+          caption: 'Acrescente estes testes ao fim de src/main.rs e rode cargo test',
           code: `#[test]
 fn inclui_o_limite() {
     let aulas = [

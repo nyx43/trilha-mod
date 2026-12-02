@@ -3,6 +3,7 @@ import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { BOOKING_STORAGE_KEY } from '../freelancer/progress';
 import { downloadBlob } from '../learning/downloads';
+import { studyInterfaceKey } from '../learning/useStudyInterface';
 import { getContentVersion } from '../runtime/mode';
 import {
   LOCAL_CONTRIBUTIONS_KEY,
@@ -23,6 +24,8 @@ const EXACT_BACKUP_KEYS = new Set<string>([
   'trilha-progress:v1',
   'trilha-percurso:v1',
   'trilha-lesson-plan:v1',
+  'trilha-entry-path:v1',
+  studyInterfaceKey,
   'trilha:narration:prefs:v1',
   'trilha:narration:pos:v1',
   BOOKMARKS_STORAGE_KEY,

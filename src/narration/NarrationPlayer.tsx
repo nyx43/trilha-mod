@@ -16,7 +16,8 @@ import { NarrationVoiceId } from './types';
 export function NarrationPlayer({
   sectionId,
   includeIntro = false,
-}: { sectionId?: string; includeIntro?: boolean } = {}) {
+  collapsible = false,
+}: { sectionId?: string; includeIntro?: boolean; collapsible?: boolean } = {}) {
   const narration = useNarrationOptional();
   const speedDetailsRef = useRef<HTMLDetailsElement | null>(null);
   const baseId = useId();
@@ -118,7 +119,7 @@ export function NarrationPlayer({
     }
   };
 
-  return (
+  const player = (
     <section
       className="narration-bar"
       aria-label="Controles de narração da aula"
@@ -324,6 +325,19 @@ export function NarrationPlayer({
         )}
       </div>
     </section>
+  );
+  if (!collapsible) return player;
+
+  return (
+    <details
+      className="study-disclosure lesson-listen"
+      onToggle={(event) => {
+        if (!event.currentTarget.open && narration.activeClipId) narration.stop();
+      }}
+    >
+      <summary>Modo ouvir</summary>
+      {player}
+    </details>
   );
 }
 

@@ -1,5 +1,6 @@
 // Lightweight navigation metadata; importing a title must not load every curriculum.
 export const roadmapTitles: Record<string, string> = {
+  fundamentos: 'Fundamentos',
   frontend: 'Frontend',
   react: 'React',
   backend: 'Backend',

@@ -1,18 +1,22 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ReviewCriterion } from '../components/DeliveryReview';
+import { developmentPath } from '../lessons/development';
+import DevelopmentPage from '../pages/DevelopmentPage';
 import FreelancerPage from '../pages/FreelancerPage';
-import LessonsPage from '../pages/LessonsPage';
-import { bookingScenario } from './bookingScenario';
+import CareerProblemSolvingPage from '../pages/CareerProblemSolvingPage';
+import { bookingEvolution, bookingScenario } from './bookingScenario';
+import { careerProblemSolvingPath } from './careerSkillsMap';
 import { bookingPath } from './progress';
 
 function renderScenario(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/aulas" element={<LessonsPage />} />
+        <Route path={developmentPath} element={<DevelopmentPage />} />
         <Route path={bookingPath} element={<FreelancerPage />} />
         <Route path={`${bookingPath}/:etapa`} element={<FreelancerPage />} />
+        <Route path={careerProblemSolvingPath} element={<CareerProblemSolvingPage />} />
       </Routes>
     </MemoryRouter>,
   );
@@ -47,8 +51,8 @@ describe('Simulação freelancer de reservas', () => {
   });
 
   it('desbloqueia a mudança com evidências e retoma sem perder a primeira entrega', async () => {
-    const entry = renderScenario('/aulas');
-    fireEvent.click(screen.getByRole('link', { name: 'Começar simulação' }));
+    const entry = renderScenario(developmentPath);
+    fireEvent.click(screen.getByRole('link', { name: 'Abrir simulação' }));
     expect(await screen.findByRole('heading', { name: 'Conversa com o cliente' })).toBeVisible();
     const confirm = screen.getByRole('button', { name: 'Confirmar escopo' });
     writeNote(/Combinados com o cliente/, 'Impedir horários sobrepostos na mesma sala e data.');
@@ -117,5 +121,42 @@ describe('Simulação freelancer de reservas', () => {
     expect(originalEvidence).toHaveValue(firstEvidence);
     fireEvent.click(screen.getByRole('link', { name: 'Entrega final' }));
     expect(evidenceFields(sharedCriterion).getByLabelText('Evidência')).toHaveValue(finalEvidence);
+  });
+
+  it('expõe dados fictícios operacionais, alternativas e lentes de carreira na simulação e no mapa', async () => {
+    renderScenario(bookingPath);
+    expect(await screen.findByRole('heading', { name: 'Conversa com o cliente' })).toBeVisible();
+    expect(screen.getByText(bookingEvolution.fictionalBadge)).toBeVisible();
+    expect(screen.getByText(/Atraso por preparo/)).toBeVisible();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Análise de Dados' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sênior' }));
+    expect(screen.getByText(/Foco \(Análise de Dados\):/)).toBeVisible();
+    expect(screen.getByText(/Nível Sênior/)).toBeVisible();
+
+    const optionButtons = screen.getAllByRole('button', { name: 'Avaliar esta alternativa' });
+    fireEvent.click(optionButtons[0]);
+    expect(screen.getByRole('button', { name: 'Alternativa selecionada' })).toBeVisible();
+
+    fireEvent.click(screen.getByRole('link', { name: /Ver mapa completo por carreira/ }));
+    expect(
+      await screen.findByRole('heading', {
+        name: /Como investigar problemas e justificar decisões na prática/,
+      }),
+    ).toBeVisible();
+
+    fireEvent.click(screen.getByRole('button', { name: /QA \/ Qualidade/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pleno' }));
+    expect(
+      screen.getByRole('heading', { name: 'As 5 etapas na ótica de QA / Qualidade' }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole('link', { name: /Praticar na simulação da agenda de salas/ }),
+    ).toBeVisible();
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Ver critério de resposta' })[0]);
+    expect(
+      screen.getByText(/Primeiro separe sintoma de causa nos registros recentes/),
+    ).toBeVisible();
   });
 });

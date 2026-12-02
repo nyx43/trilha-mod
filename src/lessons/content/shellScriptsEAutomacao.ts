@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Toda manhã, alguém na equipe confere se o disco não encheu, se o site responde e quantos erros apareceram no log. Feito à mão, são dez minutos por dia, e no dia corrido alguém esquece. Um script faz a mesma conferência em um segundo, toda vez do mesmo jeito, até de madrugada, e avisa quando algo está errado. É a primeira automação de quase toda pessoa que trabalha com operação.',
   sections: [
     {
@@ -15,6 +16,17 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Os comandos que você aprendeu na aula Linux e terminal podem ir para um arquivo. O programa que lê e executa esses comandos se chama **shell**, e o mais comum em servidores é o **Bash**. Um arquivo de comandos Bash costuma terminar em `.sh`.',
+        },
+        {
+          type: 'text',
+          text: 'A linha `#!/usr/bin/env bash` seleciona Bash quando o arquivo é executado diretamente. Um comando como `df -h /` consulta o espaço do sistema de arquivos da raiz e usa unidades legíveis. `systemctl` consulta serviços em um sistema com systemd; a máquina da aula pode não ter o serviço de exemplo. Execute uma linha por vez antes de agendar.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Se a conferência de disco funciona e o nome do serviço não existe, o script inteiro provou que o site está fora?',
+          answer:
+            'A consulta ao serviço falhou no ambiente testado. Identifique primeiro a unidade correta ou a ausência de systemd e depois verifique o serviço de fato.',
         },
         {
           type: 'code',

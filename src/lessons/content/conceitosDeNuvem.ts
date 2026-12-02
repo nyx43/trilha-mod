@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'O app do seu banco, o streaming que você assiste e o sistema de agendamento do posto de saúde provavelmente rodam em computadores que essas empresas nem possuem: elas alugam. Quase toda vaga de DevOps, backend ou dados pede “experiência com nuvem”. E quase toda história de conta de nuvem de milhares de reais começa com alguém que não entendia o que estava ligando. Aqui você aprende o mapa antes de abrir o console.',
   sections: [
     {
@@ -317,6 +318,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Na nuvem, quase tudo é cobrado por uso: horas de máquina ligada, gigabytes guardados, gigabytes que **saem** do provedor para a internet. Isso é ótimo para começar barato e perigoso para quem esquece coisas ligadas.',
+        },
+        {
+          type: 'text',
+          text: 'Registre como estimativa fictícia. Multiplique preço por unidade usada, depois some itens com unidades compatíveis. Uma tarifa de instância por hora depende do tempo ligado; armazenamento e transferência são lançamentos distintos. Compare duas cargas ou períodos usando os mesmos critérios.',
+        },
+        {
+          type: 'reveal',
+          question: 'Desligar uma instância zera toda a cobrança da solução?',
+          answer:
+            'O custo de execução pode parar, mas discos, snapshots ou outros recursos mantidos podem continuar gerando cobrança. Confira os itens individuais.',
         },
         {
           type: 'python',

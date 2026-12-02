@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Em muita empresa, o “número oficial” de faturamento vive numa consulta SQL de 300 linhas, salva no computador de uma pessoa, que só ela sabe rodar. Quando essa pessoa sai de férias, o relatório para. O **dbt** existe para acabar com isso: transforma consultas soltas em um projeto versionado, testado e documentado, que qualquer pessoa do time consegue rodar com um comando. Ele aparece em boa parte das vagas de engenharia e análise de dados.',
   sections: [
     {
@@ -86,6 +87,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: "Outro modelo usa esse resultado com `ref()`. Escrever `{{ ref('stg_pedidos') }}` em vez do nome da tabela faz duas coisas: o dbt troca pelo nome certo no banco (de desenvolvimento ou de produção) e anota que um modelo depende do outro. É dessas anotações que sai a ordem de execução.",
+        },
+        {
+          type: 'text',
+          text: '`source` aponta para a origem declarada no projeto. `ref` aponta para outro modelo e também declara a dependência de execução. O dbt resolve esses nomes antes de enviar SQL ao banco. Confira o SQL compilado e execute em um alvo de laboratório antes de confiar no resultado.',
+        },
+        {
+          type: 'reveal',
+          question: 'Renomear o modelo exige mudar quais referências?',
+          answer:
+            'As dependências que o chamam pelo nome antigo e os arquivos de configuração aplicáveis. Confira também se consumidores externos usam o nome físico.',
         },
         {
           type: 'codeTabs',

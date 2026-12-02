@@ -76,5 +76,7 @@
   "testes-de-backend": ["por-que-testar", "organizar-agir-verificar", "tipos-de-teste", "dubles", "design-simples", "rodar-a-suite"],
   "testes-de-interface": ["por-que-testar", "anatomia-do-teste", "primeiro-teste", "teste-como-quem-usa", "tipos-de-teste", "testes-na-ci"],
   "transformacoes-com-dbt": ["por-que-dbt", "modelo-e-ref", "camadas", "materializacoes", "testes", "rodar-e-linhagem"],
-  "typescript-tipos-que-protegem": ["bug-que-motiva", "o-que-e-typescript", "anotacoes-e-inferencia", "formato-dos-objetos", "unions-e-narrowing", "limites-dos-tipos"]
+  "typescript-tipos-que-protegem": ["bug-que-motiva", "o-que-e-typescript", "anotacoes-e-inferencia", "formato-dos-objetos", "unions-e-narrowing", "limites-dos-tipos"],
+  "web-django-arquitetura-e-depuracao": ["arquitetura-mvt-e-fullstack-real", "capture-the-bug-depuracao-django", "monolito-vs-microsservicos", "continuidade-seguranca-e-observabilidade", "pratica-progressiva"],
+  "web-mensageria-rabbitmq-e-eventos": ["sincrono-vs-assincrono-na-vida-real", "arquitetura-amqp-exchanges-queues", "confiabilidade-ack-dlq-idempotencia", "continuidade-outbox-e-cache", "pratica-progressiva"]
 }

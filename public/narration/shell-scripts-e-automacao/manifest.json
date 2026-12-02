@@ -9,14 +9,14 @@
     "santa",
     "dora"
   ],
-  "generatedAt": "2026-11-18T04:44:31.939285+00:00",
+  "generatedAt": "2026-11-30T10:56:03.265044+00:00",
   "totalDurationMs": {
-    "santa": 764033,
-    "dora": 739633
+    "santa": 805188,
+    "dora": 779713
   },
   "totalBytes": {
-    "santa": 6148784,
-    "dora": 5953904
+    "santa": 6479852,
+    "dora": 6276332
   },
   "clips": [
     {
@@ -2962,15 +2962,1556 @@
     {
       "id": "primeiro-script:2",
       "sectionId": "primeiro-script",
+      "kind": "prose",
+      "label": "Parágrafo",
+      "textHash": "93480b997b116a387904ebd87c222e8bce737dea2c9262c9b2287d37d8992d61",
+      "clipKey": "a4beb7e69837166c5abe4ed5",
+      "audio": {
+        "santa": {
+          "src": "santa/primeiro-script__2.mp3",
+          "durationMs": 23060,
+          "bytes": 185088,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "text",
+              "from": 2,
+              "to": 7,
+              "startMs": 410,
+              "endMs": 660
+            },
+            {
+              "field": "text",
+              "from": 8,
+              "to": 22,
+              "startMs": 710,
+              "endMs": 1460
+            },
+            {
+              "field": "text",
+              "from": 23,
+              "to": 27,
+              "startMs": 1535,
+              "endMs": 1835
+            },
+            {
+              "field": "text",
+              "from": 28,
+              "to": 37,
+              "startMs": 1910,
+              "endMs": 2410
+            },
+            {
+              "field": "text",
+              "from": 38,
+              "to": 42,
+              "startMs": 2460,
+              "endMs": 2860
+            },
+            {
+              "field": "text",
+              "from": 43,
+              "to": 49,
+              "startMs": 2935,
+              "endMs": 3135
+            },
+            {
+              "field": "text",
+              "from": 50,
+              "to": 51,
+              "startMs": 3160,
+              "endMs": 3185
+            },
+            {
+              "field": "text",
+              "from": 52,
+              "to": 59,
+              "startMs": 3210,
+              "endMs": 3660
+            },
+            {
+              "field": "text",
+              "from": 60,
+              "to": 61,
+              "startMs": 3710,
+              "endMs": 3735
+            },
+            {
+              "field": "text",
+              "from": 62,
+              "to": 71,
+              "startMs": 3760,
+              "endMs": 4410
+            },
+            {
+              "field": "text",
+              "from": 72,
+              "to": 83,
+              "startMs": 4460,
+              "endMs": 5435
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 87,
+              "startMs": 5940,
+              "endMs": 6015
+            },
+            {
+              "field": "text",
+              "from": 88,
+              "to": 95,
+              "startMs": 6065,
+              "endMs": 6515
+            },
+            {
+              "field": "text",
+              "from": 96,
+              "to": 100,
+              "startMs": 6565,
+              "endMs": 6765
+            },
+            {
+              "field": "text",
+              "from": 101,
+              "to": 103,
+              "startMs": 6815,
+              "endMs": 7190
+            },
+            {
+              "field": "text",
+              "from": 104,
+              "to": 106,
+              "startMs": 7240,
+              "endMs": 7440
+            },
+            {
+              "field": "text",
+              "from": 109,
+              "to": 117,
+              "startMs": 7490,
+              "endMs": 8015
+            },
+            {
+              "field": "text",
+              "from": 118,
+              "to": 119,
+              "startMs": 8040,
+              "endMs": 8065
+            },
+            {
+              "field": "text",
+              "from": 120,
+              "to": 126,
+              "startMs": 8090,
+              "endMs": 8540
+            },
+            {
+              "field": "text",
+              "from": 127,
+              "to": 129,
+              "startMs": 8565,
+              "endMs": 8640
+            },
+            {
+              "field": "text",
+              "from": 130,
+              "to": 137,
+              "startMs": 8690,
+              "endMs": 9115
+            },
+            {
+              "field": "text",
+              "from": 138,
+              "to": 140,
+              "startMs": 9140,
+              "endMs": 9215
+            },
+            {
+              "field": "text",
+              "from": 141,
+              "to": 149,
+              "startMs": 9240,
+              "endMs": 9640
+            },
+            {
+              "field": "text",
+              "from": 150,
+              "to": 152,
+              "startMs": 9665,
+              "endMs": 9765
+            },
+            {
+              "field": "text",
+              "from": 153,
+              "to": 157,
+              "startMs": 9815,
+              "endMs": 10440
+            },
+            {
+              "field": "text",
+              "from": 158,
+              "to": 159,
+              "startMs": 10540,
+              "endMs": 10590
+            },
+            {
+              "field": "text",
+              "from": 160,
+              "to": 163,
+              "startMs": 10640,
+              "endMs": 10840
+            },
+            {
+              "field": "text",
+              "from": 164,
+              "to": 172,
+              "startMs": 10865,
+              "endMs": 11390
+            },
+            {
+              "field": "text",
+              "from": 173,
+              "to": 181,
+              "startMs": 11440,
+              "endMs": 12165
+            },
+            {
+              "field": "text",
+              "from": 183,
+              "to": 192,
+              "startMs": 12720,
+              "endMs": 13245
+            },
+            {
+              "field": "text",
+              "from": 193,
+              "to": 201,
+              "startMs": 13295,
+              "endMs": 13820
+            },
+            {
+              "field": "text",
+              "from": 202,
+              "to": 210,
+              "startMs": 13870,
+              "endMs": 14420
+            },
+            {
+              "field": "text",
+              "from": 211,
+              "to": 213,
+              "startMs": 14470,
+              "endMs": 14645
+            },
+            {
+              "field": "text",
+              "from": 214,
+              "to": 216,
+              "startMs": 14670,
+              "endMs": 14745
+            },
+            {
+              "field": "text",
+              "from": 217,
+              "to": 224,
+              "startMs": 14795,
+              "endMs": 15270
+            },
+            {
+              "field": "text",
+              "from": 225,
+              "to": 228,
+              "startMs": 15320,
+              "endMs": 15470
+            },
+            {
+              "field": "text",
+              "from": 229,
+              "to": 236,
+              "startMs": 15570,
+              "endMs": 16420
+            },
+            {
+              "field": "text",
+              "from": 238,
+              "to": 239,
+              "startMs": 16570,
+              "endMs": 16620
+            },
+            {
+              "field": "text",
+              "from": 240,
+              "to": 247,
+              "startMs": 16670,
+              "endMs": 17070
+            },
+            {
+              "field": "text",
+              "from": 248,
+              "to": 250,
+              "startMs": 17095,
+              "endMs": 17195
+            },
+            {
+              "field": "text",
+              "from": 251,
+              "to": 255,
+              "startMs": 17245,
+              "endMs": 17520
+            },
+            {
+              "field": "text",
+              "from": 256,
+              "to": 260,
+              "startMs": 17570,
+              "endMs": 17820
+            },
+            {
+              "field": "text",
+              "from": 261,
+              "to": 264,
+              "startMs": 17870,
+              "endMs": 18020
+            },
+            {
+              "field": "text",
+              "from": 265,
+              "to": 268,
+              "startMs": 18070,
+              "endMs": 18195
+            },
+            {
+              "field": "text",
+              "from": 269,
+              "to": 270,
+              "startMs": 18220,
+              "endMs": 18245
+            },
+            {
+              "field": "text",
+              "from": 271,
+              "to": 278,
+              "startMs": 18295,
+              "endMs": 18795
+            },
+            {
+              "field": "text",
+              "from": 279,
+              "to": 281,
+              "startMs": 18820,
+              "endMs": 18920
+            },
+            {
+              "field": "text",
+              "from": 282,
+              "to": 289,
+              "startMs": 18945,
+              "endMs": 19545
+            },
+            {
+              "field": "text",
+              "from": 291,
+              "to": 298,
+              "startMs": 20075,
+              "endMs": 20650
+            },
+            {
+              "field": "text",
+              "from": 299,
+              "to": 302,
+              "startMs": 20675,
+              "endMs": 20825
+            },
+            {
+              "field": "text",
+              "from": 303,
+              "to": 308,
+              "startMs": 20875,
+              "endMs": 21200
+            },
+            {
+              "field": "text",
+              "from": 309,
+              "to": 312,
+              "startMs": 21250,
+              "endMs": 21400
+            },
+            {
+              "field": "text",
+              "from": 313,
+              "to": 316,
+              "startMs": 21450,
+              "endMs": 21725
+            },
+            {
+              "field": "text",
+              "from": 317,
+              "to": 322,
+              "startMs": 21775,
+              "endMs": 22075
+            },
+            {
+              "field": "text",
+              "from": 323,
+              "to": 325,
+              "startMs": 22100,
+              "endMs": 22175
+            },
+            {
+              "field": "text",
+              "from": 326,
+              "to": 333,
+              "startMs": 22200,
+              "endMs": 22875
+            }
+          ],
+          "normalizedScript": "A linha ! usr bin env bash seleciona Bash quando o arquivo é executado diretamente\nUm comando como df  h consulta o espaço do sistema de arquivos da raiz e usa unidades legíveis\nsystemctl consulta serviços em um sistema com systemd a máquina da aula pode não ter o serviço de exemplo\nExecute uma linha por vez antes de agendar"
+        },
+        "dora": {
+          "src": "dora/primeiro-script__2.mp3",
+          "durationMs": 22560,
+          "bytes": 181056,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "text",
+              "from": 2,
+              "to": 7,
+              "startMs": 410,
+              "endMs": 660
+            },
+            {
+              "field": "text",
+              "from": 8,
+              "to": 22,
+              "startMs": 710,
+              "endMs": 1485
+            },
+            {
+              "field": "text",
+              "from": 23,
+              "to": 27,
+              "startMs": 1560,
+              "endMs": 1860
+            },
+            {
+              "field": "text",
+              "from": 28,
+              "to": 37,
+              "startMs": 1910,
+              "endMs": 2410
+            },
+            {
+              "field": "text",
+              "from": 38,
+              "to": 42,
+              "startMs": 2460,
+              "endMs": 2860
+            },
+            {
+              "field": "text",
+              "from": 43,
+              "to": 49,
+              "startMs": 2935,
+              "endMs": 3135
+            },
+            {
+              "field": "text",
+              "from": 50,
+              "to": 51,
+              "startMs": 3160,
+              "endMs": 3185
+            },
+            {
+              "field": "text",
+              "from": 52,
+              "to": 59,
+              "startMs": 3210,
+              "endMs": 3635
+            },
+            {
+              "field": "text",
+              "from": 60,
+              "to": 61,
+              "startMs": 3685,
+              "endMs": 3710
+            },
+            {
+              "field": "text",
+              "from": 62,
+              "to": 71,
+              "startMs": 3735,
+              "endMs": 4310
+            },
+            {
+              "field": "text",
+              "from": 72,
+              "to": 83,
+              "startMs": 4360,
+              "endMs": 5260
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 87,
+              "startMs": 5790,
+              "endMs": 5890
+            },
+            {
+              "field": "text",
+              "from": 88,
+              "to": 95,
+              "startMs": 5940,
+              "endMs": 6365
+            },
+            {
+              "field": "text",
+              "from": 96,
+              "to": 100,
+              "startMs": 6415,
+              "endMs": 6615
+            },
+            {
+              "field": "text",
+              "from": 101,
+              "to": 103,
+              "startMs": 6665,
+              "endMs": 7040
+            },
+            {
+              "field": "text",
+              "from": 104,
+              "to": 106,
+              "startMs": 7090,
+              "endMs": 7265
+            },
+            {
+              "field": "text",
+              "from": 109,
+              "to": 117,
+              "startMs": 7315,
+              "endMs": 7790
+            },
+            {
+              "field": "text",
+              "from": 118,
+              "to": 119,
+              "startMs": 7815,
+              "endMs": 7840
+            },
+            {
+              "field": "text",
+              "from": 120,
+              "to": 126,
+              "startMs": 7865,
+              "endMs": 8290
+            },
+            {
+              "field": "text",
+              "from": 127,
+              "to": 129,
+              "startMs": 8315,
+              "endMs": 8390
+            },
+            {
+              "field": "text",
+              "from": 130,
+              "to": 137,
+              "startMs": 8440,
+              "endMs": 8840
+            },
+            {
+              "field": "text",
+              "from": 138,
+              "to": 140,
+              "startMs": 8865,
+              "endMs": 8940
+            },
+            {
+              "field": "text",
+              "from": 141,
+              "to": 149,
+              "startMs": 8965,
+              "endMs": 9365
+            },
+            {
+              "field": "text",
+              "from": 150,
+              "to": 152,
+              "startMs": 9390,
+              "endMs": 9490
+            },
+            {
+              "field": "text",
+              "from": 153,
+              "to": 157,
+              "startMs": 9540,
+              "endMs": 10215
+            },
+            {
+              "field": "text",
+              "from": 158,
+              "to": 159,
+              "startMs": 10315,
+              "endMs": 10365
+            },
+            {
+              "field": "text",
+              "from": 160,
+              "to": 163,
+              "startMs": 10415,
+              "endMs": 10590
+            },
+            {
+              "field": "text",
+              "from": 164,
+              "to": 172,
+              "startMs": 10615,
+              "endMs": 11140
+            },
+            {
+              "field": "text",
+              "from": 173,
+              "to": 181,
+              "startMs": 11190,
+              "endMs": 11915
+            },
+            {
+              "field": "text",
+              "from": 183,
+              "to": 192,
+              "startMs": 12470,
+              "endMs": 12970
+            },
+            {
+              "field": "text",
+              "from": 193,
+              "to": 201,
+              "startMs": 13020,
+              "endMs": 13520
+            },
+            {
+              "field": "text",
+              "from": 202,
+              "to": 210,
+              "startMs": 13570,
+              "endMs": 14145
+            },
+            {
+              "field": "text",
+              "from": 211,
+              "to": 213,
+              "startMs": 14195,
+              "endMs": 14370
+            },
+            {
+              "field": "text",
+              "from": 214,
+              "to": 216,
+              "startMs": 14395,
+              "endMs": 14470
+            },
+            {
+              "field": "text",
+              "from": 217,
+              "to": 224,
+              "startMs": 14520,
+              "endMs": 14945
+            },
+            {
+              "field": "text",
+              "from": 225,
+              "to": 228,
+              "startMs": 14995,
+              "endMs": 15145
+            },
+            {
+              "field": "text",
+              "from": 229,
+              "to": 236,
+              "startMs": 15195,
+              "endMs": 16070
+            },
+            {
+              "field": "text",
+              "from": 238,
+              "to": 239,
+              "startMs": 16220,
+              "endMs": 16270
+            },
+            {
+              "field": "text",
+              "from": 240,
+              "to": 247,
+              "startMs": 16320,
+              "endMs": 16695
+            },
+            {
+              "field": "text",
+              "from": 248,
+              "to": 250,
+              "startMs": 16720,
+              "endMs": 16820
+            },
+            {
+              "field": "text",
+              "from": 251,
+              "to": 255,
+              "startMs": 16870,
+              "endMs": 17145
+            },
+            {
+              "field": "text",
+              "from": 256,
+              "to": 260,
+              "startMs": 17195,
+              "endMs": 17445
+            },
+            {
+              "field": "text",
+              "from": 261,
+              "to": 264,
+              "startMs": 17495,
+              "endMs": 17645
+            },
+            {
+              "field": "text",
+              "from": 265,
+              "to": 268,
+              "startMs": 17670,
+              "endMs": 17795
+            },
+            {
+              "field": "text",
+              "from": 269,
+              "to": 270,
+              "startMs": 17820,
+              "endMs": 17845
+            },
+            {
+              "field": "text",
+              "from": 271,
+              "to": 278,
+              "startMs": 17895,
+              "endMs": 18320
+            },
+            {
+              "field": "text",
+              "from": 279,
+              "to": 281,
+              "startMs": 18345,
+              "endMs": 18420
+            },
+            {
+              "field": "text",
+              "from": 282,
+              "to": 289,
+              "startMs": 18445,
+              "endMs": 19045
+            },
+            {
+              "field": "text",
+              "from": 291,
+              "to": 298,
+              "startMs": 19575,
+              "endMs": 20150
+            },
+            {
+              "field": "text",
+              "from": 299,
+              "to": 302,
+              "startMs": 20175,
+              "endMs": 20325
+            },
+            {
+              "field": "text",
+              "from": 303,
+              "to": 308,
+              "startMs": 20375,
+              "endMs": 20700
+            },
+            {
+              "field": "text",
+              "from": 309,
+              "to": 312,
+              "startMs": 20750,
+              "endMs": 20900
+            },
+            {
+              "field": "text",
+              "from": 313,
+              "to": 316,
+              "startMs": 20950,
+              "endMs": 21225
+            },
+            {
+              "field": "text",
+              "from": 317,
+              "to": 322,
+              "startMs": 21275,
+              "endMs": 21575
+            },
+            {
+              "field": "text",
+              "from": 323,
+              "to": 325,
+              "startMs": 21600,
+              "endMs": 21675
+            },
+            {
+              "field": "text",
+              "from": 326,
+              "to": 333,
+              "startMs": 21700,
+              "endMs": 22375
+            }
+          ],
+          "normalizedScript": "A linha ! usr bin env bash seleciona Bash quando o arquivo é executado diretamente\nUm comando como df  h consulta o espaço do sistema de arquivos da raiz e usa unidades legíveis\nsystemctl consulta serviços em um sistema com systemd a máquina da aula pode não ter o serviço de exemplo\nExecute uma linha por vez antes de agendar"
+        }
+      }
+    },
+    {
+      "id": "primeiro-script:3",
+      "sectionId": "primeiro-script",
+      "kind": "reveal",
+      "label": "Pergunta para refletir (resposta oculta)",
+      "textHash": "8140375189696d0ccdd5860a21a6b989fbcac5a3d051160e329f425a621d1011",
+      "clipKey": "d943739a00dd26baff2852d5",
+      "audio": {
+        "santa": {
+          "src": "santa/primeiro-script__3.mp3",
+          "durationMs": 7545,
+          "bytes": 61056,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "question",
+              "from": 0,
+              "to": 2,
+              "startMs": 310,
+              "endMs": 385
+            },
+            {
+              "field": "question",
+              "from": 3,
+              "to": 4,
+              "startMs": 410,
+              "endMs": 435
+            },
+            {
+              "field": "question",
+              "from": 5,
+              "to": 16,
+              "startMs": 485,
+              "endMs": 1110
+            },
+            {
+              "field": "question",
+              "from": 17,
+              "to": 19,
+              "startMs": 1135,
+              "endMs": 1235
+            },
+            {
+              "field": "question",
+              "from": 20,
+              "to": 25,
+              "startMs": 1285,
+              "endMs": 1635
+            },
+            {
+              "field": "question",
+              "from": 26,
+              "to": 34,
+              "startMs": 1685,
+              "endMs": 2385
+            },
+            {
+              "field": "question",
+              "from": 35,
+              "to": 36,
+              "startMs": 2460,
+              "endMs": 2485
+            },
+            {
+              "field": "question",
+              "from": 37,
+              "to": 38,
+              "startMs": 2535,
+              "endMs": 2560
+            },
+            {
+              "field": "question",
+              "from": 39,
+              "to": 43,
+              "startMs": 2610,
+              "endMs": 2860
+            },
+            {
+              "field": "question",
+              "from": 44,
+              "to": 46,
+              "startMs": 2885,
+              "endMs": 2960
+            },
+            {
+              "field": "question",
+              "from": 47,
+              "to": 54,
+              "startMs": 3010,
+              "endMs": 3485
+            },
+            {
+              "field": "question",
+              "from": 55,
+              "to": 58,
+              "startMs": 3535,
+              "endMs": 3685
+            },
+            {
+              "field": "question",
+              "from": 59,
+              "to": 65,
+              "startMs": 3710,
+              "endMs": 4510
+            },
+            {
+              "field": "question",
+              "from": 67,
+              "to": 68,
+              "startMs": 4635,
+              "endMs": 4685
+            },
+            {
+              "field": "question",
+              "from": 69,
+              "to": 75,
+              "startMs": 4760,
+              "endMs": 5135
+            },
+            {
+              "field": "question",
+              "from": 76,
+              "to": 83,
+              "startMs": 5160,
+              "endMs": 5610
+            },
+            {
+              "field": "question",
+              "from": 84,
+              "to": 90,
+              "startMs": 5660,
+              "endMs": 6060
+            },
+            {
+              "field": "question",
+              "from": 91,
+              "to": 94,
+              "startMs": 6110,
+              "endMs": 6160
+            },
+            {
+              "field": "question",
+              "from": 95,
+              "to": 96,
+              "startMs": 6185,
+              "endMs": 6235
+            },
+            {
+              "field": "question",
+              "from": 97,
+              "to": 101,
+              "startMs": 6335,
+              "endMs": 6635
+            },
+            {
+              "field": "question",
+              "from": 102,
+              "to": 106,
+              "startMs": 6660,
+              "endMs": 6860
+            },
+            {
+              "field": "question",
+              "from": 107,
+              "to": 111,
+              "startMs": 6935,
+              "endMs": 7360
+            }
+          ],
+          "normalizedScript": "Se a conferência de disco funciona e o nome do serviço não existe o script inteiro provou que o site está fora"
+        },
+        "dora": {
+          "src": "dora/primeiro-script__3.mp3",
+          "durationMs": 7270,
+          "bytes": 58752,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "question",
+              "from": 0,
+              "to": 2,
+              "startMs": 310,
+              "endMs": 385
+            },
+            {
+              "field": "question",
+              "from": 3,
+              "to": 4,
+              "startMs": 410,
+              "endMs": 435
+            },
+            {
+              "field": "question",
+              "from": 5,
+              "to": 16,
+              "startMs": 485,
+              "endMs": 1135
+            },
+            {
+              "field": "question",
+              "from": 17,
+              "to": 19,
+              "startMs": 1160,
+              "endMs": 1235
+            },
+            {
+              "field": "question",
+              "from": 20,
+              "to": 25,
+              "startMs": 1285,
+              "endMs": 1610
+            },
+            {
+              "field": "question",
+              "from": 26,
+              "to": 34,
+              "startMs": 1660,
+              "endMs": 2335
+            },
+            {
+              "field": "question",
+              "from": 35,
+              "to": 36,
+              "startMs": 2410,
+              "endMs": 2435
+            },
+            {
+              "field": "question",
+              "from": 37,
+              "to": 38,
+              "startMs": 2485,
+              "endMs": 2510
+            },
+            {
+              "field": "question",
+              "from": 39,
+              "to": 43,
+              "startMs": 2560,
+              "endMs": 2760
+            },
+            {
+              "field": "question",
+              "from": 44,
+              "to": 46,
+              "startMs": 2785,
+              "endMs": 2860
+            },
+            {
+              "field": "question",
+              "from": 47,
+              "to": 54,
+              "startMs": 2910,
+              "endMs": 3335
+            },
+            {
+              "field": "question",
+              "from": 55,
+              "to": 58,
+              "startMs": 3360,
+              "endMs": 3510
+            },
+            {
+              "field": "question",
+              "from": 59,
+              "to": 65,
+              "startMs": 3535,
+              "endMs": 4360
+            },
+            {
+              "field": "question",
+              "from": 67,
+              "to": 68,
+              "startMs": 4485,
+              "endMs": 4535
+            },
+            {
+              "field": "question",
+              "from": 69,
+              "to": 75,
+              "startMs": 4585,
+              "endMs": 4960
+            },
+            {
+              "field": "question",
+              "from": 76,
+              "to": 83,
+              "startMs": 4985,
+              "endMs": 5410
+            },
+            {
+              "field": "question",
+              "from": 84,
+              "to": 90,
+              "startMs": 5460,
+              "endMs": 5835
+            },
+            {
+              "field": "question",
+              "from": 91,
+              "to": 94,
+              "startMs": 5885,
+              "endMs": 5935
+            },
+            {
+              "field": "question",
+              "from": 95,
+              "to": 96,
+              "startMs": 5960,
+              "endMs": 5985
+            },
+            {
+              "field": "question",
+              "from": 97,
+              "to": 101,
+              "startMs": 6060,
+              "endMs": 6360
+            },
+            {
+              "field": "question",
+              "from": 102,
+              "to": 106,
+              "startMs": 6385,
+              "endMs": 6585
+            },
+            {
+              "field": "question",
+              "from": 107,
+              "to": 111,
+              "startMs": 6660,
+              "endMs": 7085
+            }
+          ],
+          "normalizedScript": "Se a conferência de disco funciona e o nome do serviço não existe o script inteiro provou que o site está fora"
+        }
+      },
+      "pauseAfter": true
+    },
+    {
+      "id": "primeiro-script:3:answer",
+      "sectionId": "primeiro-script",
+      "kind": "revealed-answer",
+      "label": "Resposta revelada",
+      "textHash": "4c46a62dc9cb2271c2f98a6beb181684d0c242847e57032e10400a9498af74f2",
+      "clipKey": "be285b84363e9b5af500d469",
+      "audio": {
+        "santa": {
+          "src": "santa/primeiro-script__3__answer.mp3",
+          "durationMs": 10550,
+          "bytes": 85056,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "answer",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "answer",
+              "from": 2,
+              "to": 10,
+              "startMs": 410,
+              "endMs": 935
+            },
+            {
+              "field": "answer",
+              "from": 11,
+              "to": 13,
+              "startMs": 960,
+              "endMs": 1035
+            },
+            {
+              "field": "answer",
+              "from": 14,
+              "to": 21,
+              "startMs": 1085,
+              "endMs": 1585
+            },
+            {
+              "field": "answer",
+              "from": 22,
+              "to": 28,
+              "startMs": 1660,
+              "endMs": 2035
+            },
+            {
+              "field": "answer",
+              "from": 29,
+              "to": 31,
+              "startMs": 2060,
+              "endMs": 2110
+            },
+            {
+              "field": "answer",
+              "from": 32,
+              "to": 40,
+              "startMs": 2135,
+              "endMs": 2635
+            },
+            {
+              "field": "answer",
+              "from": 41,
+              "to": 48,
+              "startMs": 2685,
+              "endMs": 3335
+            },
+            {
+              "field": "answer",
+              "from": 50,
+              "to": 61,
+              "startMs": 3865,
+              "endMs": 4615
+            },
+            {
+              "field": "answer",
+              "from": 62,
+              "to": 70,
+              "startMs": 4665,
+              "endMs": 5090
+            },
+            {
+              "field": "answer",
+              "from": 71,
+              "to": 72,
+              "startMs": 5115,
+              "endMs": 5140
+            },
+            {
+              "field": "answer",
+              "from": 73,
+              "to": 80,
+              "startMs": 5165,
+              "endMs": 5640
+            },
+            {
+              "field": "answer",
+              "from": 81,
+              "to": 88,
+              "startMs": 5690,
+              "endMs": 6440
+            },
+            {
+              "field": "answer",
+              "from": 89,
+              "to": 91,
+              "startMs": 6540,
+              "endMs": 6615
+            },
+            {
+              "field": "answer",
+              "from": 92,
+              "to": 93,
+              "startMs": 6640,
+              "endMs": 6665
+            },
+            {
+              "field": "answer",
+              "from": 94,
+              "to": 102,
+              "startMs": 6690,
+              "endMs": 7215
+            },
+            {
+              "field": "answer",
+              "from": 103,
+              "to": 105,
+              "startMs": 7240,
+              "endMs": 7365
+            },
+            {
+              "field": "answer",
+              "from": 106,
+              "to": 113,
+              "startMs": 7440,
+              "endMs": 7990
+            },
+            {
+              "field": "answer",
+              "from": 114,
+              "to": 115,
+              "startMs": 8040,
+              "endMs": 8065
+            },
+            {
+              "field": "answer",
+              "from": 116,
+              "to": 122,
+              "startMs": 8115,
+              "endMs": 8590
+            },
+            {
+              "field": "answer",
+              "from": 123,
+              "to": 132,
+              "startMs": 8640,
+              "endMs": 9140
+            },
+            {
+              "field": "answer",
+              "from": 133,
+              "to": 134,
+              "startMs": 9165,
+              "endMs": 9190
+            },
+            {
+              "field": "answer",
+              "from": 135,
+              "to": 142,
+              "startMs": 9240,
+              "endMs": 9690
+            },
+            {
+              "field": "answer",
+              "from": 143,
+              "to": 145,
+              "startMs": 9715,
+              "endMs": 9865
+            },
+            {
+              "field": "answer",
+              "from": 146,
+              "to": 150,
+              "startMs": 9940,
+              "endMs": 10365
+            }
+          ],
+          "normalizedScript": "A consulta ao serviço falhou no ambiente testado\nIdentifique primeiro a unidade correta ou a ausência de systemd e depois verifique o serviço de fato"
+        },
+        "dora": {
+          "src": "dora/primeiro-script__3__answer.mp3",
+          "durationMs": 10250,
+          "bytes": 82752,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "answer",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "answer",
+              "from": 2,
+              "to": 10,
+              "startMs": 410,
+              "endMs": 935
+            },
+            {
+              "field": "answer",
+              "from": 11,
+              "to": 13,
+              "startMs": 960,
+              "endMs": 1010
+            },
+            {
+              "field": "answer",
+              "from": 14,
+              "to": 21,
+              "startMs": 1060,
+              "endMs": 1585
+            },
+            {
+              "field": "answer",
+              "from": 22,
+              "to": 28,
+              "startMs": 1660,
+              "endMs": 2035
+            },
+            {
+              "field": "answer",
+              "from": 29,
+              "to": 31,
+              "startMs": 2060,
+              "endMs": 2110
+            },
+            {
+              "field": "answer",
+              "from": 32,
+              "to": 40,
+              "startMs": 2135,
+              "endMs": 2535
+            },
+            {
+              "field": "answer",
+              "from": 41,
+              "to": 48,
+              "startMs": 2585,
+              "endMs": 3210
+            },
+            {
+              "field": "answer",
+              "from": 50,
+              "to": 61,
+              "startMs": 3740,
+              "endMs": 4490
+            },
+            {
+              "field": "answer",
+              "from": 62,
+              "to": 70,
+              "startMs": 4540,
+              "endMs": 4965
+            },
+            {
+              "field": "answer",
+              "from": 71,
+              "to": 72,
+              "startMs": 4990,
+              "endMs": 5015
+            },
+            {
+              "field": "answer",
+              "from": 73,
+              "to": 80,
+              "startMs": 5040,
+              "endMs": 5490
+            },
+            {
+              "field": "answer",
+              "from": 81,
+              "to": 88,
+              "startMs": 5540,
+              "endMs": 6365
+            },
+            {
+              "field": "answer",
+              "from": 89,
+              "to": 91,
+              "startMs": 6465,
+              "endMs": 6565
+            },
+            {
+              "field": "answer",
+              "from": 92,
+              "to": 93,
+              "startMs": 6590,
+              "endMs": 6615
+            },
+            {
+              "field": "answer",
+              "from": 94,
+              "to": 102,
+              "startMs": 6640,
+              "endMs": 7140
+            },
+            {
+              "field": "answer",
+              "from": 103,
+              "to": 105,
+              "startMs": 7165,
+              "endMs": 7265
+            },
+            {
+              "field": "answer",
+              "from": 106,
+              "to": 113,
+              "startMs": 7340,
+              "endMs": 7865
+            },
+            {
+              "field": "answer",
+              "from": 114,
+              "to": 115,
+              "startMs": 7915,
+              "endMs": 7940
+            },
+            {
+              "field": "answer",
+              "from": 116,
+              "to": 122,
+              "startMs": 7990,
+              "endMs": 8365
+            },
+            {
+              "field": "answer",
+              "from": 123,
+              "to": 132,
+              "startMs": 8415,
+              "endMs": 8915
+            },
+            {
+              "field": "answer",
+              "from": 133,
+              "to": 134,
+              "startMs": 8940,
+              "endMs": 8965
+            },
+            {
+              "field": "answer",
+              "from": 135,
+              "to": 142,
+              "startMs": 9015,
+              "endMs": 9390
+            },
+            {
+              "field": "answer",
+              "from": 143,
+              "to": 145,
+              "startMs": 9415,
+              "endMs": 9540
+            },
+            {
+              "field": "answer",
+              "from": 146,
+              "to": 150,
+              "startMs": 9615,
+              "endMs": 10065
+            }
+          ],
+          "normalizedScript": "A consulta ao serviço falhou no ambiente testado\nIdentifique primeiro a unidade correta ou a ausência de systemd e depois verifique o serviço de fato"
+        }
+      }
+    },
+    {
+      "id": "primeiro-script:4",
+      "sectionId": "primeiro-script",
       "kind": "code-caption",
       "label": "Legenda de código",
       "textHash": "e135baf196260bfb1d715da884afc4f7da77999d4c7bb15b073779c76e6bb6f1",
       "clipKey": "0a746e3d28829ed73dd73afe",
       "audio": {
         "santa": {
-          "src": "santa/primeiro-script__2.mp3",
+          "src": "santa/primeiro-script__4.mp3",
           "durationMs": 4770,
-          "bytes": 38828,
+          "bytes": 38784,
           "sampleRate": 24000,
           "words": [
             {
@@ -3047,9 +4588,9 @@
           "normalizedScript": "O arquivo bom-dia sh a conferência da manhã em seis linhas"
         },
         "dora": {
-          "src": "dora/primeiro-script__2.mp3",
+          "src": "dora/primeiro-script__4.mp3",
           "durationMs": 4620,
-          "bytes": 37676,
+          "bytes": 37632,
           "sampleRate": 24000,
           "words": [
             {
@@ -3128,7 +4669,7 @@
       }
     },
     {
-      "id": "primeiro-script:3",
+      "id": "primeiro-script:5",
       "sectionId": "primeiro-script",
       "kind": "terminal",
       "label": "Terminal: Rodando o primeiro script",
@@ -3136,9 +4677,9 @@
       "clipKey": "060b09e362537f644102858e",
       "audio": {
         "santa": {
-          "src": "santa/primeiro-script__3.mp3",
+          "src": "santa/primeiro-script__5.mp3",
           "durationMs": 8360,
-          "bytes": 67628,
+          "bytes": 67584,
           "sampleRate": 24000,
           "words": [
             {
@@ -3257,9 +4798,9 @@
           "normalizedScript": "Rodando o primeiro script\nO arquivo bom-dia sh já está na pasta scripts\nTorne o executável e rode"
         },
         "dora": {
-          "src": "dora/primeiro-script__3.mp3",
+          "src": "dora/primeiro-script__5.mp3",
           "durationMs": 8310,
-          "bytes": 67244,
+          "bytes": 67200,
           "sampleRate": 24000,
           "words": [
             {
@@ -3381,7 +4922,7 @@
       "pauseAfter": true
     },
     {
-      "id": "primeiro-script:4",
+      "id": "primeiro-script:6",
       "sectionId": "primeiro-script",
       "kind": "quiz",
       "label": "Atividade: múltipla escolha",
@@ -3389,9 +4930,9 @@
       "clipKey": "18de9ba36a925195b6ba58db",
       "audio": {
         "santa": {
-          "src": "santa/primeiro-script__4.mp3",
+          "src": "santa/primeiro-script__6.mp3",
           "durationMs": 17750,
-          "bytes": 142700,
+          "bytes": 142656,
           "sampleRate": 24000,
           "words": [
             {
@@ -3713,9 +5254,9 @@
           "normalizedScript": "Qual é a maior vantagem de transformar a conferência da manhã num script\nEla passa a ser feita sempre do mesmo jeito por qualquer pessoa ou por um agendador\nOs comandos ficam mais poderosos dentro de um script\nScripts não precisam de permissão para rodar"
         },
         "dora": {
-          "src": "dora/primeiro-script__4.mp3",
+          "src": "dora/primeiro-script__6.mp3",
           "durationMs": 17225,
-          "bytes": 138476,
+          "bytes": 138432,
           "sampleRate": 24000,
           "words": [
             {

@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Uma leitura pode ficar esperando muito mais do que a pessoa aceita. Você vai colocar um prazo na operação, observar quais estados o código precisa preservar e distinguir cancelar uma espera de encerrar uma tarefa criada no runtime.',
   sections: [
     {
@@ -33,6 +34,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Em um projeto novo, instale Tokio com `cargo add tokio@1 --features macros,rt,time`. O exemplo combina duas esperas com `join!` no mesmo runtime. `pending` representa uma operação que nunca fica pronta e deixa o teste de prazo previsível. `timeout` devolve `Err` ao expirar e descarta o future que estava aguardando.',
+        },
+        {
+          type: 'text',
+          text: '`#[tokio::main]` fornece o runtime usado pelo exemplo. `timeout(prazo, future).await` espera a conclusão ou devolve um erro de prazo. `pending::<()>()` constrói um future de resultado unitário que não termina sozinho. `join!` mantém as duas esperas progredindo na mesma tarefa. O timeout dessa espera não cancela automaticamente uma tarefa independente criada com `spawn`.',
+        },
+        {
+          type: 'reveal',
+          question: 'Qual espera termina com erro e por quê?',
+          answer:
+            'A que envolve `pending`. A outra produz um valor antes de o prazo acabar. O resultado de cada ramo depende do próprio future.',
         },
         {
           type: 'code',

@@ -6,15 +6,17 @@ export const lessons: LessonMeta[] = [
   {
     id: 'rust-do-zero',
     title: 'Rust do zero com Cargo',
-    summary: 'Crie o primeiro programa, use variáveis e interprete um erro de tipo no compilador.',
-    minutes: 14,
+    summary:
+      'Entenda cada palavra e símbolo de um programa Rust antes de codar, execute com Cargo e interprete diagnósticos reais do compilador.',
+    minutes: 20,
     groupIds: ['rust.cargo'],
     objectives: [
-      'Criar um projeto e localizar Cargo.toml e src/main.rs',
-      'Imprimir texto e valores com println!',
-      'Ler a causa de um erro de tipo e confirmar a correção com Cargo',
+      'Explicar o papel do rustc, Cargo, Cargo.toml e src/main.rs antes de executar comandos',
+      'Decompor fn, main(), (), {}, let, =, : u32, ; e println! com {variavel} distinguindo macro de função',
+      'Prever saída e erros comuns (E0308, E0423 e falta de ;) antes de rodar cargo check',
+      'Alternar entre cargo check, cargo run e cargo test conforme a tarefa',
     ],
-    updatedAt,
+    updatedAt: '2026-11-29',
     load: () => import('../content/rustDoZero'),
   },
   {

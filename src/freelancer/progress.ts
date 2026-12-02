@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { parseReview, Review } from '../components/DeliveryReview';
-import { bookingScenario } from './bookingScenario';
+import { bookingEvolution, bookingScenario } from './bookingScenario';
+import type { CareerLensId, SeniorityId } from './careerSkillsMap';
+import { careerProfiles, seniorityLabels } from './careerSkillsMap';
 
 export const bookingPath = '/aulas/freelancer/reservas';
 
@@ -24,6 +26,11 @@ interface BookingDraft {
   impact: string;
   message: string;
   revised: Review;
+  careerLens?: CareerLensId;
+  seniorityLevel?: SeniorityId;
+  chosenOption?: string;
+  pilotDecision?: string;
+  pilotNotes?: string;
 }
 
 export const BOOKING_STORAGE_KEY = 'trilha-freelancer:v1:reservas';
@@ -39,6 +46,11 @@ const empty: BookingDraft = {
   impact: '',
   message: '',
   revised: {},
+  careerLens: 'dev',
+  seniorityLevel: 'junior',
+  chosenOption: '',
+  pilotDecision: '',
+  pilotNotes: '',
 };
 
 function readStoredDraft() {
@@ -58,6 +70,15 @@ function parseDraft(raw: string | null | undefined): BookingDraft {
       : empty.asked;
     const note = (value: unknown) =>
       typeof value === 'string' ? value.slice(0, maxNoteLength) : '';
+    const careerLens = careerProfiles.find(({ id }) => id === saved.careerLens)?.id ?? 'dev';
+    const seniorityLevel =
+      typeof saved.seniorityLevel === 'string' && saved.seniorityLevel in seniorityLabels
+        ? (saved.seniorityLevel as SeniorityId)
+        : 'junior';
+    const chosenOption =
+      bookingEvolution.options.find(({ id }) => id === saved.chosenOption)?.id ?? '';
+    const pilotDecision =
+      bookingEvolution.postPilot.decisions.find(({ id }) => id === saved.pilotDecision)?.id ?? '';
     return {
       schemaVersion: 1,
       current: bookingSteps.find(({ id }) => id === saved.current)?.id ?? empty.current,
@@ -71,6 +92,11 @@ function parseDraft(raw: string | null | undefined): BookingDraft {
       impact: note(saved.impact),
       message: note(saved.message),
       revised: parseReview(saved.revised, bookingScenario.criteria.revised),
+      careerLens,
+      seniorityLevel,
+      chosenOption,
+      pilotDecision,
+      pilotNotes: note(saved.pilotNotes),
     };
   } catch {
     return empty;
@@ -111,7 +137,12 @@ export function useBookingDraft() {
       const { raw, draft } = refresh();
       // An older tab can remain on a page whose delivery has already been registered.
       if (editingStep !== undefined && editingStep !== draft.completed) return false;
-      if (editingStep === undefined && change.current === draft.current) return true;
+      if (
+        editingStep === undefined &&
+        Object.keys(change).length === 1 &&
+        change.current === draft.current
+      )
+        return true;
 
       const next = { ...draft, ...change };
       if (change.asked) next.asked = [...new Set([...draft.asked, ...change.asked])];

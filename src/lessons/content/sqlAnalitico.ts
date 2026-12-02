@@ -70,6 +70,7 @@ const linha = (n, v) => result.rows.find((r) => String(r[col(n)]) === v);
 const perto = (a, b) => a !== null && a !== undefined && Math.abs(Number(a) - b) < 0.01;`;
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Saber `SELECT`, `WHERE` e `GROUP BY` já responde muita coisa. Mas as perguntas que chegam no trabalho são de outro tipo: qual cliente mais gastou em cada cidade, quanto o faturamento cresceu de um mês para o outro, quantas pessoas desistiram entre o carrinho e o pagamento. Nesta aula você aprende as ferramentas que transformam SQL em análise de verdade, e o cuidado que evita o erro mais caro da área: somar a mesma coisa duas vezes.',
   sections: [
     {
@@ -396,6 +397,17 @@ ORDER BY mes;`,
             ],
             ['`LAG(x)`', 'Valor da linha anterior na janela', '`NULL`, 100, 100'],
           ],
+        },
+        {
+          type: 'text',
+          text: '`OVER` define a janela que uma função observa sem agrupar as linhas da saída. `PARTITION BY` reinicia o cálculo por grupo; `ORDER BY` define a ordem dentro dele. Dê um desempate estável ao `ROW_NUMBER` quando precisar selecionar uma linha específica. Para filtrar a posição, calcule-a em uma consulta interna.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Com dois registros no mesmo instante, como tornar reproduzível qual fica como mais recente?',
+          answer:
+            'Ordene também por uma chave estável que represente seu critério de desempate. Teste uma duplicata de instante e confira a linha escolhida.',
         },
         {
           type: 'sql',

@@ -1,6 +1,6 @@
 import type { LessonMeta } from '../types';
 
-const updatedAt = '2026-11-24';
+const updatedAt = '2026-11-30';
 
 export const lessons: LessonMeta[] = [
   {

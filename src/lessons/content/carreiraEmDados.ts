@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Cada Pix que você faz, cada consulta marcada no posto de saúde e cada corrida de aplicativo vira uma linha em algum banco de dados. Sozinhas, essas linhas não dizem nada. Alguém precisa juntá-las, limpá-las e entregá-las a quem decide: o gestor do SUS que precisa saber onde faltam vacinas, a loja que quer saber o que vende mais. Esse alguém é a pessoa que trabalha com engenharia de dados, e esta aula mostra como é esse trabalho e por onde começar.',
   sections: [
     {
@@ -123,6 +124,17 @@ export const content: LessonContent = {
               tone: 'ok',
             },
           ],
+        },
+        {
+          type: 'text',
+          text: 'Trace uma venda do registro até o painel: a origem grava o pedido; a ingestão copia o evento; a transformação define campos e regras; o painel agrega. Anote um identificador que você consiga seguir nas etapas.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Se o total no painel parece baixo, que verificação vem antes de recomendar uma decisão?',
+          answer:
+            'Compare um período e um conjunto de registros entre origem e painel, com o mesmo horário e regra de inclusão. A diferença pode ser de escopo ou atualização.',
         },
         {
           type: 'order',

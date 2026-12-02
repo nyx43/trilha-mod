@@ -9,14 +9,14 @@
     "santa",
     "dora"
   ],
-  "generatedAt": "2026-11-25T02:32:56.058841+00:00",
+  "generatedAt": "2026-11-29T19:00:43.141987+00:00",
   "totalDurationMs": {
-    "santa": 191605,
-    "dora": 185130
+    "santa": 318415,
+    "dora": 308940
   },
   "totalBytes": {
-    "santa": 1551168,
-    "dora": 1498752
+    "santa": 2567616,
+    "dora": 2491392
   },
   "clips": [
     {
@@ -304,432 +304,642 @@
       "sectionId": "hook",
       "kind": "hook",
       "label": "Abertura da aula",
-      "textHash": "4c812c03a90a602b2cc2a0b96643e6bf0d433bc67b73dfdddf1d5207cef9e48b",
-      "clipKey": "0ed3d74200b597c3e59cbfc7",
+      "textHash": "13962cec11d8ed5052b169f6288b3ea01fdf107780fef46acd61c540b93a8ba4",
+      "clipKey": "4d41242eae4509e55b608862",
       "audio": {
         "santa": {
           "src": "santa/hook.mp3",
-          "durationMs": 14555,
-          "bytes": 117120,
+          "durationMs": 19810,
+          "bytes": 159168,
           "sampleRate": 24000,
           "words": [
             {
               "field": "text",
               "from": 0,
-              "to": 3,
-              "startMs": 285,
-              "endMs": 460
+              "to": 4,
+              "startMs": 310,
+              "endMs": 660
             },
             {
               "field": "text",
-              "from": 4,
-              "to": 9,
-              "startMs": 535,
-              "endMs": 935
-            },
-            {
-              "field": "text",
-              "from": 10,
-              "to": 14,
-              "startMs": 985,
-              "endMs": 1235
-            },
-            {
-              "field": "text",
-              "from": 15,
-              "to": 21,
-              "startMs": 1285,
-              "endMs": 1635
-            },
-            {
-              "field": "text",
-              "from": 22,
-              "to": 27,
-              "startMs": 1685,
-              "endMs": 2310
-            },
-            {
-              "field": "text",
-              "from": 28,
-              "to": 29,
-              "startMs": 2385,
-              "endMs": 2410
-            },
-            {
-              "field": "text",
-              "from": 30,
-              "to": 31,
-              "startMs": 2435,
-              "endMs": 2460
-            },
-            {
-              "field": "text",
-              "from": 32,
-              "to": 39,
-              "startMs": 2485,
-              "endMs": 2910
-            },
-            {
-              "field": "text",
-              "from": 40,
-              "to": 48,
-              "startMs": 2935,
-              "endMs": 3535
-            },
-            {
-              "field": "text",
-              "from": 49,
-              "to": 53,
-              "startMs": 3610,
-              "endMs": 3885
-            },
-            {
-              "field": "text",
-              "from": 54,
-              "to": 57,
-              "startMs": 3935,
-              "endMs": 4060
-            },
-            {
-              "field": "text",
-              "from": 58,
-              "to": 66,
-              "startMs": 4085,
-              "endMs": 4735
-            },
-            {
-              "field": "text",
-              "from": 68,
-              "to": 73,
-              "startMs": 5290,
-              "endMs": 5640
-            },
-            {
-              "field": "text",
-              "from": 74,
-              "to": 78,
-              "startMs": 5690,
-              "endMs": 5890
-            },
-            {
-              "field": "text",
-              "from": 79,
-              "to": 88,
-              "startMs": 5940,
-              "endMs": 6615
-            },
-            {
-              "field": "text",
-              "from": 89,
-              "to": 94,
-              "startMs": 6690,
-              "endMs": 7015
-            },
-            {
-              "field": "text",
-              "from": 95,
-              "to": 104,
-              "startMs": 7065,
-              "endMs": 7690
-            },
-            {
-              "field": "text",
-              "from": 105,
-              "to": 115,
-              "startMs": 7740,
-              "endMs": 8715
-            },
-            {
-              "field": "text",
-              "from": 117,
-              "to": 121,
-              "startMs": 9270,
-              "endMs": 9495
-            },
-            {
-              "field": "text",
-              "from": 122,
-              "to": 125,
-              "startMs": 9520,
-              "endMs": 9670
-            },
-            {
-              "field": "text",
-              "from": 126,
-              "to": 140,
-              "startMs": 9720,
-              "endMs": 10620
-            },
-            {
-              "field": "text",
-              "from": 141,
-              "to": 144,
-              "startMs": 10670,
-              "endMs": 10820
-            },
-            {
-              "field": "text",
-              "from": 145,
-              "to": 150,
-              "startMs": 10870,
-              "endMs": 11245
-            },
-            {
-              "field": "text",
-              "from": 151,
-              "to": 152,
-              "startMs": 11270,
-              "endMs": 11295
-            },
-            {
-              "field": "text",
-              "from": 153,
-              "to": 161,
-              "startMs": 11320,
-              "endMs": 12120
-            },
-            {
-              "field": "text",
-              "from": 162,
-              "to": 166,
-              "startMs": 12195,
-              "endMs": 12420
-            },
-            {
-              "field": "text",
-              "from": 167,
-              "to": 177,
-              "startMs": 12445,
-              "endMs": 13120
-            },
-            {
-              "field": "text",
-              "from": 178,
-              "to": 182,
-              "startMs": 13195,
-              "endMs": 13445
-            },
-            {
-              "field": "text",
-              "from": 183,
-              "to": 191,
-              "startMs": 13495,
-              "endMs": 14370
-            }
-          ],
-          "normalizedScript": "Uma busca pode voltar vazia e a duração digitada pode ser inválida\nEssas duas situações pedem respostas diferentes\nVocê vai representá las nos tipos e escolher onde apresentar cada mensagem"
-        },
-        "dora": {
-          "src": "dora/hook.mp3",
-          "durationMs": 14030,
-          "bytes": 112896,
-          "sampleRate": 24000,
-          "words": [
-            {
-              "field": "text",
-              "from": 0,
-              "to": 3,
-              "startMs": 285,
-              "endMs": 460
-            },
-            {
-              "field": "text",
-              "from": 4,
-              "to": 9,
-              "startMs": 510,
+              "from": 5,
+              "to": 8,
+              "startMs": 710,
               "endMs": 860
             },
             {
               "field": "text",
-              "from": 10,
-              "to": 14,
+              "from": 9,
+              "to": 12,
               "startMs": 910,
               "endMs": 1160
             },
             {
               "field": "text",
-              "from": 15,
-              "to": 21,
+              "from": 13,
+              "to": 17,
               "startMs": 1210,
-              "endMs": 1560
+              "endMs": 1410
+            },
+            {
+              "field": "text",
+              "from": 18,
+              "to": 21,
+              "startMs": 1460,
+              "endMs": 1735
             },
             {
               "field": "text",
               "from": 22,
-              "to": 27,
-              "startMs": 1610,
-              "endMs": 2235
-            },
-            {
-              "field": "text",
-              "from": 28,
-              "to": 29,
-              "startMs": 2310,
+              "to": 30,
+              "startMs": 1785,
               "endMs": 2335
             },
             {
               "field": "text",
-              "from": 30,
-              "to": 31,
+              "from": 31,
+              "to": 41,
               "startMs": 2360,
-              "endMs": 2385
+              "endMs": 3210
             },
             {
               "field": "text",
-              "from": 32,
-              "to": 39,
-              "startMs": 2410,
-              "endMs": 2810
+              "from": 43,
+              "to": 49,
+              "startMs": 3740,
+              "endMs": 3940
             },
             {
               "field": "text",
-              "from": 40,
-              "to": 48,
-              "startMs": 2835,
-              "endMs": 3385
+              "from": 50,
+              "to": 52,
+              "startMs": 3965,
+              "endMs": 4040
             },
             {
               "field": "text",
-              "from": 49,
-              "to": 53,
-              "startMs": 3460,
-              "endMs": 3710
-            },
-            {
-              "field": "text",
-              "from": 54,
+              "from": 53,
               "to": 57,
-              "startMs": 3760,
-              "endMs": 3885
+              "startMs": 4065,
+              "endMs": 4365
             },
             {
               "field": "text",
               "from": 58,
-              "to": 66,
-              "startMs": 3910,
-              "endMs": 4535
+              "to": 62,
+              "startMs": 4415,
+              "endMs": 4690
             },
             {
               "field": "text",
-              "from": 68,
-              "to": 73,
-              "startMs": 5090,
-              "endMs": 5440
+              "from": 63,
+              "to": 69,
+              "startMs": 4740,
+              "endMs": 5090
             },
             {
               "field": "text",
-              "from": 74,
-              "to": 78,
-              "startMs": 5490,
-              "endMs": 5690
+              "from": 71,
+              "to": 80,
+              "startMs": 5115,
+              "endMs": 5965
             },
             {
               "field": "text",
-              "from": 79,
+              "from": 82,
+              "to": 84,
+              "startMs": 6065,
+              "endMs": 6140
+            },
+            {
+              "field": "text",
+              "from": 85,
               "to": 88,
-              "startMs": 5740,
-              "endMs": 6415
+              "startMs": 6165,
+              "endMs": 6265
             },
             {
               "field": "text",
               "from": 89,
-              "to": 94,
-              "startMs": 6490,
-              "endMs": 6815
+              "to": 97,
+              "startMs": 6290,
+              "endMs": 6865
             },
             {
               "field": "text",
-              "from": 95,
-              "to": 104,
-              "startMs": 6840,
-              "endMs": 7390
+              "from": 98,
+              "to": 102,
+              "startMs": 6915,
+              "endMs": 7190
             },
             {
               "field": "text",
-              "from": 105,
-              "to": 115,
-              "startMs": 7415,
-              "endMs": 8315
+              "from": 103,
+              "to": 109,
+              "startMs": 7240,
+              "endMs": 7540
             },
             {
               "field": "text",
-              "from": 117,
-              "to": 121,
-              "startMs": 8870,
-              "endMs": 9120
+              "from": 111,
+              "to": 119,
+              "startMs": 7590,
+              "endMs": 8490
             },
             {
               "field": "text",
-              "from": 122,
-              "to": 125,
-              "startMs": 9145,
-              "endMs": 9270
+              "from": 121,
+              "to": 123,
+              "startMs": 8715,
+              "endMs": 8765
             },
             {
               "field": "text",
               "from": 126,
-              "to": 140,
-              "startMs": 9320,
-              "endMs": 10295
+              "to": 127,
+              "startMs": 8840,
+              "endMs": 8890
             },
             {
               "field": "text",
-              "from": 141,
-              "to": 144,
-              "startMs": 10345,
-              "endMs": 10495
+              "from": 128,
+              "to": 138,
+              "startMs": 8940,
+              "endMs": 9515
             },
             {
               "field": "text",
-              "from": 145,
+              "from": 139,
+              "to": 145,
+              "startMs": 9540,
+              "endMs": 9940
+            },
+            {
+              "field": "text",
+              "from": 146,
               "to": 150,
-              "startMs": 10545,
-              "endMs": 10920
+              "startMs": 9990,
+              "endMs": 10215
             },
             {
               "field": "text",
               "from": 151,
               "to": 152,
-              "startMs": 10945,
-              "endMs": 10970
+              "startMs": 10240,
+              "endMs": 10265
             },
             {
               "field": "text",
               "from": 153,
-              "to": 161,
-              "startMs": 10995,
-              "endMs": 11770
+              "to": 159,
+              "startMs": 10290,
+              "endMs": 10665
             },
             {
               "field": "text",
-              "from": 162,
-              "to": 166,
-              "startMs": 11845,
-              "endMs": 12045
+              "from": 160,
+              "to": 162,
+              "startMs": 10715,
+              "endMs": 10790
             },
             {
               "field": "text",
-              "from": 167,
-              "to": 177,
-              "startMs": 12070,
+              "from": 163,
+              "to": 167,
+              "startMs": 10840,
+              "endMs": 11115
+            },
+            {
+              "field": "text",
+              "from": 168,
+              "to": 173,
+              "startMs": 11165,
+              "endMs": 11765
+            },
+            {
+              "field": "text",
+              "from": 175,
+              "to": 180,
+              "startMs": 12295,
+              "endMs": 12620
+            },
+            {
+              "field": "text",
+              "from": 181,
+              "to": 183,
+              "startMs": 12645,
               "endMs": 12745
             },
             {
               "field": "text",
-              "from": 178,
-              "to": 182,
-              "startMs": 12820,
-              "endMs": 13045
+              "from": 184,
+              "to": 187,
+              "startMs": 12795,
+              "endMs": 12970
             },
             {
               "field": "text",
-              "from": 183,
-              "to": 191,
-              "startMs": 13070,
-              "endMs": 13870
+              "from": 188,
+              "to": 195,
+              "startMs": 13020,
+              "endMs": 13520
+            },
+            {
+              "field": "text",
+              "from": 196,
+              "to": 199,
+              "startMs": 13570,
+              "endMs": 13695
+            },
+            {
+              "field": "text",
+              "from": 200,
+              "to": 209,
+              "startMs": 13745,
+              "endMs": 14295
+            },
+            {
+              "field": "text",
+              "from": 211,
+              "to": 218,
+              "startMs": 14320,
+              "endMs": 15295
+            },
+            {
+              "field": "text",
+              "from": 226,
+              "to": 234,
+              "startMs": 15395,
+              "endMs": 15970
+            },
+            {
+              "field": "text",
+              "from": 235,
+              "to": 238,
+              "startMs": 15995,
+              "endMs": 16720
+            },
+            {
+              "field": "text",
+              "from": 239,
+              "to": 240,
+              "startMs": 16770,
+              "endMs": 16845
+            },
+            {
+              "field": "text",
+              "from": 244,
+              "to": 248,
+              "startMs": 17375,
+              "endMs": 17625
+            },
+            {
+              "field": "text",
+              "from": 249,
+              "to": 252,
+              "startMs": 17650,
+              "endMs": 17825
+            },
+            {
+              "field": "text",
+              "from": 253,
+              "to": 262,
+              "startMs": 17875,
+              "endMs": 18525
+            },
+            {
+              "field": "text",
+              "from": 263,
+              "to": 267,
+              "startMs": 18600,
+              "endMs": 18875
+            },
+            {
+              "field": "text",
+              "from": 268,
+              "to": 275,
+              "startMs": 18975,
+              "endMs": 19625
             }
           ],
-          "normalizedScript": "Uma busca pode voltar vazia e a duração digitada pode ser inválida\nEssas duas situações pedem respostas diferentes\nVocê vai representá las nos tipos e escolher onde apresentar cada mensagem"
+          "normalizedScript": "Rust não tem null nem exceções invisíveis\nQuando um dado pode faltar Option<T> ou uma operação pode falhar Result<T e > o compilador obriga você a tratar os dois casos\nAntes de ler códigos com turbofish <u32> &'static str e\nvocê vai desmontar cada símbolo"
+        },
+        "dora": {
+          "src": "dora/hook.mp3",
+          "durationMs": 19435,
+          "bytes": 156096,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 4,
+              "startMs": 310,
+              "endMs": 635
+            },
+            {
+              "field": "text",
+              "from": 5,
+              "to": 8,
+              "startMs": 685,
+              "endMs": 835
+            },
+            {
+              "field": "text",
+              "from": 9,
+              "to": 12,
+              "startMs": 885,
+              "endMs": 1135
+            },
+            {
+              "field": "text",
+              "from": 13,
+              "to": 17,
+              "startMs": 1185,
+              "endMs": 1385
+            },
+            {
+              "field": "text",
+              "from": 18,
+              "to": 21,
+              "startMs": 1435,
+              "endMs": 1710
+            },
+            {
+              "field": "text",
+              "from": 22,
+              "to": 30,
+              "startMs": 1760,
+              "endMs": 2285
+            },
+            {
+              "field": "text",
+              "from": 31,
+              "to": 41,
+              "startMs": 2310,
+              "endMs": 3110
+            },
+            {
+              "field": "text",
+              "from": 43,
+              "to": 49,
+              "startMs": 3640,
+              "endMs": 3840
+            },
+            {
+              "field": "text",
+              "from": 50,
+              "to": 52,
+              "startMs": 3865,
+              "endMs": 3940
+            },
+            {
+              "field": "text",
+              "from": 53,
+              "to": 57,
+              "startMs": 3965,
+              "endMs": 4240
+            },
+            {
+              "field": "text",
+              "from": 58,
+              "to": 62,
+              "startMs": 4290,
+              "endMs": 4540
+            },
+            {
+              "field": "text",
+              "from": 63,
+              "to": 69,
+              "startMs": 4590,
+              "endMs": 4915
+            },
+            {
+              "field": "text",
+              "from": 71,
+              "to": 80,
+              "startMs": 4940,
+              "endMs": 5840
+            },
+            {
+              "field": "text",
+              "from": 82,
+              "to": 84,
+              "startMs": 5965,
+              "endMs": 6040
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 88,
+              "startMs": 6065,
+              "endMs": 6165
+            },
+            {
+              "field": "text",
+              "from": 89,
+              "to": 97,
+              "startMs": 6190,
+              "endMs": 6765
+            },
+            {
+              "field": "text",
+              "from": 98,
+              "to": 102,
+              "startMs": 6815,
+              "endMs": 7065
+            },
+            {
+              "field": "text",
+              "from": 103,
+              "to": 109,
+              "startMs": 7115,
+              "endMs": 7415
+            },
+            {
+              "field": "text",
+              "from": 111,
+              "to": 119,
+              "startMs": 7465,
+              "endMs": 8390
+            },
+            {
+              "field": "text",
+              "from": 121,
+              "to": 123,
+              "startMs": 8690,
+              "endMs": 8740
+            },
+            {
+              "field": "text",
+              "from": 126,
+              "to": 127,
+              "startMs": 8815,
+              "endMs": 8840
+            },
+            {
+              "field": "text",
+              "from": 128,
+              "to": 138,
+              "startMs": 8890,
+              "endMs": 9465
+            },
+            {
+              "field": "text",
+              "from": 139,
+              "to": 145,
+              "startMs": 9490,
+              "endMs": 9840
+            },
+            {
+              "field": "text",
+              "from": 146,
+              "to": 150,
+              "startMs": 9890,
+              "endMs": 10115
+            },
+            {
+              "field": "text",
+              "from": 151,
+              "to": 152,
+              "startMs": 10140,
+              "endMs": 10165
+            },
+            {
+              "field": "text",
+              "from": 153,
+              "to": 159,
+              "startMs": 10190,
+              "endMs": 10540
+            },
+            {
+              "field": "text",
+              "from": 160,
+              "to": 162,
+              "startMs": 10565,
+              "endMs": 10640
+            },
+            {
+              "field": "text",
+              "from": 163,
+              "to": 167,
+              "startMs": 10690,
+              "endMs": 10915
+            },
+            {
+              "field": "text",
+              "from": 168,
+              "to": 173,
+              "startMs": 10965,
+              "endMs": 11540
+            },
+            {
+              "field": "text",
+              "from": 175,
+              "to": 180,
+              "startMs": 12095,
+              "endMs": 12420
+            },
+            {
+              "field": "text",
+              "from": 181,
+              "to": 183,
+              "startMs": 12445,
+              "endMs": 12520
+            },
+            {
+              "field": "text",
+              "from": 184,
+              "to": 187,
+              "startMs": 12570,
+              "endMs": 12745
+            },
+            {
+              "field": "text",
+              "from": 188,
+              "to": 195,
+              "startMs": 12795,
+              "endMs": 13270
+            },
+            {
+              "field": "text",
+              "from": 196,
+              "to": 199,
+              "startMs": 13320,
+              "endMs": 13445
+            },
+            {
+              "field": "text",
+              "from": 200,
+              "to": 209,
+              "startMs": 13495,
+              "endMs": 14020
+            },
+            {
+              "field": "text",
+              "from": 211,
+              "to": 218,
+              "startMs": 14045,
+              "endMs": 14970
+            },
+            {
+              "field": "text",
+              "from": 226,
+              "to": 234,
+              "startMs": 15070,
+              "endMs": 15620
+            },
+            {
+              "field": "text",
+              "from": 235,
+              "to": 238,
+              "startMs": 15645,
+              "endMs": 16345
+            },
+            {
+              "field": "text",
+              "from": 239,
+              "to": 240,
+              "startMs": 16420,
+              "endMs": 16520
+            },
+            {
+              "field": "text",
+              "from": 244,
+              "to": 248,
+              "startMs": 17050,
+              "endMs": 17350
+            },
+            {
+              "field": "text",
+              "from": 249,
+              "to": 252,
+              "startMs": 17400,
+              "endMs": 17575
+            },
+            {
+              "field": "text",
+              "from": 253,
+              "to": 262,
+              "startMs": 17625,
+              "endMs": 18275
+            },
+            {
+              "field": "text",
+              "from": 263,
+              "to": 267,
+              "startMs": 18350,
+              "endMs": 18600
+            },
+            {
+              "field": "text",
+              "from": 268,
+              "to": 275,
+              "startMs": 18675,
+              "endMs": 19250
+            }
+          ],
+          "normalizedScript": "Rust não tem null nem exceções invisíveis\nQuando um dado pode faltar Option<T> ou uma operação pode falhar Result<T e > o compilador obriga você a tratar os dois casos\nAntes de ler códigos com turbofish <u32> &'static str e\nvocê vai desmontar cada símbolo"
         }
       }
     },
@@ -737,65 +947,79 @@
       "id": "ausencia-com-option:heading",
       "sectionId": "ausencia-com-option",
       "kind": "section-heading",
-      "label": "Seção: Represente a ausência de um valor",
-      "textHash": "8fa4086a6bfaf40c010f4846397b00252e8466b9991421c369a003475c38fb1c",
-      "clipKey": "fb71f30622d393072f8006bb",
+      "label": "Seção: Represente a ausência de um valor com Option<T>",
+      "textHash": "67a23c9831206ac159ba250d085b1a7c1a7840efe787b4cb32e82e10da52ab5d",
+      "clipKey": "57bf7fb4ff3fbd82e72927db",
       "audio": {
         "santa": {
           "src": "santa/ausencia-com-option__heading.mp3",
-          "durationMs": 2645,
-          "bytes": 21888,
+          "durationMs": 3345,
+          "bytes": 27456,
           "sampleRate": 24000,
           "words": [
             {
               "field": "title",
               "from": 0,
               "to": 10,
-              "startMs": 310,
-              "endMs": 985
+              "startMs": 285,
+              "endMs": 885
             },
             {
               "field": "title",
               "from": 11,
               "to": 12,
-              "startMs": 1035,
-              "endMs": 1060
+              "startMs": 910,
+              "endMs": 935
             },
             {
               "field": "title",
               "from": 13,
               "to": 21,
-              "startMs": 1085,
+              "startMs": 960,
+              "endMs": 1510
+            },
+            {
+              "field": "title",
+              "from": 22,
+              "to": 24,
+              "startMs": 1535,
+              "endMs": 1610
+            },
+            {
+              "field": "title",
+              "from": 25,
+              "to": 27,
+              "startMs": 1635,
               "endMs": 1710
             },
             {
               "field": "title",
-              "from": 22,
-              "to": 24,
-              "startMs": 1735,
-              "endMs": 1835
-            },
-            {
-              "field": "title",
-              "from": 25,
-              "to": 27,
-              "startMs": 1860,
-              "endMs": 1935
-            },
-            {
-              "field": "title",
               "from": 28,
               "to": 33,
-              "startMs": 1985,
-              "endMs": 2510
+              "startMs": 1735,
+              "endMs": 2110
+            },
+            {
+              "field": "title",
+              "from": 34,
+              "to": 37,
+              "startMs": 2160,
+              "endMs": 2285
+            },
+            {
+              "field": "title",
+              "from": 38,
+              "to": 47,
+              "startMs": 2310,
+              "endMs": 3185
             }
           ],
-          "normalizedScript": "Represente a ausência de um valor"
+          "normalizedScript": "Represente a ausência de um valor com Option<T>"
         },
         "dora": {
           "src": "dora/ausencia-com-option__heading.mp3",
-          "durationMs": 2545,
-          "bytes": 21120,
+          "durationMs": 3245,
+          "bytes": 26688,
           "sampleRate": 24000,
           "words": [
             {
@@ -803,45 +1027,59 @@
               "from": 0,
               "to": 10,
               "startMs": 310,
-              "endMs": 1010
+              "endMs": 910
             },
             {
               "field": "title",
               "from": 11,
               "to": 12,
-              "startMs": 1060,
-              "endMs": 1085
+              "startMs": 935,
+              "endMs": 960
             },
             {
               "field": "title",
               "from": 13,
               "to": 21,
-              "startMs": 1110,
-              "endMs": 1660
+              "startMs": 985,
+              "endMs": 1510
             },
             {
               "field": "title",
               "from": 22,
               "to": 24,
-              "startMs": 1685,
-              "endMs": 1760
+              "startMs": 1535,
+              "endMs": 1610
             },
             {
               "field": "title",
               "from": 25,
               "to": 27,
-              "startMs": 1785,
-              "endMs": 1860
+              "startMs": 1635,
+              "endMs": 1710
             },
             {
               "field": "title",
               "from": 28,
               "to": 33,
-              "startMs": 1885,
-              "endMs": 2410
+              "startMs": 1735,
+              "endMs": 2060
+            },
+            {
+              "field": "title",
+              "from": 34,
+              "to": 37,
+              "startMs": 2110,
+              "endMs": 2235
+            },
+            {
+              "field": "title",
+              "from": 38,
+              "to": 47,
+              "startMs": 2260,
+              "endMs": 3060
             }
           ],
-          "normalizedScript": "Represente a ausência de um valor"
+          "normalizedScript": "Represente a ausência de um valor com Option<T>"
         }
       }
     },
@@ -850,633 +1088,1810 @@
       "sectionId": "ausencia-com-option",
       "kind": "prose",
       "label": "Parágrafo",
-      "textHash": "d742627cff8ae274bcb92c8759ca9387998a175df74a62fae5b3c171eff304e7",
-      "clipKey": "281c8ab4c1f1881d92f20acd",
+      "textHash": "df20e37375089ff3f4599eeddc6d2905d2c617a7f05cd1d4eacc45ee16704176",
+      "clipKey": "46e64c76ca8cffa26294e59f",
       "audio": {
         "santa": {
           "src": "santa/ausencia-com-option__0.mp3",
-          "durationMs": 14505,
-          "bytes": 116736,
+          "durationMs": 30135,
+          "bytes": 241728,
           "sampleRate": 24000,
           "words": [
             {
               "field": "text",
               "from": 0,
-              "to": 9,
+              "to": 2,
               "startMs": 285,
-              "endMs": 960
+              "endMs": 460
+            },
+            {
+              "field": "text",
+              "from": 3,
+              "to": 9,
+              "startMs": 510,
+              "endMs": 835
             },
             {
               "field": "text",
               "from": 10,
-              "to": 13,
-              "startMs": 1010,
-              "endMs": 1185
+              "to": 20,
+              "startMs": 885,
+              "endMs": 1760
             },
             {
               "field": "text",
-              "from": 14,
-              "to": 18,
-              "startMs": 1210,
-              "endMs": 1485
+              "from": 22,
+              "to": 29,
+              "startMs": 1860,
+              "endMs": 2310
             },
             {
               "field": "text",
-              "from": 19,
-              "to": 24,
-              "startMs": 1535,
-              "endMs": 2035
+              "from": 30,
+              "to": 32,
+              "startMs": 2335,
+              "endMs": 2410
             },
             {
               "field": "text",
-              "from": 26,
-              "to": 36,
-              "startMs": 2160,
+              "from": 33,
+              "to": 37,
+              "startMs": 2460,
               "endMs": 2785
             },
             {
               "field": "text",
               "from": 38,
-              "to": 39,
-              "startMs": 2835,
-              "endMs": 2885
-            },
-            {
-              "field": "text",
-              "from": 40,
-              "to": 44,
-              "startMs": 2935,
-              "endMs": 3360
+              "to": 45,
+              "startMs": 2810,
+              "endMs": 3285
             },
             {
               "field": "text",
               "from": 46,
-              "to": 48,
-              "startMs": 3915,
-              "endMs": 3990
-            },
-            {
-              "field": "text",
-              "from": 49,
               "to": 53,
-              "startMs": 4040,
-              "endMs": 4340
+              "startMs": 3335,
+              "endMs": 3760
             },
             {
               "field": "text",
               "from": 54,
-              "to": 59,
-              "startMs": 4415,
-              "endMs": 4690
+              "to": 68,
+              "startMs": 3810,
+              "endMs": 4760
             },
             {
               "field": "text",
-              "from": 60,
-              "to": 64,
-              "startMs": 4715,
-              "endMs": 4915
-            },
-            {
-              "field": "text",
-              "from": 65,
+              "from": 69,
               "to": 70,
-              "startMs": 4965,
-              "endMs": 5740
+              "startMs": 4835,
+              "endMs": 4885
             },
             {
               "field": "text",
-              "from": 72,
-              "to": 76,
-              "startMs": 5840,
-              "endMs": 6065
+              "from": 71,
+              "to": 75,
+              "startMs": 4935,
+              "endMs": 5185
             },
             {
               "field": "text",
-              "from": 77,
+              "from": 76,
               "to": 83,
-              "startMs": 6115,
-              "endMs": 6490
+              "startMs": 5235,
+              "endMs": 5560
             },
             {
               "field": "text",
               "from": 84,
-              "to": 87,
-              "startMs": 6515,
-              "endMs": 6640
+              "to": 88,
+              "startMs": 5610,
+              "endMs": 5910
             },
             {
               "field": "text",
-              "from": 88,
+              "from": 89,
+              "to": 94,
+              "startMs": 5985,
+              "endMs": 6510
+            },
+            {
+              "field": "text",
+              "from": 96,
               "to": 98,
-              "startMs": 6690,
-              "endMs": 7290
+              "startMs": 7040,
+              "endMs": 7190
             },
             {
               "field": "text",
               "from": 99,
-              "to": 101,
-              "startMs": 7315,
-              "endMs": 7365
+              "to": 103,
+              "startMs": 7240,
+              "endMs": 7590
             },
             {
               "field": "text",
-              "from": 102,
-              "to": 110,
-              "startMs": 7415,
-              "endMs": 7865
+              "from": 105,
+              "to": 114,
+              "startMs": 7640,
+              "endMs": 8240
             },
             {
               "field": "text",
-              "from": 111,
+              "from": 115,
               "to": 116,
-              "startMs": 7915,
-              "endMs": 8340
+              "startMs": 8290,
+              "endMs": 8315
             },
             {
               "field": "text",
-              "from": 118,
-              "to": 120,
-              "startMs": 8415,
-              "endMs": 8490
+              "from": 117,
+              "to": 119,
+              "startMs": 8340,
+              "endMs": 8415
             },
             {
               "field": "text",
-              "from": 121,
+              "from": 120,
+              "to": 124,
+              "startMs": 8440,
+              "endMs": 8690
+            },
+            {
+              "field": "text",
+              "from": 125,
               "to": 128,
-              "startMs": 8515,
-              "endMs": 9215
+              "startMs": 8740,
+              "endMs": 8815
             },
             {
               "field": "text",
-              "from": 130,
-              "to": 133,
-              "startMs": 9770,
-              "endMs": 10020
+              "from": 129,
+              "to": 135,
+              "startMs": 8840,
+              "endMs": 9190
             },
             {
               "field": "text",
-              "from": 134,
-              "to": 139,
-              "startMs": 10070,
-              "endMs": 10370
+              "from": 136,
+              "to": 140,
+              "startMs": 9240,
+              "endMs": 9440
             },
             {
               "field": "text",
-              "from": 140,
-              "to": 144,
-              "startMs": 10420,
-              "endMs": 10545
-            },
-            {
-              "field": "text",
-              "from": 145,
+              "from": 141,
               "to": 150,
-              "startMs": 10570,
-              "endMs": 10920
+              "startMs": 9490,
+              "endMs": 10315
             },
             {
               "field": "text",
-              "from": 151,
-              "to": 154,
-              "startMs": 10970,
-              "endMs": 11095
+              "from": 154,
+              "to": 164,
+              "startMs": 10440,
+              "endMs": 11190
             },
             {
               "field": "text",
-              "from": 155,
-              "to": 157,
-              "startMs": 11145,
-              "endMs": 11245
+              "from": 167,
+              "to": 176,
+              "startMs": 11265,
+              "endMs": 11890
             },
             {
               "field": "text",
-              "from": 158,
-              "to": 162,
-              "startMs": 11295,
-              "endMs": 11570
+              "from": 177,
+              "to": 179,
+              "startMs": 11940,
+              "endMs": 12015
             },
             {
               "field": "text",
-              "from": 163,
-              "to": 177,
-              "startMs": 11620,
-              "endMs": 12720
+              "from": 180,
+              "to": 186,
+              "startMs": 12040,
+              "endMs": 12415
             },
             {
               "field": "text",
-              "from": 179,
-              "to": 188,
-              "startMs": 12795,
-              "endMs": 13345
+              "from": 187,
+              "to": 189,
+              "startMs": 12440,
+              "endMs": 12515
             },
             {
               "field": "text",
-              "from": 189,
-              "to": 190,
-              "startMs": 13370,
-              "endMs": 13395
+              "from": 190,
+              "to": 194,
+              "startMs": 12540,
+              "endMs": 12765
             },
             {
               "field": "text",
-              "from": 191,
-              "to": 196,
-              "startMs": 13445,
-              "endMs": 13720
+              "from": 195,
+              "to": 197,
+              "startMs": 12790,
+              "endMs": 12865
             },
             {
               "field": "text",
-              "from": 197,
+              "from": 198,
               "to": 202,
-              "startMs": 13770,
-              "endMs": 14320
+              "startMs": 12915,
+              "endMs": 13240
+            },
+            {
+              "field": "text",
+              "from": 203,
+              "to": 204,
+              "startMs": 13290,
+              "endMs": 13365
+            },
+            {
+              "field": "text",
+              "from": 205,
+              "to": 208,
+              "startMs": 13390,
+              "endMs": 13540
+            },
+            {
+              "field": "text",
+              "from": 209,
+              "to": 215,
+              "startMs": 13590,
+              "endMs": 14090
+            },
+            {
+              "field": "text",
+              "from": 219,
+              "to": 223,
+              "startMs": 14190,
+              "endMs": 14615
+            },
+            {
+              "field": "text",
+              "from": 225,
+              "to": 229,
+              "startMs": 14715,
+              "endMs": 14940
+            },
+            {
+              "field": "text",
+              "from": 230,
+              "to": 237,
+              "startMs": 14965,
+              "endMs": 15490
+            },
+            {
+              "field": "text",
+              "from": 239,
+              "to": 241,
+              "startMs": 15515,
+              "endMs": 15865
+            },
+            {
+              "field": "text",
+              "from": 244,
+              "to": 252,
+              "startMs": 16445,
+              "endMs": 16895
+            },
+            {
+              "field": "text",
+              "from": 253,
+              "to": 257,
+              "startMs": 16945,
+              "endMs": 17320
+            },
+            {
+              "field": "text",
+              "from": 258,
+              "to": 260,
+              "startMs": 17370,
+              "endMs": 17445
+            },
+            {
+              "field": "text",
+              "from": 261,
+              "to": 264,
+              "startMs": 17470,
+              "endMs": 17620
+            },
+            {
+              "field": "text",
+              "from": 265,
+              "to": 270,
+              "startMs": 17670,
+              "endMs": 18120
+            },
+            {
+              "field": "text",
+              "from": 271,
+              "to": 276,
+              "startMs": 18170,
+              "endMs": 18770
+            },
+            {
+              "field": "text",
+              "from": 279,
+              "to": 286,
+              "startMs": 19325,
+              "endMs": 19700
+            },
+            {
+              "field": "text",
+              "from": 287,
+              "to": 294,
+              "startMs": 19750,
+              "endMs": 20150
+            },
+            {
+              "field": "text",
+              "from": 295,
+              "to": 299,
+              "startMs": 20175,
+              "endMs": 20375
+            },
+            {
+              "field": "text",
+              "from": 300,
+              "to": 307,
+              "startMs": 20475,
+              "endMs": 20850
+            },
+            {
+              "field": "text",
+              "from": 309,
+              "to": 317,
+              "startMs": 20900,
+              "endMs": 21375
+            },
+            {
+              "field": "text",
+              "from": 318,
+              "to": 330,
+              "startMs": 21400,
+              "endMs": 23275
+            },
+            {
+              "field": "text",
+              "from": 332,
+              "to": 333,
+              "startMs": 23400,
+              "endMs": 23450
+            },
+            {
+              "field": "text",
+              "from": 334,
+              "to": 344,
+              "startMs": 23500,
+              "endMs": 24075
+            },
+            {
+              "field": "text",
+              "from": 345,
+              "to": 348,
+              "startMs": 24125,
+              "endMs": 24275
+            },
+            {
+              "field": "text",
+              "from": 349,
+              "to": 354,
+              "startMs": 24325,
+              "endMs": 24650
+            },
+            {
+              "field": "text",
+              "from": 355,
+              "to": 359,
+              "startMs": 24675,
+              "endMs": 24925
+            },
+            {
+              "field": "text",
+              "from": 360,
+              "to": 365,
+              "startMs": 24975,
+              "endMs": 25300
+            },
+            {
+              "field": "text",
+              "from": 366,
+              "to": 369,
+              "startMs": 25350,
+              "endMs": 25575
+            },
+            {
+              "field": "text",
+              "from": 370,
+              "to": 378,
+              "startMs": 25600,
+              "endMs": 26050
+            },
+            {
+              "field": "text",
+              "from": 379,
+              "to": 385,
+              "startMs": 26100,
+              "endMs": 26550
+            },
+            {
+              "field": "text",
+              "from": 386,
+              "to": 389,
+              "startMs": 26600,
+              "endMs": 26750
+            },
+            {
+              "field": "text",
+              "from": 390,
+              "to": 396,
+              "startMs": 26800,
+              "endMs": 27150
+            },
+            {
+              "field": "text",
+              "from": 397,
+              "to": 400,
+              "startMs": 27200,
+              "endMs": 27350
+            },
+            {
+              "field": "text",
+              "from": 401,
+              "to": 406,
+              "startMs": 27400,
+              "endMs": 27800
+            },
+            {
+              "field": "text",
+              "from": 408,
+              "to": 410,
+              "startMs": 27875,
+              "endMs": 27950
+            },
+            {
+              "field": "text",
+              "from": 411,
+              "to": 413,
+              "startMs": 27975,
+              "endMs": 28150
+            },
+            {
+              "field": "text",
+              "from": 414,
+              "to": 417,
+              "startMs": 28200,
+              "endMs": 28600
+            },
+            {
+              "field": "text",
+              "from": 419,
+              "to": 427,
+              "startMs": 28675,
+              "endMs": 29075
+            },
+            {
+              "field": "text",
+              "from": 428,
+              "to": 429,
+              "startMs": 29100,
+              "endMs": 29125
+            },
+            {
+              "field": "text",
+              "from": 430,
+              "to": 434,
+              "startMs": 29175,
+              "endMs": 29500
+            },
+            {
+              "field": "text",
+              "from": 435,
+              "to": 439,
+              "startMs": 29550,
+              "endMs": 29950
             }
           ],
-          "normalizedScript": "Option<T> tem dois casos Some(valor e None\nAo usar first numa fatia você recebe uma referência ao primeiro valor se existir\nUse match para lidar com as duas possibilidades inclusive a lista vazia"
+          "normalizedScript": "Em outras linguagens acessar um item ausente retorna null undefined e pode quebrar mais tarde\nEm Rust Option<T> é um enum com apenas duas variantes Some(valor encontrou ou existe um dado do tipo T ali dentro None está ausente ex\nprimeira aula de uma fatia vazia\nMétodos seguros como first( retornam Option<&u32> o compilador não deixa você somar nem imprimir direto sem passar por match ou if let cobrindo o caso None"
         },
         "dora": {
           "src": "dora/ausencia-com-option__0.mp3",
-          "durationMs": 13955,
-          "bytes": 112320,
+          "durationMs": 29285,
+          "bytes": 235008,
           "sampleRate": 24000,
           "words": [
             {
               "field": "text",
               "from": 0,
-              "to": 9,
+              "to": 2,
               "startMs": 285,
-              "endMs": 910
+              "endMs": 460
+            },
+            {
+              "field": "text",
+              "from": 3,
+              "to": 9,
+              "startMs": 510,
+              "endMs": 835
             },
             {
               "field": "text",
               "from": 10,
-              "to": 13,
-              "startMs": 960,
-              "endMs": 1135
+              "to": 20,
+              "startMs": 860,
+              "endMs": 1785
             },
             {
               "field": "text",
-              "from": 14,
-              "to": 18,
-              "startMs": 1160,
-              "endMs": 1385
+              "from": 22,
+              "to": 29,
+              "startMs": 1885,
+              "endMs": 2335
             },
             {
               "field": "text",
-              "from": 19,
-              "to": 24,
-              "startMs": 1435,
-              "endMs": 1910
+              "from": 30,
+              "to": 32,
+              "startMs": 2360,
+              "endMs": 2435
             },
             {
               "field": "text",
-              "from": 26,
-              "to": 36,
-              "startMs": 2035,
-              "endMs": 2610
+              "from": 33,
+              "to": 37,
+              "startMs": 2485,
+              "endMs": 2785
             },
             {
               "field": "text",
               "from": 38,
-              "to": 39,
-              "startMs": 2660,
-              "endMs": 2685
-            },
-            {
-              "field": "text",
-              "from": 40,
-              "to": 44,
-              "startMs": 2735,
-              "endMs": 3160
+              "to": 45,
+              "startMs": 2810,
+              "endMs": 3260
             },
             {
               "field": "text",
               "from": 46,
-              "to": 48,
-              "startMs": 3715,
-              "endMs": 3790
-            },
-            {
-              "field": "text",
-              "from": 49,
               "to": 53,
-              "startMs": 3840,
-              "endMs": 4140
+              "startMs": 3310,
+              "endMs": 3735
             },
             {
               "field": "text",
               "from": 54,
-              "to": 59,
-              "startMs": 4215,
-              "endMs": 4490
+              "to": 68,
+              "startMs": 3785,
+              "endMs": 4635
             },
             {
               "field": "text",
-              "from": 60,
-              "to": 64,
-              "startMs": 4515,
-              "endMs": 4715
-            },
-            {
-              "field": "text",
-              "from": 65,
+              "from": 69,
               "to": 70,
-              "startMs": 4765,
-              "endMs": 5515
+              "startMs": 4710,
+              "endMs": 4760
             },
             {
               "field": "text",
-              "from": 72,
-              "to": 76,
-              "startMs": 5640,
-              "endMs": 5865
+              "from": 71,
+              "to": 75,
+              "startMs": 4810,
+              "endMs": 5035
             },
             {
               "field": "text",
-              "from": 77,
+              "from": 76,
               "to": 83,
-              "startMs": 5915,
-              "endMs": 6265
+              "startMs": 5085,
+              "endMs": 5385
             },
             {
               "field": "text",
               "from": 84,
-              "to": 87,
-              "startMs": 6290,
-              "endMs": 6415
+              "to": 88,
+              "startMs": 5435,
+              "endMs": 5660
             },
             {
               "field": "text",
-              "from": 88,
+              "from": 89,
+              "to": 94,
+              "startMs": 5710,
+              "endMs": 6185
+            },
+            {
+              "field": "text",
+              "from": 96,
               "to": 98,
-              "startMs": 6465,
-              "endMs": 7065
+              "startMs": 6715,
+              "endMs": 6890
             },
             {
               "field": "text",
               "from": 99,
-              "to": 101,
-              "startMs": 7090,
-              "endMs": 7140
+              "to": 103,
+              "startMs": 6940,
+              "endMs": 7290
             },
             {
               "field": "text",
-              "from": 102,
-              "to": 110,
-              "startMs": 7190,
-              "endMs": 7565
+              "from": 105,
+              "to": 114,
+              "startMs": 7340,
+              "endMs": 7940
             },
             {
               "field": "text",
-              "from": 111,
+              "from": 115,
               "to": 116,
-              "startMs": 7615,
-              "endMs": 8015
+              "startMs": 7965,
+              "endMs": 7990
             },
             {
               "field": "text",
-              "from": 118,
-              "to": 120,
-              "startMs": 8090,
-              "endMs": 8140
+              "from": 117,
+              "to": 119,
+              "startMs": 8015,
+              "endMs": 8090
             },
             {
               "field": "text",
-              "from": 121,
+              "from": 120,
+              "to": 124,
+              "startMs": 8115,
+              "endMs": 8340
+            },
+            {
+              "field": "text",
+              "from": 125,
               "to": 128,
-              "startMs": 8165,
-              "endMs": 8865
+              "startMs": 8365,
+              "endMs": 8440
             },
             {
               "field": "text",
-              "from": 130,
-              "to": 133,
-              "startMs": 9420,
-              "endMs": 9670
+              "from": 129,
+              "to": 135,
+              "startMs": 8465,
+              "endMs": 8815
             },
             {
               "field": "text",
-              "from": 134,
-              "to": 139,
-              "startMs": 9720,
-              "endMs": 10045
+              "from": 136,
+              "to": 140,
+              "startMs": 8865,
+              "endMs": 9040
             },
             {
               "field": "text",
-              "from": 140,
-              "to": 144,
-              "startMs": 10095,
-              "endMs": 10220
-            },
-            {
-              "field": "text",
-              "from": 145,
+              "from": 141,
               "to": 150,
-              "startMs": 10245,
-              "endMs": 10595
+              "startMs": 9065,
+              "endMs": 9965
             },
             {
               "field": "text",
-              "from": 151,
-              "to": 154,
-              "startMs": 10645,
-              "endMs": 10770
+              "from": 154,
+              "to": 164,
+              "startMs": 10090,
+              "endMs": 10790
             },
             {
               "field": "text",
-              "from": 155,
-              "to": 157,
-              "startMs": 10820,
-              "endMs": 10920
+              "from": 167,
+              "to": 176,
+              "startMs": 10890,
+              "endMs": 11440
             },
             {
               "field": "text",
-              "from": 158,
-              "to": 162,
-              "startMs": 10970,
-              "endMs": 11195
+              "from": 177,
+              "to": 179,
+              "startMs": 11490,
+              "endMs": 11565
             },
             {
               "field": "text",
-              "from": 163,
-              "to": 177,
-              "startMs": 11245,
-              "endMs": 12295
+              "from": 180,
+              "to": 186,
+              "startMs": 11590,
+              "endMs": 11940
             },
             {
               "field": "text",
-              "from": 179,
-              "to": 188,
-              "startMs": 12370,
-              "endMs": 12870
+              "from": 187,
+              "to": 189,
+              "startMs": 11965,
+              "endMs": 12040
             },
             {
               "field": "text",
-              "from": 189,
-              "to": 190,
-              "startMs": 12895,
-              "endMs": 12920
+              "from": 190,
+              "to": 194,
+              "startMs": 12065,
+              "endMs": 12290
             },
             {
               "field": "text",
-              "from": 191,
-              "to": 196,
-              "startMs": 12945,
-              "endMs": 13195
+              "from": 195,
+              "to": 197,
+              "startMs": 12315,
+              "endMs": 12390
             },
             {
               "field": "text",
-              "from": 197,
+              "from": 198,
               "to": 202,
-              "startMs": 13220,
-              "endMs": 13770
+              "startMs": 12440,
+              "endMs": 12715
+            },
+            {
+              "field": "text",
+              "from": 203,
+              "to": 204,
+              "startMs": 12740,
+              "endMs": 12815
+            },
+            {
+              "field": "text",
+              "from": 205,
+              "to": 208,
+              "startMs": 12840,
+              "endMs": 12965
+            },
+            {
+              "field": "text",
+              "from": 209,
+              "to": 215,
+              "startMs": 13015,
+              "endMs": 13590
+            },
+            {
+              "field": "text",
+              "from": 219,
+              "to": 223,
+              "startMs": 13740,
+              "endMs": 14140
+            },
+            {
+              "field": "text",
+              "from": 225,
+              "to": 229,
+              "startMs": 14240,
+              "endMs": 14415
+            },
+            {
+              "field": "text",
+              "from": 230,
+              "to": 237,
+              "startMs": 14440,
+              "endMs": 14865
+            },
+            {
+              "field": "text",
+              "from": 239,
+              "to": 241,
+              "startMs": 14890,
+              "endMs": 15215
+            },
+            {
+              "field": "text",
+              "from": 244,
+              "to": 252,
+              "startMs": 15795,
+              "endMs": 16270
+            },
+            {
+              "field": "text",
+              "from": 253,
+              "to": 257,
+              "startMs": 16320,
+              "endMs": 16720
+            },
+            {
+              "field": "text",
+              "from": 258,
+              "to": 260,
+              "startMs": 16770,
+              "endMs": 16845
+            },
+            {
+              "field": "text",
+              "from": 261,
+              "to": 264,
+              "startMs": 16870,
+              "endMs": 17020
+            },
+            {
+              "field": "text",
+              "from": 265,
+              "to": 270,
+              "startMs": 17070,
+              "endMs": 17495
+            },
+            {
+              "field": "text",
+              "from": 271,
+              "to": 276,
+              "startMs": 17545,
+              "endMs": 18120
+            },
+            {
+              "field": "text",
+              "from": 279,
+              "to": 286,
+              "startMs": 18675,
+              "endMs": 19050
+            },
+            {
+              "field": "text",
+              "from": 287,
+              "to": 294,
+              "startMs": 19100,
+              "endMs": 19500
+            },
+            {
+              "field": "text",
+              "from": 295,
+              "to": 299,
+              "startMs": 19525,
+              "endMs": 19725
+            },
+            {
+              "field": "text",
+              "from": 300,
+              "to": 307,
+              "startMs": 19825,
+              "endMs": 20200
+            },
+            {
+              "field": "text",
+              "from": 309,
+              "to": 317,
+              "startMs": 20250,
+              "endMs": 20675
+            },
+            {
+              "field": "text",
+              "from": 318,
+              "to": 330,
+              "startMs": 20700,
+              "endMs": 22625
+            },
+            {
+              "field": "text",
+              "from": 332,
+              "to": 333,
+              "startMs": 22775,
+              "endMs": 22825
+            },
+            {
+              "field": "text",
+              "from": 334,
+              "to": 344,
+              "startMs": 22875,
+              "endMs": 23450
+            },
+            {
+              "field": "text",
+              "from": 345,
+              "to": 348,
+              "startMs": 23500,
+              "endMs": 23650
+            },
+            {
+              "field": "text",
+              "from": 349,
+              "to": 354,
+              "startMs": 23675,
+              "endMs": 23975
+            },
+            {
+              "field": "text",
+              "from": 355,
+              "to": 359,
+              "startMs": 24000,
+              "endMs": 24250
+            },
+            {
+              "field": "text",
+              "from": 360,
+              "to": 365,
+              "startMs": 24300,
+              "endMs": 24625
+            },
+            {
+              "field": "text",
+              "from": 366,
+              "to": 369,
+              "startMs": 24675,
+              "endMs": 24900
+            },
+            {
+              "field": "text",
+              "from": 370,
+              "to": 378,
+              "startMs": 24925,
+              "endMs": 25375
+            },
+            {
+              "field": "text",
+              "from": 379,
+              "to": 385,
+              "startMs": 25400,
+              "endMs": 25800
+            },
+            {
+              "field": "text",
+              "from": 386,
+              "to": 389,
+              "startMs": 25850,
+              "endMs": 25975
+            },
+            {
+              "field": "text",
+              "from": 390,
+              "to": 396,
+              "startMs": 26025,
+              "endMs": 26325
+            },
+            {
+              "field": "text",
+              "from": 397,
+              "to": 400,
+              "startMs": 26375,
+              "endMs": 26525
+            },
+            {
+              "field": "text",
+              "from": 401,
+              "to": 406,
+              "startMs": 26575,
+              "endMs": 27075
+            },
+            {
+              "field": "text",
+              "from": 408,
+              "to": 410,
+              "startMs": 27175,
+              "endMs": 27250
+            },
+            {
+              "field": "text",
+              "from": 411,
+              "to": 413,
+              "startMs": 27275,
+              "endMs": 27425
+            },
+            {
+              "field": "text",
+              "from": 414,
+              "to": 417,
+              "startMs": 27475,
+              "endMs": 27850
+            },
+            {
+              "field": "text",
+              "from": 419,
+              "to": 427,
+              "startMs": 27925,
+              "endMs": 28250
+            },
+            {
+              "field": "text",
+              "from": 428,
+              "to": 429,
+              "startMs": 28275,
+              "endMs": 28300
+            },
+            {
+              "field": "text",
+              "from": 430,
+              "to": 434,
+              "startMs": 28350,
+              "endMs": 28625
+            },
+            {
+              "field": "text",
+              "from": 435,
+              "to": 439,
+              "startMs": 28675,
+              "endMs": 29100
             }
           ],
-          "normalizedScript": "Option<T> tem dois casos Some(valor e None\nAo usar first numa fatia você recebe uma referência ao primeiro valor se existir\nUse match para lidar com as duas possibilidades inclusive a lista vazia"
+          "normalizedScript": "Em outras linguagens acessar um item ausente retorna null undefined e pode quebrar mais tarde\nEm Rust Option<T> é um enum com apenas duas variantes Some(valor encontrou ou existe um dado do tipo T ali dentro None está ausente ex\nprimeira aula de uma fatia vazia\nMétodos seguros como first( retornam Option<&u32> o compilador não deixa você somar nem imprimir direto sem passar por match ou if let cobrindo o caso None"
         }
       }
     },
     {
       "id": "ausencia-com-option:1",
       "sectionId": "ausencia-com-option",
-      "kind": "code-caption",
-      "label": "Legenda de código",
-      "textHash": "ee5cde17ef983ad48511f12a728277b756a40a77bb9e5e65e73e73a6b7bca455",
-      "clipKey": "134b8473024f6086a700ca12",
+      "kind": "reveal",
+      "label": "Pergunta para refletir (resposta oculta)",
+      "textHash": "0ebedbd2d1132dd94be44f7af1f6b8e61acb022872ee86a4a89593f564e5151d",
+      "clipKey": "d0c44e5e5dc60efbcd02e581",
       "audio": {
         "santa": {
           "src": "santa/ausencia-com-option__1.mp3",
-          "durationMs": 3670,
-          "bytes": 29952,
+          "durationMs": 10545,
+          "bytes": 85056,
           "sampleRate": 24000,
           "words": [
             {
-              "field": "caption",
+              "field": "question",
               "from": 0,
-              "to": 1,
-              "startMs": 310,
-              "endMs": 360
+              "to": 8,
+              "startMs": 285,
+              "endMs": 760
             },
             {
-              "field": "caption",
-              "from": 2,
-              "to": 7,
-              "startMs": 410,
-              "endMs": 710
-            },
-            {
-              "field": "caption",
-              "from": 8,
+              "field": "question",
+              "from": 9,
               "to": 14,
-              "startMs": 760,
-              "endMs": 1110
+              "startMs": 810,
+              "endMs": 1685
             },
             {
-              "field": "caption",
+              "field": "question",
               "from": 15,
-              "to": 21,
-              "startMs": 1135,
-              "endMs": 1560
+              "to": 20,
+              "startMs": 1735,
+              "endMs": 2035
             },
             {
-              "field": "caption",
-              "from": 22,
-              "to": 28,
-              "startMs": 1610,
-              "endMs": 1910
+              "field": "question",
+              "from": 21,
+              "to": 23,
+              "startMs": 2060,
+              "endMs": 2135
             },
             {
-              "field": "caption",
-              "from": 29,
-              "to": 35,
-              "startMs": 1960,
-              "endMs": 2485
+              "field": "question",
+              "from": 24,
+              "to": 32,
+              "startMs": 2160,
+              "endMs": 3060
             },
             {
-              "field": "caption",
-              "from": 36,
-              "to": 37,
-              "startMs": 2535,
-              "endMs": 2560
+              "field": "question",
+              "from": 34,
+              "to": 36,
+              "startMs": 3160,
+              "endMs": 3260
             },
             {
-              "field": "caption",
-              "from": 38,
-              "to": 49,
-              "startMs": 2610,
-              "endMs": 3560
+              "field": "question",
+              "from": 37,
+              "to": 44,
+              "startMs": 3310,
+              "endMs": 3635
+            },
+            {
+              "field": "question",
+              "from": 45,
+              "to": 65,
+              "startMs": 3685,
+              "endMs": 4835
+            },
+            {
+              "field": "question",
+              "from": 68,
+              "to": 76,
+              "startMs": 4960,
+              "endMs": 5335
+            },
+            {
+              "field": "question",
+              "from": 77,
+              "to": 80,
+              "startMs": 5360,
+              "endMs": 5460
+            },
+            {
+              "field": "question",
+              "from": 81,
+              "to": 86,
+              "startMs": 5510,
+              "endMs": 5885
+            },
+            {
+              "field": "question",
+              "from": 87,
+              "to": 92,
+              "startMs": 5935,
+              "endMs": 6485
+            },
+            {
+              "field": "question",
+              "from": 94,
+              "to": 95,
+              "startMs": 6585,
+              "endMs": 6610
+            },
+            {
+              "field": "question",
+              "from": 96,
+              "to": 104,
+              "startMs": 6660,
+              "endMs": 7060
+            },
+            {
+              "field": "question",
+              "from": 105,
+              "to": 111,
+              "startMs": 7110,
+              "endMs": 7360
+            },
+            {
+              "field": "question",
+              "from": 112,
+              "to": 115,
+              "startMs": 7410,
+              "endMs": 7535
+            },
+            {
+              "field": "question",
+              "from": 116,
+              "to": 122,
+              "startMs": 7560,
+              "endMs": 7910
+            },
+            {
+              "field": "question",
+              "from": 123,
+              "to": 131,
+              "startMs": 7935,
+              "endMs": 8535
+            },
+            {
+              "field": "question",
+              "from": 132,
+              "to": 134,
+              "startMs": 8610,
+              "endMs": 8685
+            },
+            {
+              "field": "question",
+              "from": 135,
+              "to": 142,
+              "startMs": 8710,
+              "endMs": 9160
+            },
+            {
+              "field": "question",
+              "from": 143,
+              "to": 151,
+              "startMs": 9210,
+              "endMs": 9710
+            },
+            {
+              "field": "question",
+              "from": 152,
+              "to": 157,
+              "startMs": 9760,
+              "endMs": 10360
             }
           ],
-          "normalizedScript": "A mesma função aceita listas vazias e preenchidas"
+          "normalizedScript": "Previsão p r i m m antes de executar na chamada mostrar primeira(&[] passando uma fatia vazia o programa quebra por índice inválido ou imprime Catálogo vazio"
         },
         "dora": {
           "src": "dora/ausencia-com-option__1.mp3",
-          "durationMs": 3570,
-          "bytes": 29184,
+          "durationMs": 10545,
+          "bytes": 85056,
           "sampleRate": 24000,
           "words": [
             {
-              "field": "caption",
+              "field": "question",
               "from": 0,
-              "to": 1,
+              "to": 8,
               "startMs": 310,
-              "endMs": 360
+              "endMs": 760
             },
             {
-              "field": "caption",
-              "from": 2,
-              "to": 7,
-              "startMs": 410,
-              "endMs": 710
-            },
-            {
-              "field": "caption",
-              "from": 8,
+              "field": "question",
+              "from": 9,
               "to": 14,
-              "startMs": 760,
-              "endMs": 1110
+              "startMs": 810,
+              "endMs": 1710
             },
             {
-              "field": "caption",
+              "field": "question",
               "from": 15,
-              "to": 21,
-              "startMs": 1135,
-              "endMs": 1535
+              "to": 20,
+              "startMs": 1760,
+              "endMs": 2060
             },
             {
-              "field": "caption",
-              "from": 22,
-              "to": 28,
-              "startMs": 1585,
-              "endMs": 1885
+              "field": "question",
+              "from": 21,
+              "to": 23,
+              "startMs": 2085,
+              "endMs": 2160
             },
             {
-              "field": "caption",
-              "from": 29,
-              "to": 35,
-              "startMs": 1935,
-              "endMs": 2435
+              "field": "question",
+              "from": 24,
+              "to": 32,
+              "startMs": 2185,
+              "endMs": 3085
             },
             {
-              "field": "caption",
-              "from": 36,
-              "to": 37,
-              "startMs": 2485,
-              "endMs": 2510
+              "field": "question",
+              "from": 34,
+              "to": 36,
+              "startMs": 3210,
+              "endMs": 3310
             },
             {
-              "field": "caption",
-              "from": 38,
-              "to": 49,
-              "startMs": 2560,
-              "endMs": 3460
+              "field": "question",
+              "from": 37,
+              "to": 44,
+              "startMs": 3360,
+              "endMs": 3685
+            },
+            {
+              "field": "question",
+              "from": 45,
+              "to": 65,
+              "startMs": 3710,
+              "endMs": 4935
+            },
+            {
+              "field": "question",
+              "from": 68,
+              "to": 76,
+              "startMs": 5135,
+              "endMs": 5510
+            },
+            {
+              "field": "question",
+              "from": 77,
+              "to": 80,
+              "startMs": 5535,
+              "endMs": 5635
+            },
+            {
+              "field": "question",
+              "from": 81,
+              "to": 86,
+              "startMs": 5685,
+              "endMs": 6060
+            },
+            {
+              "field": "question",
+              "from": 87,
+              "to": 92,
+              "startMs": 6085,
+              "endMs": 6635
+            },
+            {
+              "field": "question",
+              "from": 94,
+              "to": 95,
+              "startMs": 6735,
+              "endMs": 6760
+            },
+            {
+              "field": "question",
+              "from": 96,
+              "to": 104,
+              "startMs": 6810,
+              "endMs": 7210
+            },
+            {
+              "field": "question",
+              "from": 105,
+              "to": 111,
+              "startMs": 7260,
+              "endMs": 7510
+            },
+            {
+              "field": "question",
+              "from": 112,
+              "to": 115,
+              "startMs": 7560,
+              "endMs": 7685
+            },
+            {
+              "field": "question",
+              "from": 116,
+              "to": 122,
+              "startMs": 7710,
+              "endMs": 8035
+            },
+            {
+              "field": "question",
+              "from": 123,
+              "to": 131,
+              "startMs": 8060,
+              "endMs": 8610
+            },
+            {
+              "field": "question",
+              "from": 132,
+              "to": 134,
+              "startMs": 8685,
+              "endMs": 8760
+            },
+            {
+              "field": "question",
+              "from": 135,
+              "to": 142,
+              "startMs": 8785,
+              "endMs": 9185
+            },
+            {
+              "field": "question",
+              "from": 143,
+              "to": 151,
+              "startMs": 9235,
+              "endMs": 9710
+            },
+            {
+              "field": "question",
+              "from": 152,
+              "to": 157,
+              "startMs": 9760,
+              "endMs": 10335
             }
           ],
-          "normalizedScript": "A mesma função aceita listas vazias e preenchidas"
+          "normalizedScript": "Previsão p r i m m antes de executar na chamada mostrar primeira(&[] passando uma fatia vazia o programa quebra por índice inválido ou imprime Catálogo vazio"
+        }
+      },
+      "pauseAfter": true
+    },
+    {
+      "id": "ausencia-com-option:1:answer",
+      "sectionId": "ausencia-com-option",
+      "kind": "revealed-answer",
+      "label": "Resposta revelada",
+      "textHash": "ad69c93bea964bd580d42825fa87b8226d91d80324c9b6da342fee6c0bc47ad7",
+      "clipKey": "066dc0c13fb8295620a3e309",
+      "audio": {
+        "santa": {
+          "src": "santa/ausencia-com-option__1__answer.mp3",
+          "durationMs": 9625,
+          "bytes": 77760,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "answer",
+              "from": 0,
+              "to": 7,
+              "startMs": 285,
+              "endMs": 760
+            },
+            {
+              "field": "answer",
+              "from": 8,
+              "to": 16,
+              "startMs": 810,
+              "endMs": 1360
+            },
+            {
+              "field": "answer",
+              "from": 17,
+              "to": 22,
+              "startMs": 1410,
+              "endMs": 1810
+            },
+            {
+              "field": "answer",
+              "from": 23,
+              "to": 26,
+              "startMs": 1885,
+              "endMs": 2135
+            },
+            {
+              "field": "answer",
+              "from": 27,
+              "to": 34,
+              "startMs": 2185,
+              "endMs": 2785
+            },
+            {
+              "field": "answer",
+              "from": 36,
+              "to": 52,
+              "startMs": 3340,
+              "endMs": 4290
+            },
+            {
+              "field": "answer",
+              "from": 53,
+              "to": 60,
+              "startMs": 4340,
+              "endMs": 4765
+            },
+            {
+              "field": "answer",
+              "from": 61,
+              "to": 65,
+              "startMs": 4840,
+              "endMs": 5115
+            },
+            {
+              "field": "answer",
+              "from": 66,
+              "to": 68,
+              "startMs": 5140,
+              "endMs": 5265
+            },
+            {
+              "field": "answer",
+              "from": 69,
+              "to": 75,
+              "startMs": 5315,
+              "endMs": 5615
+            },
+            {
+              "field": "answer",
+              "from": 76,
+              "to": 82,
+              "startMs": 5665,
+              "endMs": 6465
+            },
+            {
+              "field": "answer",
+              "from": 83,
+              "to": 85,
+              "startMs": 6540,
+              "endMs": 6715
+            },
+            {
+              "field": "answer",
+              "from": 86,
+              "to": 89,
+              "startMs": 6765,
+              "endMs": 6990
+            },
+            {
+              "field": "answer",
+              "from": 90,
+              "to": 92,
+              "startMs": 7015,
+              "endMs": 7090
+            },
+            {
+              "field": "answer",
+              "from": 93,
+              "to": 100,
+              "startMs": 7115,
+              "endMs": 7615
+            },
+            {
+              "field": "answer",
+              "from": 101,
+              "to": 107,
+              "startMs": 7665,
+              "endMs": 8115
+            },
+            {
+              "field": "answer",
+              "from": 108,
+              "to": 109,
+              "startMs": 8190,
+              "endMs": 8465
+            },
+            {
+              "field": "answer",
+              "from": 110,
+              "to": 121,
+              "startMs": 8515,
+              "endMs": 9465
+            }
+          ],
+          "normalizedScript": "Imprime Catálogo vazio sem quebrar\nduracoes first() devolve None em listas vazias em vez de acessar índice zero diretamente"
+        },
+        "dora": {
+          "src": "dora/ausencia-com-option__1__answer.mp3",
+          "durationMs": 9325,
+          "bytes": 75264,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "answer",
+              "from": 0,
+              "to": 7,
+              "startMs": 285,
+              "endMs": 760
+            },
+            {
+              "field": "answer",
+              "from": 8,
+              "to": 16,
+              "startMs": 810,
+              "endMs": 1360
+            },
+            {
+              "field": "answer",
+              "from": 17,
+              "to": 22,
+              "startMs": 1410,
+              "endMs": 1760
+            },
+            {
+              "field": "answer",
+              "from": 23,
+              "to": 26,
+              "startMs": 1810,
+              "endMs": 2035
+            },
+            {
+              "field": "answer",
+              "from": 27,
+              "to": 34,
+              "startMs": 2085,
+              "endMs": 2635
+            },
+            {
+              "field": "answer",
+              "from": 36,
+              "to": 52,
+              "startMs": 3190,
+              "endMs": 4140
+            },
+            {
+              "field": "answer",
+              "from": 53,
+              "to": 60,
+              "startMs": 4215,
+              "endMs": 4615
+            },
+            {
+              "field": "answer",
+              "from": 61,
+              "to": 65,
+              "startMs": 4690,
+              "endMs": 4965
+            },
+            {
+              "field": "answer",
+              "from": 66,
+              "to": 68,
+              "startMs": 4990,
+              "endMs": 5115
+            },
+            {
+              "field": "answer",
+              "from": 69,
+              "to": 75,
+              "startMs": 5165,
+              "endMs": 5465
+            },
+            {
+              "field": "answer",
+              "from": 76,
+              "to": 82,
+              "startMs": 5515,
+              "endMs": 6315
+            },
+            {
+              "field": "answer",
+              "from": 83,
+              "to": 85,
+              "startMs": 6390,
+              "endMs": 6540
+            },
+            {
+              "field": "answer",
+              "from": 86,
+              "to": 89,
+              "startMs": 6590,
+              "endMs": 6815
+            },
+            {
+              "field": "answer",
+              "from": 90,
+              "to": 92,
+              "startMs": 6840,
+              "endMs": 6915
+            },
+            {
+              "field": "answer",
+              "from": 93,
+              "to": 100,
+              "startMs": 6940,
+              "endMs": 7440
+            },
+            {
+              "field": "answer",
+              "from": 101,
+              "to": 107,
+              "startMs": 7490,
+              "endMs": 7915
+            },
+            {
+              "field": "answer",
+              "from": 108,
+              "to": 109,
+              "startMs": 7965,
+              "endMs": 8215
+            },
+            {
+              "field": "answer",
+              "from": 110,
+              "to": 121,
+              "startMs": 8240,
+              "endMs": 9140
+            }
+          ],
+          "normalizedScript": "Imprime Catálogo vazio sem quebrar\nduracoes first() devolve None em listas vazias em vez de acessar índice zero diretamente"
         }
       }
     },
     {
       "id": "ausencia-com-option:2",
+      "sectionId": "ausencia-com-option",
+      "kind": "code-caption",
+      "label": "Legenda de código",
+      "textHash": "11faf33c520916fd6424ee3f406626307171f8d1a1b4a4bbc8523dc160601aea",
+      "clipKey": "1ef15745bc606fd00b9a1173",
+      "audio": {
+        "santa": {
+          "src": "santa/ausencia-com-option__2.mp3",
+          "durationMs": 4220,
+          "bytes": 34368,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "caption",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "caption",
+              "from": 2,
+              "to": 7,
+              "startMs": 410,
+              "endMs": 685
+            },
+            {
+              "field": "caption",
+              "from": 8,
+              "to": 14,
+              "startMs": 735,
+              "endMs": 1110
+            },
+            {
+              "field": "caption",
+              "from": 15,
+              "to": 20,
+              "startMs": 1160,
+              "endMs": 1460
+            },
+            {
+              "field": "caption",
+              "from": 21,
+              "to": 27,
+              "startMs": 1510,
+              "endMs": 1960
+            },
+            {
+              "field": "caption",
+              "from": 28,
+              "to": 39,
+              "startMs": 2010,
+              "endMs": 2585
+            },
+            {
+              "field": "caption",
+              "from": 41,
+              "to": 45,
+              "startMs": 2710,
+              "endMs": 3010
+            },
+            {
+              "field": "caption",
+              "from": 47,
+              "to": 48,
+              "startMs": 3060,
+              "endMs": 3085
+            },
+            {
+              "field": "caption",
+              "from": 49,
+              "to": 55,
+              "startMs": 3135,
+              "endMs": 3585
+            },
+            {
+              "field": "caption",
+              "from": 57,
+              "to": 61,
+              "startMs": 3635,
+              "endMs": 4085
+            }
+          ],
+          "normalizedScript": "A mesma função trata fatias preenchidas Some e vazias None"
+        },
+        "dora": {
+          "src": "dora/ausencia-com-option__2.mp3",
+          "durationMs": 4095,
+          "bytes": 33408,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "caption",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "caption",
+              "from": 2,
+              "to": 7,
+              "startMs": 410,
+              "endMs": 685
+            },
+            {
+              "field": "caption",
+              "from": 8,
+              "to": 14,
+              "startMs": 735,
+              "endMs": 1085
+            },
+            {
+              "field": "caption",
+              "from": 15,
+              "to": 20,
+              "startMs": 1135,
+              "endMs": 1460
+            },
+            {
+              "field": "caption",
+              "from": 21,
+              "to": 27,
+              "startMs": 1510,
+              "endMs": 1935
+            },
+            {
+              "field": "caption",
+              "from": 28,
+              "to": 39,
+              "startMs": 1985,
+              "endMs": 2560
+            },
+            {
+              "field": "caption",
+              "from": 41,
+              "to": 45,
+              "startMs": 2660,
+              "endMs": 2960
+            },
+            {
+              "field": "caption",
+              "from": 47,
+              "to": 48,
+              "startMs": 3010,
+              "endMs": 3035
+            },
+            {
+              "field": "caption",
+              "from": 49,
+              "to": 55,
+              "startMs": 3085,
+              "endMs": 3460
+            },
+            {
+              "field": "caption",
+              "from": 57,
+              "to": 61,
+              "startMs": 3510,
+              "endMs": 3960
+            }
+          ],
+          "normalizedScript": "A mesma função trata fatias preenchidas Some e vazias None"
+        }
+      }
+    },
+    {
+      "id": "ausencia-com-option:3",
       "sectionId": "ausencia-com-option",
       "kind": "fill",
       "label": "Atividade: completar lacunas",
@@ -1484,7 +2899,7 @@
       "clipKey": "94dbe1a085499ead9d64a42e",
       "audio": {
         "santa": {
-          "src": "santa/ausencia-com-option__2.mp3",
+          "src": "santa/ausencia-com-option__3.mp3",
           "durationMs": 3195,
           "bytes": 26304,
           "sampleRate": 24000,
@@ -1556,7 +2971,7 @@
           "normalizedScript": "Complete o braço de match para a lista vazia"
         },
         "dora": {
-          "src": "dora/ausencia-com-option__2.mp3",
+          "src": "dora/ausencia-com-option__3.mp3",
           "durationMs": 3170,
           "bytes": 26112,
           "sampleRate": 24000,
@@ -3694,153 +5109,111 @@
       "id": "propagar-com-interrogacao:heading",
       "sectionId": "propagar-com-interrogacao",
       "kind": "section-heading",
-      "label": "Seção: Propague o erro e decida na borda do programa",
-      "textHash": "3f0016c4a7bb6853c2a541a0fa23575604b955b07723d2185d3c98907e775712",
-      "clipKey": "17ebd922c31a96363096afd9",
+      "label": "Seção: Desmontando ::<u32>, closure |_|, &'static str e ?",
+      "textHash": "8ce20514ce2a39f93541b480b7df92fe276d93553bacda280a112673d8463c32",
+      "clipKey": "05127e931abfabe5c9d649f0",
       "audio": {
         "santa": {
           "src": "santa/propagar-com-interrogacao__heading.mp3",
-          "durationMs": 3170,
-          "bytes": 26112,
+          "durationMs": 3970,
+          "bytes": 32448,
           "sampleRate": 24000,
           "words": [
             {
               "field": "title",
               "from": 0,
-              "to": 8,
-              "startMs": 285,
-              "endMs": 785
+              "to": 11,
+              "startMs": 310,
+              "endMs": 860
             },
             {
               "field": "title",
-              "from": 9,
-              "to": 10,
-              "startMs": 835,
-              "endMs": 885
+              "from": 12,
+              "to": 19,
+              "startMs": 885,
+              "endMs": 1785
             },
             {
               "field": "title",
-              "from": 11,
-              "to": 15,
-              "startMs": 935,
-              "endMs": 1210
-            },
-            {
-              "field": "title",
-              "from": 16,
-              "to": 17,
-              "startMs": 1260,
-              "endMs": 1285
-            },
-            {
-              "field": "title",
-              "from": 18,
-              "to": 24,
-              "startMs": 1335,
-              "endMs": 1760
-            },
-            {
-              "field": "title",
-              "from": 25,
-              "to": 27,
-              "startMs": 1810,
-              "endMs": 1910
-            },
-            {
-              "field": "title",
-              "from": 28,
-              "to": 33,
-              "startMs": 1960,
+              "from": 21,
+              "to": 28,
+              "startMs": 1860,
               "endMs": 2260
             },
             {
               "field": "title",
               "from": 34,
-              "to": 36,
+              "to": 42,
               "startMs": 2285,
-              "endMs": 2335
+              "endMs": 2835
             },
             {
               "field": "title",
-              "from": 37,
-              "to": 45,
-              "startMs": 2385,
-              "endMs": 3035
+              "from": 43,
+              "to": 46,
+              "startMs": 2860,
+              "endMs": 3635
+            },
+            {
+              "field": "title",
+              "from": 47,
+              "to": 48,
+              "startMs": 3710,
+              "endMs": 3810
             }
           ],
-          "normalizedScript": "Propague o erro e decida na borda do programa"
+          "normalizedScript": "Desmontando <u32> closure &'static str e"
         },
         "dora": {
           "src": "dora/propagar-com-interrogacao__heading.mp3",
-          "durationMs": 3095,
-          "bytes": 25344,
+          "durationMs": 3820,
+          "bytes": 31296,
           "sampleRate": 24000,
           "words": [
             {
               "field": "title",
               "from": 0,
-              "to": 8,
-              "startMs": 285,
-              "endMs": 810
+              "to": 11,
+              "startMs": 310,
+              "endMs": 860
             },
             {
               "field": "title",
-              "from": 9,
-              "to": 10,
-              "startMs": 860,
-              "endMs": 910
+              "from": 12,
+              "to": 19,
+              "startMs": 885,
+              "endMs": 1710
             },
             {
               "field": "title",
-              "from": 11,
-              "to": 15,
-              "startMs": 960,
-              "endMs": 1235
-            },
-            {
-              "field": "title",
-              "from": 16,
-              "to": 17,
-              "startMs": 1310,
-              "endMs": 1335
-            },
-            {
-              "field": "title",
-              "from": 18,
-              "to": 24,
-              "startMs": 1385,
-              "endMs": 1785
-            },
-            {
-              "field": "title",
-              "from": 25,
-              "to": 27,
-              "startMs": 1810,
-              "endMs": 1910
-            },
-            {
-              "field": "title",
-              "from": 28,
-              "to": 33,
-              "startMs": 1960,
-              "endMs": 2235
+              "from": 21,
+              "to": 28,
+              "startMs": 1785,
+              "endMs": 2185
             },
             {
               "field": "title",
               "from": 34,
-              "to": 36,
-              "startMs": 2260,
-              "endMs": 2310
+              "to": 42,
+              "startMs": 2210,
+              "endMs": 2735
             },
             {
               "field": "title",
-              "from": 37,
-              "to": 45,
-              "startMs": 2360,
-              "endMs": 2960
+              "from": 43,
+              "to": 46,
+              "startMs": 2760,
+              "endMs": 3460
+            },
+            {
+              "field": "title",
+              "from": 47,
+              "to": 48,
+              "startMs": 3535,
+              "endMs": 3660
             }
           ],
-          "normalizedScript": "Propague o erro e decida na borda do programa"
+          "normalizedScript": "Desmontando <u32> closure &'static str e"
         }
       }
     },
@@ -3849,661 +5222,3140 @@
       "sectionId": "propagar-com-interrogacao",
       "kind": "prose",
       "label": "Parágrafo",
-      "textHash": "54a41acb63a25b1d49edc6d3dceab8557c5b2fd332f50fa9e6148a93e579e0b2",
-      "clipKey": "a23f1b0feae0306465383188",
+      "textHash": "3eb6ff784084eb2d6a5a5777e1b63abf5a8463b4c5ab9f8cfaf3e86be8d60a4e",
+      "clipKey": "d0d6a4288fe63098dcc0df6e",
       "audio": {
         "santa": {
           "src": "santa/propagar-com-interrogacao__0.mp3",
-          "durationMs": 20370,
-          "bytes": 163584,
+          "durationMs": 64455,
+          "bytes": 516288,
           "sampleRate": 24000,
           "words": [
             {
               "field": "text",
               "from": 0,
-              "to": 7,
-              "startMs": 310,
-              "endMs": 760
+              "to": 5,
+              "startMs": 285,
+              "endMs": 585
             },
             {
               "field": "text",
-              "from": 8,
-              "to": 14,
-              "startMs": 810,
-              "endMs": 1310
+              "from": 6,
+              "to": 8,
+              "startMs": 610,
+              "endMs": 685
             },
             {
               "field": "text",
-              "from": 15,
+              "from": 9,
               "to": 16,
-              "startMs": 1360,
-              "endMs": 1410
+              "startMs": 735,
+              "endMs": 1160
             },
             {
               "field": "text",
               "from": 17,
-              "to": 21,
-              "startMs": 1460,
-              "endMs": 1735
-            },
-            {
-              "field": "text",
-              "from": 22,
               "to": 24,
-              "startMs": 1760,
+              "startMs": 1185,
               "endMs": 1835
             },
             {
               "field": "text",
-              "from": 25,
-              "to": 34,
-              "startMs": 1885,
-              "endMs": 2435
+              "from": 26,
+              "to": 33,
+              "startMs": 1935,
+              "endMs": 2410
             },
             {
               "field": "text",
-              "from": 35,
-              "to": 39,
-              "startMs": 2485,
-              "endMs": 2610
+              "from": 34,
+              "to": 40,
+              "startMs": 2460,
+              "endMs": 2735
             },
             {
               "field": "text",
-              "from": 40,
-              "to": 41,
-              "startMs": 2635,
-              "endMs": 2660
+              "from": 41,
+              "to": 49,
+              "startMs": 2760,
+              "endMs": 3285
             },
             {
               "field": "text",
-              "from": 42,
-              "to": 50,
-              "startMs": 2685,
-              "endMs": 3360
+              "from": 50,
+              "to": 55,
+              "startMs": 3335,
+              "endMs": 3660
             },
             {
               "field": "text",
-              "from": 51,
-              "to": 56,
-              "startMs": 3410,
-              "endMs": 3685
+              "from": 56,
+              "to": 60,
+              "startMs": 3710,
+              "endMs": 3985
             },
             {
               "field": "text",
-              "from": 57,
-              "to": 65,
-              "startMs": 3735,
-              "endMs": 4385
+              "from": 61,
+              "to": 64,
+              "startMs": 4035,
+              "endMs": 4185
             },
             {
               "field": "text",
-              "from": 67,
-              "to": 68,
-              "startMs": 4940,
-              "endMs": 5015
+              "from": 65,
+              "to": 69,
+              "startMs": 4260,
+              "endMs": 4835
             },
             {
               "field": "text",
-              "from": 69,
-              "to": 77,
-              "startMs": 5040,
-              "endMs": 5840
+              "from": 73,
+              "to": 82,
+              "startMs": 4935,
+              "endMs": 5535
             },
             {
               "field": "text",
-              "from": 80,
-              "to": 86,
-              "startMs": 6320,
-              "endMs": 6670
-            },
-            {
-              "field": "text",
-              "from": 87,
-              "to": 88,
-              "startMs": 6695,
-              "endMs": 6720
-            },
-            {
-              "field": "text",
-              "from": 89,
-              "to": 94,
-              "startMs": 6770,
-              "endMs": 7095
-            },
-            {
-              "field": "text",
-              "from": 95,
+              "from": 83,
               "to": 97,
-              "startMs": 7120,
-              "endMs": 7295
+              "startMs": 5610,
+              "endMs": 6985
             },
             {
               "field": "text",
-              "from": 98,
-              "to": 102,
-              "startMs": 7370,
-              "endMs": 7645
+              "from": 100,
+              "to": 107,
+              "startMs": 7085,
+              "endMs": 7385
             },
             {
               "field": "text",
-              "from": 103,
-              "to": 105,
-              "startMs": 7670,
-              "endMs": 7745
-            },
-            {
-              "field": "text",
-              "from": 106,
+              "from": 109,
               "to": 113,
-              "startMs": 7795,
-              "endMs": 8495
+              "startMs": 7460,
+              "endMs": 7685
             },
             {
               "field": "text",
               "from": 114,
-              "to": 116,
-              "startMs": 8595,
-              "endMs": 8670
+              "to": 123,
+              "startMs": 7735,
+              "endMs": 8235
             },
             {
               "field": "text",
-              "from": 117,
-              "to": 124,
-              "startMs": 8720,
-              "endMs": 9195
+              "from": 124,
+              "to": 129,
+              "startMs": 8285,
+              "endMs": 8535
             },
             {
               "field": "text",
-              "from": 125,
-              "to": 126,
-              "startMs": 9245,
-              "endMs": 9295
-            },
-            {
-              "field": "text",
-              "from": 127,
+              "from": 130,
               "to": 132,
-              "startMs": 9395,
-              "endMs": 9670
+              "startMs": 8560,
+              "endMs": 8685
             },
             {
               "field": "text",
               "from": 133,
-              "to": 135,
-              "startMs": 9695,
-              "endMs": 9795
+              "to": 139,
+              "startMs": 8735,
+              "endMs": 9110
             },
             {
               "field": "text",
-              "from": 136,
-              "to": 142,
-              "startMs": 9845,
-              "endMs": 10270
+              "from": 140,
+              "to": 145,
+              "startMs": 9160,
+              "endMs": 9485
             },
             {
               "field": "text",
-              "from": 143,
-              "to": 156,
-              "startMs": 10320,
-              "endMs": 11470
+              "from": 146,
+              "to": 155,
+              "startMs": 9535,
+              "endMs": 10260
             },
             {
               "field": "text",
-              "from": 158,
+              "from": 157,
               "to": 159,
-              "startMs": 12000,
-              "endMs": 12050
+              "startMs": 10815,
+              "endMs": 10940
             },
             {
               "field": "text",
               "from": 160,
-              "to": 166,
-              "startMs": 12100,
-              "endMs": 12525
+              "to": 164,
+              "startMs": 10990,
+              "endMs": 11215
             },
             {
               "field": "text",
-              "from": 167,
-              "to": 175,
-              "startMs": 12575,
-              "endMs": 13075
+              "from": 165,
+              "to": 171,
+              "startMs": 11265,
+              "endMs": 11565
             },
             {
               "field": "text",
-              "from": 176,
-              "to": 182,
-              "startMs": 13125,
-              "endMs": 13625
+              "from": 172,
+              "to": 180,
+              "startMs": 11615,
+              "endMs": 12215
             },
             {
               "field": "text",
-              "from": 183,
-              "to": 185,
-              "startMs": 13675,
-              "endMs": 13875
+              "from": 181,
+              "to": 183,
+              "startMs": 12265,
+              "endMs": 12340
             },
             {
               "field": "text",
-              "from": 188,
-              "to": 194,
-              "startMs": 14330,
-              "endMs": 14805
+              "from": 184,
+              "to": 191,
+              "startMs": 12365,
+              "endMs": 13190
             },
             {
               "field": "text",
-              "from": 195,
-              "to": 201,
-              "startMs": 14855,
-              "endMs": 15155
+              "from": 193,
+              "to": 202,
+              "startMs": 13215,
+              "endMs": 13840
             },
             {
               "field": "text",
-              "from": 202,
-              "to": 204,
-              "startMs": 15205,
-              "endMs": 15230
+              "from": 203,
+              "to": 205,
+              "startMs": 13890,
+              "endMs": 13965
             },
             {
               "field": "text",
-              "from": 205,
-              "to": 207,
-              "startMs": 15255,
-              "endMs": 15330
+              "from": 206,
+              "to": 217,
+              "startMs": 13990,
+              "endMs": 15940
             },
             {
               "field": "text",
-              "from": 208,
-              "to": 214,
-              "startMs": 15380,
-              "endMs": 15730
+              "from": 219,
+              "to": 224,
+              "startMs": 16015,
+              "endMs": 16465
             },
             {
               "field": "text",
-              "from": 215,
-              "to": 221,
-              "startMs": 15780,
-              "endMs": 16380
-            },
-            {
-              "field": "text",
-              "from": 223,
-              "to": 228,
-              "startMs": 16935,
-              "endMs": 17260
-            },
-            {
-              "field": "text",
-              "from": 229,
-              "to": 233,
-              "startMs": 17310,
-              "endMs": 17685
-            },
-            {
-              "field": "text",
-              "from": 234,
-              "to": 241,
-              "startMs": 17735,
-              "endMs": 18335
+              "from": 225,
+              "to": 239,
+              "startMs": 16490,
+              "endMs": 17715
             },
             {
               "field": "text",
               "from": 242,
-              "to": 246,
-              "startMs": 18385,
-              "endMs": 18535
+              "to": 250,
+              "startMs": 17815,
+              "endMs": 18290
             },
             {
               "field": "text",
-              "from": 247,
-              "to": 257,
-              "startMs": 18560,
-              "endMs": 19260
+              "from": 251,
+              "to": 255,
+              "startMs": 18315,
+              "endMs": 18565
             },
             {
               "field": "text",
-              "from": 258,
-              "to": 259,
-              "startMs": 19285,
-              "endMs": 19310
+              "from": 256,
+              "to": 261,
+              "startMs": 18640,
+              "endMs": 19015
             },
             {
               "field": "text",
-              "from": 260,
-              "to": 268,
-              "startMs": 19360,
-              "endMs": 20210
+              "from": 262,
+              "to": 266,
+              "startMs": 19065,
+              "endMs": 19190
+            },
+            {
+              "field": "text",
+              "from": 267,
+              "to": 270,
+              "startMs": 19215,
+              "endMs": 20215
+            },
+            {
+              "field": "text",
+              "from": 275,
+              "to": 282,
+              "startMs": 20770,
+              "endMs": 21320
+            },
+            {
+              "field": "text",
+              "from": 283,
+              "to": 289,
+              "startMs": 21395,
+              "endMs": 21970
+            },
+            {
+              "field": "text",
+              "from": 301,
+              "to": 304,
+              "startMs": 22450,
+              "endMs": 22625
+            },
+            {
+              "field": "text",
+              "from": 305,
+              "to": 311,
+              "startMs": 22675,
+              "endMs": 23025
+            },
+            {
+              "field": "text",
+              "from": 312,
+              "to": 319,
+              "startMs": 23050,
+              "endMs": 23525
+            },
+            {
+              "field": "text",
+              "from": 320,
+              "to": 325,
+              "startMs": 23600,
+              "endMs": 23950
+            },
+            {
+              "field": "text",
+              "from": 326,
+              "to": 333,
+              "startMs": 23975,
+              "endMs": 24475
+            },
+            {
+              "field": "text",
+              "from": 334,
+              "to": 339,
+              "startMs": 24525,
+              "endMs": 24800
+            },
+            {
+              "field": "text",
+              "from": 340,
+              "to": 346,
+              "startMs": 24850,
+              "endMs": 25200
+            },
+            {
+              "field": "text",
+              "from": 347,
+              "to": 356,
+              "startMs": 25250,
+              "endMs": 25875
+            },
+            {
+              "field": "text",
+              "from": 357,
+              "to": 368,
+              "startMs": 25925,
+              "endMs": 26400
+            },
+            {
+              "field": "text",
+              "from": 369,
+              "to": 374,
+              "startMs": 26475,
+              "endMs": 26950
+            },
+            {
+              "field": "text",
+              "from": 376,
+              "to": 377,
+              "startMs": 27505,
+              "endMs": 27555
+            },
+            {
+              "field": "text",
+              "from": 381,
+              "to": 391,
+              "startMs": 27605,
+              "endMs": 29230
+            },
+            {
+              "field": "text",
+              "from": 393,
+              "to": 399,
+              "startMs": 29255,
+              "endMs": 29705
+            },
+            {
+              "field": "text",
+              "from": 401,
+              "to": 407,
+              "startMs": 29755,
+              "endMs": 30305
+            },
+            {
+              "field": "text",
+              "from": 408,
+              "to": 409,
+              "startMs": 30380,
+              "endMs": 30430
+            },
+            {
+              "field": "text",
+              "from": 410,
+              "to": 414,
+              "startMs": 30480,
+              "endMs": 30655
+            },
+            {
+              "field": "text",
+              "from": 415,
+              "to": 423,
+              "startMs": 30680,
+              "endMs": 31155
+            },
+            {
+              "field": "text",
+              "from": 424,
+              "to": 426,
+              "startMs": 31180,
+              "endMs": 31255
+            },
+            {
+              "field": "text",
+              "from": 427,
+              "to": 432,
+              "startMs": 31330,
+              "endMs": 32005
+            },
+            {
+              "field": "text",
+              "from": 434,
+              "to": 437,
+              "startMs": 32105,
+              "endMs": 32255
+            },
+            {
+              "field": "text",
+              "from": 438,
+              "to": 441,
+              "startMs": 32280,
+              "endMs": 32430
+            },
+            {
+              "field": "text",
+              "from": 442,
+              "to": 445,
+              "startMs": 32455,
+              "endMs": 32580
+            },
+            {
+              "field": "text",
+              "from": 446,
+              "to": 450,
+              "startMs": 32630,
+              "endMs": 32930
+            },
+            {
+              "field": "text",
+              "from": 451,
+              "to": 452,
+              "startMs": 32955,
+              "endMs": 32980
+            },
+            {
+              "field": "text",
+              "from": 453,
+              "to": 459,
+              "startMs": 33005,
+              "endMs": 33455
+            },
+            {
+              "field": "text",
+              "from": 462,
+              "to": 464,
+              "startMs": 33505,
+              "endMs": 33655
+            },
+            {
+              "field": "text",
+              "from": 465,
+              "to": 470,
+              "startMs": 33705,
+              "endMs": 34055
+            },
+            {
+              "field": "text",
+              "from": 471,
+              "to": 475,
+              "startMs": 34105,
+              "endMs": 34280
+            },
+            {
+              "field": "text",
+              "from": 476,
+              "to": 484,
+              "startMs": 34330,
+              "endMs": 35105
+            },
+            {
+              "field": "text",
+              "from": 485,
+              "to": 487,
+              "startMs": 35155,
+              "endMs": 35255
+            },
+            {
+              "field": "text",
+              "from": 488,
+              "to": 497,
+              "startMs": 35305,
+              "endMs": 35855
+            },
+            {
+              "field": "text",
+              "from": 499,
+              "to": 505,
+              "startMs": 35905,
+              "endMs": 36205
+            },
+            {
+              "field": "text",
+              "from": 506,
+              "to": 508,
+              "startMs": 36230,
+              "endMs": 36355
+            },
+            {
+              "field": "text",
+              "from": 509,
+              "to": 518,
+              "startMs": 36405,
+              "endMs": 37080
+            },
+            {
+              "field": "text",
+              "from": 526,
+              "to": 534,
+              "startMs": 37685,
+              "endMs": 38360
+            },
+            {
+              "field": "text",
+              "from": 535,
+              "to": 538,
+              "startMs": 38410,
+              "endMs": 39335
+            },
+            {
+              "field": "text",
+              "from": 540,
+              "to": 549,
+              "startMs": 39485,
+              "endMs": 40010
+            },
+            {
+              "field": "text",
+              "from": 550,
+              "to": 553,
+              "startMs": 40035,
+              "endMs": 40185
+            },
+            {
+              "field": "text",
+              "from": 554,
+              "to": 559,
+              "startMs": 40235,
+              "endMs": 40660
+            },
+            {
+              "field": "text",
+              "from": 560,
+              "to": 562,
+              "startMs": 40685,
+              "endMs": 40810
+            },
+            {
+              "field": "text",
+              "from": 563,
+              "to": 568,
+              "startMs": 40860,
+              "endMs": 41160
+            },
+            {
+              "field": "text",
+              "from": 569,
+              "to": 576,
+              "startMs": 41210,
+              "endMs": 41735
+            },
+            {
+              "field": "text",
+              "from": 577,
+              "to": 584,
+              "startMs": 41785,
+              "endMs": 42235
+            },
+            {
+              "field": "text",
+              "from": 585,
+              "to": 591,
+              "startMs": 42285,
+              "endMs": 42710
+            },
+            {
+              "field": "text",
+              "from": 592,
+              "to": 598,
+              "startMs": 42760,
+              "endMs": 43060
+            },
+            {
+              "field": "text",
+              "from": 599,
+              "to": 601,
+              "startMs": 43085,
+              "endMs": 43135
+            },
+            {
+              "field": "text",
+              "from": 602,
+              "to": 609,
+              "startMs": 43185,
+              "endMs": 43860
+            },
+            {
+              "field": "text",
+              "from": 611,
+              "to": 615,
+              "startMs": 44010,
+              "endMs": 44235
+            },
+            {
+              "field": "text",
+              "from": 616,
+              "to": 618,
+              "startMs": 44260,
+              "endMs": 44310
+            },
+            {
+              "field": "text",
+              "from": 619,
+              "to": 625,
+              "startMs": 44335,
+              "endMs": 44710
+            },
+            {
+              "field": "text",
+              "from": 626,
+              "to": 628,
+              "startMs": 44735,
+              "endMs": 44835
+            },
+            {
+              "field": "text",
+              "from": 629,
+              "to": 632,
+              "startMs": 44910,
+              "endMs": 45085
+            },
+            {
+              "field": "text",
+              "from": 633,
+              "to": 635,
+              "startMs": 45110,
+              "endMs": 45160
+            },
+            {
+              "field": "text",
+              "from": 636,
+              "to": 644,
+              "startMs": 45210,
+              "endMs": 45760
+            },
+            {
+              "field": "text",
+              "from": 646,
+              "to": 650,
+              "startMs": 45810,
+              "endMs": 46010
+            },
+            {
+              "field": "text",
+              "from": 652,
+              "to": 655,
+              "startMs": 46060,
+              "endMs": 46310
+            },
+            {
+              "field": "text",
+              "from": 656,
+              "to": 658,
+              "startMs": 46335,
+              "endMs": 46410
+            },
+            {
+              "field": "text",
+              "from": 659,
+              "to": 665,
+              "startMs": 46460,
+              "endMs": 46760
+            },
+            {
+              "field": "text",
+              "from": 666,
+              "to": 673,
+              "startMs": 46785,
+              "endMs": 47235
+            },
+            {
+              "field": "text",
+              "from": 674,
+              "to": 677,
+              "startMs": 47285,
+              "endMs": 47535
+            },
+            {
+              "field": "text",
+              "from": 678,
+              "to": 683,
+              "startMs": 47585,
+              "endMs": 48085
+            },
+            {
+              "field": "text",
+              "from": 689,
+              "to": 697,
+              "startMs": 48615,
+              "endMs": 49390
+            },
+            {
+              "field": "text",
+              "from": 701,
+              "to": 703,
+              "startMs": 49870,
+              "endMs": 49970
+            },
+            {
+              "field": "text",
+              "from": 704,
+              "to": 707,
+              "startMs": 50045,
+              "endMs": 50195
+            },
+            {
+              "field": "text",
+              "from": 708,
+              "to": 710,
+              "startMs": 50220,
+              "endMs": 50270
+            },
+            {
+              "field": "text",
+              "from": 711,
+              "to": 720,
+              "startMs": 50295,
+              "endMs": 51045
+            },
+            {
+              "field": "text",
+              "from": 723,
+              "to": 729,
+              "startMs": 51145,
+              "endMs": 51445
+            },
+            {
+              "field": "text",
+              "from": 730,
+              "to": 736,
+              "startMs": 51495,
+              "endMs": 51845
+            },
+            {
+              "field": "text",
+              "from": 737,
+              "to": 742,
+              "startMs": 51895,
+              "endMs": 52095
+            },
+            {
+              "field": "text",
+              "from": 743,
+              "to": 749,
+              "startMs": 52145,
+              "endMs": 52870
+            },
+            {
+              "field": "text",
+              "from": 751,
+              "to": 753,
+              "startMs": 52995,
+              "endMs": 53070
+            },
+            {
+              "field": "text",
+              "from": 754,
+              "to": 757,
+              "startMs": 53120,
+              "endMs": 53270
+            },
+            {
+              "field": "text",
+              "from": 758,
+              "to": 766,
+              "startMs": 53295,
+              "endMs": 53995
+            },
+            {
+              "field": "text",
+              "from": 769,
+              "to": 776,
+              "startMs": 54045,
+              "endMs": 54470
+            },
+            {
+              "field": "text",
+              "from": 777,
+              "to": 782,
+              "startMs": 54495,
+              "endMs": 54770
+            },
+            {
+              "field": "text",
+              "from": 783,
+              "to": 787,
+              "startMs": 54820,
+              "endMs": 54945
+            },
+            {
+              "field": "text",
+              "from": 788,
+              "to": 789,
+              "startMs": 54970,
+              "endMs": 54995
+            },
+            {
+              "field": "text",
+              "from": 790,
+              "to": 798,
+              "startMs": 55020,
+              "endMs": 55770
+            },
+            {
+              "field": "text",
+              "from": 800,
+              "to": 802,
+              "startMs": 55870,
+              "endMs": 55945
+            },
+            {
+              "field": "text",
+              "from": 803,
+              "to": 806,
+              "startMs": 55995,
+              "endMs": 56145
+            },
+            {
+              "field": "text",
+              "from": 807,
+              "to": 815,
+              "startMs": 56170,
+              "endMs": 56770
+            },
+            {
+              "field": "text",
+              "from": 818,
+              "to": 828,
+              "startMs": 56820,
+              "endMs": 57320
+            },
+            {
+              "field": "text",
+              "from": 829,
+              "to": 830,
+              "startMs": 57345,
+              "endMs": 57370
+            },
+            {
+              "field": "text",
+              "from": 831,
+              "to": 837,
+              "startMs": 57420,
+              "endMs": 57770
+            },
+            {
+              "field": "text",
+              "from": 838,
+              "to": 851,
+              "startMs": 57795,
+              "endMs": 58720
+            },
+            {
+              "field": "text",
+              "from": 852,
+              "to": 862,
+              "startMs": 58770,
+              "endMs": 59245
+            },
+            {
+              "field": "text",
+              "from": 863,
+              "to": 867,
+              "startMs": 59270,
+              "endMs": 59470
+            },
+            {
+              "field": "text",
+              "from": 868,
+              "to": 871,
+              "startMs": 59520,
+              "endMs": 59720
+            },
+            {
+              "field": "text",
+              "from": 872,
+              "to": 876,
+              "startMs": 59770,
+              "endMs": 59920
+            },
+            {
+              "field": "text",
+              "from": 877,
+              "to": 881,
+              "startMs": 59970,
+              "endMs": 60195
+            },
+            {
+              "field": "text",
+              "from": 882,
+              "to": 888,
+              "startMs": 60270,
+              "endMs": 60620
+            },
+            {
+              "field": "text",
+              "from": 890,
+              "to": 892,
+              "startMs": 60670,
+              "endMs": 60795
+            },
+            {
+              "field": "text",
+              "from": 893,
+              "to": 901,
+              "startMs": 60845,
+              "endMs": 61395
+            },
+            {
+              "field": "text",
+              "from": 902,
+              "to": 904,
+              "startMs": 61420,
+              "endMs": 61520
+            },
+            {
+              "field": "text",
+              "from": 905,
+              "to": 912,
+              "startMs": 61570,
+              "endMs": 62170
+            },
+            {
+              "field": "text",
+              "from": 913,
+              "to": 916,
+              "startMs": 62220,
+              "endMs": 62270
+            },
+            {
+              "field": "text",
+              "from": 917,
+              "to": 925,
+              "startMs": 62320,
+              "endMs": 62795
+            },
+            {
+              "field": "text",
+              "from": 926,
+              "to": 932,
+              "startMs": 62845,
+              "endMs": 63420
+            },
+            {
+              "field": "text",
+              "from": 933,
+              "to": 935,
+              "startMs": 63495,
+              "endMs": 63570
+            },
+            {
+              "field": "text",
+              "from": 936,
+              "to": 942,
+              "startMs": 63595,
+              "endMs": 64245
             }
           ],
-          "normalizedScript": "map err traduz o erro de conversão para a mensagem deste programa\nO operador\nextrai o valor em caso de sucesso ou retorna a falha da função imediatamente\nA função continua depois do\napenas quando há um número válido\nDeixe main decidir como apresentar a mensagem"
+          "normalizedScript": "Antes do próximo exemplo entenda quatro notações novas peça por peça Turbofish parse  <u32>( parse( sabe converter texto em vários tipos numéricos\nOs dois pontos seguidos de <u32> apelidado de *turbofish* dizem explicitamente converta este texto para u32\nClosure mínima\numa função anônima curta escrita entre barras verticais |parametro| corpo\nO *wildcard* indica recebo o erro original do parse mas não vou usar o objeto só troco pela mensagem em português dentro de map err(\n&'static str significa uma fatia de texto literal gravada direto dentro do binário viva do início ao fim do programa como use um número inteiro sem sinal\nOperador\nno fim da expressão atalho seguro sobre Result se deu Ok(valor entrega valor para a variável se deu Err(erro interrompe a função imediatamente retornando esse Err para quem chamou só funciona em funções que retornam Result ou Option"
         },
         "dora": {
           "src": "dora/propagar-com-interrogacao__0.mp3",
-          "durationMs": 19795,
-          "bytes": 158976,
+          "durationMs": 62655,
+          "bytes": 501888,
           "sampleRate": 24000,
           "words": [
             {
               "field": "text",
               "from": 0,
-              "to": 7,
+              "to": 5,
               "startMs": 310,
-              "endMs": 760
+              "endMs": 635
             },
             {
               "field": "text",
-              "from": 8,
-              "to": 14,
-              "startMs": 810,
-              "endMs": 1360
+              "from": 6,
+              "to": 8,
+              "startMs": 660,
+              "endMs": 735
             },
             {
               "field": "text",
-              "from": 15,
+              "from": 9,
               "to": 16,
-              "startMs": 1435,
-              "endMs": 1485
+              "startMs": 785,
+              "endMs": 1185
             },
             {
               "field": "text",
               "from": 17,
-              "to": 21,
-              "startMs": 1535,
-              "endMs": 1760
-            },
-            {
-              "field": "text",
-              "from": 22,
               "to": 24,
-              "startMs": 1785,
-              "endMs": 1860
+              "startMs": 1210,
+              "endMs": 1810
             },
             {
               "field": "text",
-              "from": 25,
-              "to": 34,
+              "from": 26,
+              "to": 33,
               "startMs": 1910,
-              "endMs": 2460
+              "endMs": 2385
             },
             {
               "field": "text",
-              "from": 35,
-              "to": 39,
-              "startMs": 2510,
-              "endMs": 2635
-            },
-            {
-              "field": "text",
-              "from": 40,
-              "to": 41,
-              "startMs": 2660,
+              "from": 34,
+              "to": 40,
+              "startMs": 2435,
               "endMs": 2685
             },
             {
               "field": "text",
-              "from": 42,
-              "to": 50,
+              "from": 41,
+              "to": 49,
               "startMs": 2710,
-              "endMs": 3360
+              "endMs": 3210
             },
             {
               "field": "text",
-              "from": 51,
-              "to": 56,
-              "startMs": 3410,
-              "endMs": 3635
+              "from": 50,
+              "to": 55,
+              "startMs": 3260,
+              "endMs": 3560
             },
             {
               "field": "text",
-              "from": 57,
-              "to": 65,
-              "startMs": 3685,
-              "endMs": 4260
+              "from": 56,
+              "to": 60,
+              "startMs": 3610,
+              "endMs": 3860
             },
             {
               "field": "text",
-              "from": 67,
-              "to": 68,
-              "startMs": 4815,
-              "endMs": 4890
+              "from": 61,
+              "to": 64,
+              "startMs": 3910,
+              "endMs": 4060
             },
             {
               "field": "text",
-              "from": 69,
-              "to": 77,
-              "startMs": 4915,
-              "endMs": 5665
+              "from": 65,
+              "to": 69,
+              "startMs": 4110,
+              "endMs": 4735
             },
             {
               "field": "text",
-              "from": 80,
-              "to": 86,
-              "startMs": 6145,
-              "endMs": 6495
+              "from": 73,
+              "to": 82,
+              "startMs": 4860,
+              "endMs": 5435
             },
             {
               "field": "text",
-              "from": 87,
-              "to": 88,
-              "startMs": 6520,
-              "endMs": 6545
-            },
-            {
-              "field": "text",
-              "from": 89,
-              "to": 94,
-              "startMs": 6595,
-              "endMs": 6895
-            },
-            {
-              "field": "text",
-              "from": 95,
+              "from": 83,
               "to": 97,
-              "startMs": 6920,
-              "endMs": 7095
+              "startMs": 5510,
+              "endMs": 6810
             },
             {
               "field": "text",
-              "from": 98,
-              "to": 102,
-              "startMs": 7145,
-              "endMs": 7445
+              "from": 100,
+              "to": 107,
+              "startMs": 6935,
+              "endMs": 7235
             },
             {
               "field": "text",
-              "from": 103,
-              "to": 105,
-              "startMs": 7470,
-              "endMs": 7545
-            },
-            {
-              "field": "text",
-              "from": 106,
+              "from": 109,
               "to": 113,
-              "startMs": 7595,
-              "endMs": 8295
+              "startMs": 7285,
+              "endMs": 7535
             },
             {
               "field": "text",
               "from": 114,
-              "to": 116,
-              "startMs": 8395,
-              "endMs": 8470
+              "to": 123,
+              "startMs": 7560,
+              "endMs": 8060
             },
             {
               "field": "text",
-              "from": 117,
-              "to": 124,
-              "startMs": 8520,
-              "endMs": 8995
+              "from": 124,
+              "to": 129,
+              "startMs": 8110,
+              "endMs": 8335
             },
             {
               "field": "text",
-              "from": 125,
-              "to": 126,
-              "startMs": 9045,
-              "endMs": 9095
-            },
-            {
-              "field": "text",
-              "from": 127,
+              "from": 130,
               "to": 132,
-              "startMs": 9170,
-              "endMs": 9420
+              "startMs": 8360,
+              "endMs": 8460
             },
             {
               "field": "text",
               "from": 133,
-              "to": 135,
-              "startMs": 9445,
-              "endMs": 9545
+              "to": 139,
+              "startMs": 8510,
+              "endMs": 8835
             },
             {
               "field": "text",
-              "from": 136,
-              "to": 142,
-              "startMs": 9595,
-              "endMs": 9995
+              "from": 140,
+              "to": 145,
+              "startMs": 8885,
+              "endMs": 9185
             },
             {
               "field": "text",
-              "from": 143,
-              "to": 156,
-              "startMs": 10045,
-              "endMs": 11095
+              "from": 146,
+              "to": 155,
+              "startMs": 9210,
+              "endMs": 9960
             },
             {
               "field": "text",
-              "from": 158,
+              "from": 157,
               "to": 159,
-              "startMs": 11650,
-              "endMs": 11700
+              "startMs": 10515,
+              "endMs": 10615
             },
             {
               "field": "text",
               "from": 160,
-              "to": 166,
-              "startMs": 11750,
-              "endMs": 12175
+              "to": 164,
+              "startMs": 10665,
+              "endMs": 10890
             },
             {
               "field": "text",
-              "from": 167,
-              "to": 175,
-              "startMs": 12225,
-              "endMs": 12725
+              "from": 165,
+              "to": 171,
+              "startMs": 10940,
+              "endMs": 11240
             },
             {
               "field": "text",
-              "from": 176,
-              "to": 182,
-              "startMs": 12750,
-              "endMs": 13225
+              "from": 172,
+              "to": 180,
+              "startMs": 11290,
+              "endMs": 11865
             },
             {
               "field": "text",
-              "from": 183,
-              "to": 185,
-              "startMs": 13275,
-              "endMs": 13475
+              "from": 181,
+              "to": 183,
+              "startMs": 11915,
+              "endMs": 11990
             },
             {
               "field": "text",
-              "from": 188,
-              "to": 194,
-              "startMs": 13930,
-              "endMs": 14380
+              "from": 184,
+              "to": 191,
+              "startMs": 12015,
+              "endMs": 12790
             },
             {
               "field": "text",
-              "from": 195,
-              "to": 201,
-              "startMs": 14430,
-              "endMs": 14730
+              "from": 193,
+              "to": 202,
+              "startMs": 12815,
+              "endMs": 13415
             },
             {
               "field": "text",
-              "from": 202,
-              "to": 204,
-              "startMs": 14780,
-              "endMs": 14805
+              "from": 203,
+              "to": 205,
+              "startMs": 13465,
+              "endMs": 13540
             },
             {
               "field": "text",
-              "from": 205,
-              "to": 207,
-              "startMs": 14830,
-              "endMs": 14905
+              "from": 206,
+              "to": 217,
+              "startMs": 13565,
+              "endMs": 15490
             },
             {
               "field": "text",
-              "from": 208,
-              "to": 214,
-              "startMs": 14955,
-              "endMs": 15280
+              "from": 219,
+              "to": 224,
+              "startMs": 15540,
+              "endMs": 15890
             },
             {
               "field": "text",
-              "from": 215,
-              "to": 221,
-              "startMs": 15330,
-              "endMs": 15905
-            },
-            {
-              "field": "text",
-              "from": 223,
-              "to": 228,
-              "startMs": 16460,
-              "endMs": 16785
-            },
-            {
-              "field": "text",
-              "from": 229,
-              "to": 233,
-              "startMs": 16835,
-              "endMs": 17210
-            },
-            {
-              "field": "text",
-              "from": 234,
-              "to": 241,
-              "startMs": 17260,
-              "endMs": 17885
+              "from": 225,
+              "to": 239,
+              "startMs": 15915,
+              "endMs": 17190
             },
             {
               "field": "text",
               "from": 242,
-              "to": 246,
-              "startMs": 17935,
-              "endMs": 18085
+              "to": 250,
+              "startMs": 17315,
+              "endMs": 17790
             },
             {
               "field": "text",
-              "from": 247,
-              "to": 257,
-              "startMs": 18110,
-              "endMs": 18735
+              "from": 251,
+              "to": 255,
+              "startMs": 17815,
+              "endMs": 18065
             },
             {
               "field": "text",
-              "from": 258,
-              "to": 259,
-              "startMs": 18760,
-              "endMs": 18785
+              "from": 256,
+              "to": 261,
+              "startMs": 18140,
+              "endMs": 18490
             },
             {
               "field": "text",
-              "from": 260,
-              "to": 268,
-              "startMs": 18810,
-              "endMs": 19635
+              "from": 262,
+              "to": 266,
+              "startMs": 18540,
+              "endMs": 18665
+            },
+            {
+              "field": "text",
+              "from": 267,
+              "to": 270,
+              "startMs": 18690,
+              "endMs": 19665
+            },
+            {
+              "field": "text",
+              "from": 275,
+              "to": 282,
+              "startMs": 20220,
+              "endMs": 20745
+            },
+            {
+              "field": "text",
+              "from": 283,
+              "to": 289,
+              "startMs": 20795,
+              "endMs": 21370
+            },
+            {
+              "field": "text",
+              "from": 301,
+              "to": 304,
+              "startMs": 21850,
+              "endMs": 22025
+            },
+            {
+              "field": "text",
+              "from": 305,
+              "to": 311,
+              "startMs": 22075,
+              "endMs": 22425
+            },
+            {
+              "field": "text",
+              "from": 312,
+              "to": 319,
+              "startMs": 22450,
+              "endMs": 22900
+            },
+            {
+              "field": "text",
+              "from": 320,
+              "to": 325,
+              "startMs": 22975,
+              "endMs": 23350
+            },
+            {
+              "field": "text",
+              "from": 326,
+              "to": 333,
+              "startMs": 23375,
+              "endMs": 23850
+            },
+            {
+              "field": "text",
+              "from": 334,
+              "to": 339,
+              "startMs": 23900,
+              "endMs": 24125
+            },
+            {
+              "field": "text",
+              "from": 340,
+              "to": 346,
+              "startMs": 24175,
+              "endMs": 24475
+            },
+            {
+              "field": "text",
+              "from": 347,
+              "to": 356,
+              "startMs": 24500,
+              "endMs": 25075
+            },
+            {
+              "field": "text",
+              "from": 357,
+              "to": 368,
+              "startMs": 25125,
+              "endMs": 25600
+            },
+            {
+              "field": "text",
+              "from": 369,
+              "to": 374,
+              "startMs": 25650,
+              "endMs": 26075
+            },
+            {
+              "field": "text",
+              "from": 376,
+              "to": 377,
+              "startMs": 26630,
+              "endMs": 26680
+            },
+            {
+              "field": "text",
+              "from": 381,
+              "to": 391,
+              "startMs": 26730,
+              "endMs": 28280
+            },
+            {
+              "field": "text",
+              "from": 393,
+              "to": 399,
+              "startMs": 28330,
+              "endMs": 28755
+            },
+            {
+              "field": "text",
+              "from": 401,
+              "to": 407,
+              "startMs": 28805,
+              "endMs": 29330
+            },
+            {
+              "field": "text",
+              "from": 408,
+              "to": 409,
+              "startMs": 29405,
+              "endMs": 29455
+            },
+            {
+              "field": "text",
+              "from": 410,
+              "to": 414,
+              "startMs": 29505,
+              "endMs": 29680
+            },
+            {
+              "field": "text",
+              "from": 415,
+              "to": 423,
+              "startMs": 29705,
+              "endMs": 30130
+            },
+            {
+              "field": "text",
+              "from": 424,
+              "to": 426,
+              "startMs": 30155,
+              "endMs": 30230
+            },
+            {
+              "field": "text",
+              "from": 427,
+              "to": 432,
+              "startMs": 30280,
+              "endMs": 31005
+            },
+            {
+              "field": "text",
+              "from": 434,
+              "to": 437,
+              "startMs": 31130,
+              "endMs": 31280
+            },
+            {
+              "field": "text",
+              "from": 438,
+              "to": 441,
+              "startMs": 31305,
+              "endMs": 31455
+            },
+            {
+              "field": "text",
+              "from": 442,
+              "to": 445,
+              "startMs": 31480,
+              "endMs": 31580
+            },
+            {
+              "field": "text",
+              "from": 446,
+              "to": 450,
+              "startMs": 31630,
+              "endMs": 31905
+            },
+            {
+              "field": "text",
+              "from": 451,
+              "to": 452,
+              "startMs": 31930,
+              "endMs": 31955
+            },
+            {
+              "field": "text",
+              "from": 453,
+              "to": 459,
+              "startMs": 31980,
+              "endMs": 32430
+            },
+            {
+              "field": "text",
+              "from": 462,
+              "to": 464,
+              "startMs": 32480,
+              "endMs": 32605
+            },
+            {
+              "field": "text",
+              "from": 465,
+              "to": 470,
+              "startMs": 32655,
+              "endMs": 32955
+            },
+            {
+              "field": "text",
+              "from": 471,
+              "to": 475,
+              "startMs": 33005,
+              "endMs": 33180
+            },
+            {
+              "field": "text",
+              "from": 476,
+              "to": 484,
+              "startMs": 33230,
+              "endMs": 34080
+            },
+            {
+              "field": "text",
+              "from": 485,
+              "to": 487,
+              "startMs": 34155,
+              "endMs": 34255
+            },
+            {
+              "field": "text",
+              "from": 488,
+              "to": 497,
+              "startMs": 34305,
+              "endMs": 34830
+            },
+            {
+              "field": "text",
+              "from": 499,
+              "to": 505,
+              "startMs": 34880,
+              "endMs": 35155
+            },
+            {
+              "field": "text",
+              "from": 506,
+              "to": 508,
+              "startMs": 35180,
+              "endMs": 35255
+            },
+            {
+              "field": "text",
+              "from": 509,
+              "to": 518,
+              "startMs": 35305,
+              "endMs": 35955
+            },
+            {
+              "field": "text",
+              "from": 526,
+              "to": 534,
+              "startMs": 36585,
+              "endMs": 37210
+            },
+            {
+              "field": "text",
+              "from": 535,
+              "to": 538,
+              "startMs": 37260,
+              "endMs": 38210
+            },
+            {
+              "field": "text",
+              "from": 540,
+              "to": 549,
+              "startMs": 38385,
+              "endMs": 38910
+            },
+            {
+              "field": "text",
+              "from": 550,
+              "to": 553,
+              "startMs": 38935,
+              "endMs": 39085
+            },
+            {
+              "field": "text",
+              "from": 554,
+              "to": 559,
+              "startMs": 39135,
+              "endMs": 39535
+            },
+            {
+              "field": "text",
+              "from": 560,
+              "to": 562,
+              "startMs": 39560,
+              "endMs": 39685
+            },
+            {
+              "field": "text",
+              "from": 563,
+              "to": 568,
+              "startMs": 39735,
+              "endMs": 40010
+            },
+            {
+              "field": "text",
+              "from": 569,
+              "to": 576,
+              "startMs": 40060,
+              "endMs": 40560
+            },
+            {
+              "field": "text",
+              "from": 577,
+              "to": 584,
+              "startMs": 40610,
+              "endMs": 41035
+            },
+            {
+              "field": "text",
+              "from": 585,
+              "to": 591,
+              "startMs": 41085,
+              "endMs": 41485
+            },
+            {
+              "field": "text",
+              "from": 592,
+              "to": 598,
+              "startMs": 41535,
+              "endMs": 41810
+            },
+            {
+              "field": "text",
+              "from": 599,
+              "to": 601,
+              "startMs": 41835,
+              "endMs": 41885
+            },
+            {
+              "field": "text",
+              "from": 602,
+              "to": 609,
+              "startMs": 41910,
+              "endMs": 42635
+            },
+            {
+              "field": "text",
+              "from": 611,
+              "to": 615,
+              "startMs": 42810,
+              "endMs": 43010
+            },
+            {
+              "field": "text",
+              "from": 616,
+              "to": 618,
+              "startMs": 43035,
+              "endMs": 43085
+            },
+            {
+              "field": "text",
+              "from": 619,
+              "to": 625,
+              "startMs": 43110,
+              "endMs": 43460
+            },
+            {
+              "field": "text",
+              "from": 626,
+              "to": 628,
+              "startMs": 43485,
+              "endMs": 43585
+            },
+            {
+              "field": "text",
+              "from": 629,
+              "to": 632,
+              "startMs": 43635,
+              "endMs": 43785
+            },
+            {
+              "field": "text",
+              "from": 633,
+              "to": 635,
+              "startMs": 43810,
+              "endMs": 43860
+            },
+            {
+              "field": "text",
+              "from": 636,
+              "to": 644,
+              "startMs": 43910,
+              "endMs": 44385
+            },
+            {
+              "field": "text",
+              "from": 646,
+              "to": 650,
+              "startMs": 44435,
+              "endMs": 44635
+            },
+            {
+              "field": "text",
+              "from": 652,
+              "to": 655,
+              "startMs": 44685,
+              "endMs": 44885
+            },
+            {
+              "field": "text",
+              "from": 656,
+              "to": 658,
+              "startMs": 44910,
+              "endMs": 44985
+            },
+            {
+              "field": "text",
+              "from": 659,
+              "to": 665,
+              "startMs": 45035,
+              "endMs": 45285
+            },
+            {
+              "field": "text",
+              "from": 666,
+              "to": 673,
+              "startMs": 45310,
+              "endMs": 45735
+            },
+            {
+              "field": "text",
+              "from": 674,
+              "to": 677,
+              "startMs": 45785,
+              "endMs": 45960
+            },
+            {
+              "field": "text",
+              "from": 678,
+              "to": 683,
+              "startMs": 46010,
+              "endMs": 46510
+            },
+            {
+              "field": "text",
+              "from": 689,
+              "to": 697,
+              "startMs": 47040,
+              "endMs": 47790
+            },
+            {
+              "field": "text",
+              "from": 701,
+              "to": 703,
+              "startMs": 48270,
+              "endMs": 48370
+            },
+            {
+              "field": "text",
+              "from": 704,
+              "to": 707,
+              "startMs": 48420,
+              "endMs": 48570
+            },
+            {
+              "field": "text",
+              "from": 708,
+              "to": 710,
+              "startMs": 48595,
+              "endMs": 48645
+            },
+            {
+              "field": "text",
+              "from": 711,
+              "to": 720,
+              "startMs": 48670,
+              "endMs": 49470
+            },
+            {
+              "field": "text",
+              "from": 723,
+              "to": 729,
+              "startMs": 49570,
+              "endMs": 49870
+            },
+            {
+              "field": "text",
+              "from": 730,
+              "to": 736,
+              "startMs": 49920,
+              "endMs": 50270
+            },
+            {
+              "field": "text",
+              "from": 737,
+              "to": 742,
+              "startMs": 50320,
+              "endMs": 50520
+            },
+            {
+              "field": "text",
+              "from": 743,
+              "to": 749,
+              "startMs": 50570,
+              "endMs": 51395
+            },
+            {
+              "field": "text",
+              "from": 751,
+              "to": 753,
+              "startMs": 51570,
+              "endMs": 51645
+            },
+            {
+              "field": "text",
+              "from": 754,
+              "to": 757,
+              "startMs": 51695,
+              "endMs": 51845
+            },
+            {
+              "field": "text",
+              "from": 758,
+              "to": 766,
+              "startMs": 51870,
+              "endMs": 52620
+            },
+            {
+              "field": "text",
+              "from": 769,
+              "to": 776,
+              "startMs": 52670,
+              "endMs": 53045
+            },
+            {
+              "field": "text",
+              "from": 777,
+              "to": 782,
+              "startMs": 53070,
+              "endMs": 53370
+            },
+            {
+              "field": "text",
+              "from": 783,
+              "to": 787,
+              "startMs": 53395,
+              "endMs": 53520
+            },
+            {
+              "field": "text",
+              "from": 788,
+              "to": 789,
+              "startMs": 53545,
+              "endMs": 53570
+            },
+            {
+              "field": "text",
+              "from": 790,
+              "to": 798,
+              "startMs": 53595,
+              "endMs": 54420
+            },
+            {
+              "field": "text",
+              "from": 800,
+              "to": 802,
+              "startMs": 54570,
+              "endMs": 54645
+            },
+            {
+              "field": "text",
+              "from": 803,
+              "to": 806,
+              "startMs": 54695,
+              "endMs": 54845
+            },
+            {
+              "field": "text",
+              "from": 807,
+              "to": 815,
+              "startMs": 54870,
+              "endMs": 55420
+            },
+            {
+              "field": "text",
+              "from": 818,
+              "to": 828,
+              "startMs": 55470,
+              "endMs": 55945
+            },
+            {
+              "field": "text",
+              "from": 829,
+              "to": 830,
+              "startMs": 55970,
+              "endMs": 55995
+            },
+            {
+              "field": "text",
+              "from": 831,
+              "to": 837,
+              "startMs": 56045,
+              "endMs": 56395
+            },
+            {
+              "field": "text",
+              "from": 838,
+              "to": 851,
+              "startMs": 56420,
+              "endMs": 57345
+            },
+            {
+              "field": "text",
+              "from": 852,
+              "to": 862,
+              "startMs": 57395,
+              "endMs": 57845
+            },
+            {
+              "field": "text",
+              "from": 863,
+              "to": 867,
+              "startMs": 57870,
+              "endMs": 58070
+            },
+            {
+              "field": "text",
+              "from": 868,
+              "to": 871,
+              "startMs": 58120,
+              "endMs": 58320
+            },
+            {
+              "field": "text",
+              "from": 872,
+              "to": 876,
+              "startMs": 58370,
+              "endMs": 58520
+            },
+            {
+              "field": "text",
+              "from": 877,
+              "to": 881,
+              "startMs": 58570,
+              "endMs": 58795
+            },
+            {
+              "field": "text",
+              "from": 882,
+              "to": 888,
+              "startMs": 58870,
+              "endMs": 59220
+            },
+            {
+              "field": "text",
+              "from": 890,
+              "to": 892,
+              "startMs": 59270,
+              "endMs": 59370
+            },
+            {
+              "field": "text",
+              "from": 893,
+              "to": 901,
+              "startMs": 59420,
+              "endMs": 59945
+            },
+            {
+              "field": "text",
+              "from": 902,
+              "to": 904,
+              "startMs": 59970,
+              "endMs": 60070
+            },
+            {
+              "field": "text",
+              "from": 905,
+              "to": 912,
+              "startMs": 60120,
+              "endMs": 60570
+            },
+            {
+              "field": "text",
+              "from": 913,
+              "to": 916,
+              "startMs": 60620,
+              "endMs": 60670
+            },
+            {
+              "field": "text",
+              "from": 917,
+              "to": 925,
+              "startMs": 60720,
+              "endMs": 61145
+            },
+            {
+              "field": "text",
+              "from": 926,
+              "to": 932,
+              "startMs": 61170,
+              "endMs": 61645
+            },
+            {
+              "field": "text",
+              "from": 933,
+              "to": 935,
+              "startMs": 61720,
+              "endMs": 61795
+            },
+            {
+              "field": "text",
+              "from": 936,
+              "to": 942,
+              "startMs": 61820,
+              "endMs": 62470
             }
           ],
-          "normalizedScript": "map err traduz o erro de conversão para a mensagem deste programa\nO operador\nextrai o valor em caso de sucesso ou retorna a falha da função imediatamente\nA função continua depois do\napenas quando há um número válido\nDeixe main decidir como apresentar a mensagem"
+          "normalizedScript": "Antes do próximo exemplo entenda quatro notações novas peça por peça Turbofish parse  <u32>( parse( sabe converter texto em vários tipos numéricos\nOs dois pontos seguidos de <u32> apelidado de *turbofish* dizem explicitamente converta este texto para u32\nClosure mínima\numa função anônima curta escrita entre barras verticais |parametro| corpo\nO *wildcard* indica recebo o erro original do parse mas não vou usar o objeto só troco pela mensagem em português dentro de map err(\n&'static str significa uma fatia de texto literal gravada direto dentro do binário viva do início ao fim do programa como use um número inteiro sem sinal\nOperador\nno fim da expressão atalho seguro sobre Result se deu Ok(valor entrega valor para a variável se deu Err(erro interrompe a função imediatamente retornando esse Err para quem chamou só funciona em funções que retornam Result ou Option"
         }
       }
     },
     {
       "id": "propagar-com-interrogacao:1",
+      "sectionId": "propagar-com-interrogacao",
+      "kind": "anatomy",
+      "label": "Anatomia: Anatomia da validação e propagação de erro com ?",
+      "textHash": "eeb93d73059a6c847dbc7f0d728cfe45e488d0621e91eb25101970395d140d5f",
+      "clipKey": "db840bfc2aba33f513d62393",
+      "audio": {
+        "santa": {
+          "src": "santa/propagar-com-interrogacao__1.mp3",
+          "durationMs": 39620,
+          "bytes": 317568,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "caption",
+              "from": 0,
+              "to": 8,
+              "startMs": 285,
+              "endMs": 860
+            },
+            {
+              "field": "caption",
+              "from": 9,
+              "to": 11,
+              "startMs": 885,
+              "endMs": 985
+            },
+            {
+              "field": "caption",
+              "from": 12,
+              "to": 21,
+              "startMs": 1010,
+              "endMs": 1635
+            },
+            {
+              "field": "caption",
+              "from": 22,
+              "to": 23,
+              "startMs": 1685,
+              "endMs": 1710
+            },
+            {
+              "field": "caption",
+              "from": 24,
+              "to": 34,
+              "startMs": 1760,
+              "endMs": 2335
+            },
+            {
+              "field": "caption",
+              "from": 35,
+              "to": 37,
+              "startMs": 2360,
+              "endMs": 2510
+            },
+            {
+              "field": "caption",
+              "from": 38,
+              "to": 42,
+              "startMs": 2560,
+              "endMs": 2835
+            },
+            {
+              "field": "caption",
+              "from": 43,
+              "to": 46,
+              "startMs": 2910,
+              "endMs": 3260
+            },
+            {
+              "field": "part:0:label",
+              "from": 0,
+              "to": 8,
+              "startMs": 3835,
+              "endMs": 4385
+            },
+            {
+              "field": "part:0:label",
+              "from": 9,
+              "to": 11,
+              "startMs": 4435,
+              "endMs": 4585
+            },
+            {
+              "field": "part:0:label",
+              "from": 12,
+              "to": 19,
+              "startMs": 4635,
+              "endMs": 5110
+            },
+            {
+              "field": "part:0:label",
+              "from": 20,
+              "to": 28,
+              "startMs": 5160,
+              "endMs": 6035
+            },
+            {
+              "field": "part:0:label",
+              "from": 30,
+              "to": 32,
+              "startMs": 6185,
+              "endMs": 6260
+            },
+            {
+              "field": "part:0:note",
+              "from": 0,
+              "to": 7,
+              "startMs": 6795,
+              "endMs": 7220
+            },
+            {
+              "field": "part:0:note",
+              "from": 8,
+              "to": 16,
+              "startMs": 7245,
+              "endMs": 7645
+            },
+            {
+              "field": "part:0:note",
+              "from": 17,
+              "to": 19,
+              "startMs": 7670,
+              "endMs": 7745
+            },
+            {
+              "field": "part:0:note",
+              "from": 20,
+              "to": 27,
+              "startMs": 7770,
+              "endMs": 8145
+            },
+            {
+              "field": "part:0:note",
+              "from": 28,
+              "to": 31,
+              "startMs": 8170,
+              "endMs": 8945
+            },
+            {
+              "field": "part:0:note",
+              "from": 32,
+              "to": 34,
+              "startMs": 8970,
+              "endMs": 9095
+            },
+            {
+              "field": "part:0:note",
+              "from": 35,
+              "to": 37,
+              "startMs": 9120,
+              "endMs": 9770
+            },
+            {
+              "field": "part:0:note",
+              "from": 39,
+              "to": 41,
+              "startMs": 9920,
+              "endMs": 9995
+            },
+            {
+              "field": "part:0:note",
+              "from": 42,
+              "to": 45,
+              "startMs": 10020,
+              "endMs": 10170
+            },
+            {
+              "field": "part:0:note",
+              "from": 46,
+              "to": 54,
+              "startMs": 10220,
+              "endMs": 10845
+            },
+            {
+              "field": "part:0:note",
+              "from": 55,
+              "to": 62,
+              "startMs": 10895,
+              "endMs": 11345
+            },
+            {
+              "field": "part:0:note",
+              "from": 63,
+              "to": 67,
+              "startMs": 11445,
+              "endMs": 11795
+            },
+            {
+              "field": "part:0:note",
+              "from": 69,
+              "to": 77,
+              "startMs": 11820,
+              "endMs": 12445
+            },
+            {
+              "field": "part:0:note",
+              "from": 78,
+              "to": 81,
+              "startMs": 12495,
+              "endMs": 13095
+            },
+            {
+              "field": "part:0:note",
+              "from": 83,
+              "to": 85,
+              "startMs": 13120,
+              "endMs": 13270
+            },
+            {
+              "field": "part:0:note",
+              "from": 86,
+              "to": 89,
+              "startMs": 13320,
+              "endMs": 13670
+            },
+            {
+              "field": "part:1:label",
+              "from": 0,
+              "to": 9,
+              "startMs": 14345,
+              "endMs": 14895
+            },
+            {
+              "field": "part:1:label",
+              "from": 10,
+              "to": 11,
+              "startMs": 14970,
+              "endMs": 15270
+            },
+            {
+              "field": "part:1:label",
+              "from": 12,
+              "to": 19,
+              "startMs": 15320,
+              "endMs": 15770
+            },
+            {
+              "field": "part:1:label",
+              "from": 20,
+              "to": 21,
+              "startMs": 15820,
+              "endMs": 16095
+            },
+            {
+              "field": "part:1:label",
+              "from": 22,
+              "to": 30,
+              "startMs": 16120,
+              "endMs": 16895
+            },
+            {
+              "field": "part:1:note",
+              "from": 0,
+              "to": 6,
+              "startMs": 17455,
+              "endMs": 17655
+            },
+            {
+              "field": "part:1:note",
+              "from": 7,
+              "to": 12,
+              "startMs": 17705,
+              "endMs": 17980
+            },
+            {
+              "field": "part:1:note",
+              "from": 13,
+              "to": 19,
+              "startMs": 18030,
+              "endMs": 18580
+            },
+            {
+              "field": "part:1:note",
+              "from": 21,
+              "to": 34,
+              "startMs": 18680,
+              "endMs": 19655
+            },
+            {
+              "field": "part:1:note",
+              "from": 36,
+              "to": 41,
+              "startMs": 19705,
+              "endMs": 20030
+            },
+            {
+              "field": "part:1:note",
+              "from": 42,
+              "to": 47,
+              "startMs": 20080,
+              "endMs": 20330
+            },
+            {
+              "field": "part:1:note",
+              "from": 48,
+              "to": 51,
+              "startMs": 20355,
+              "endMs": 21230
+            },
+            {
+              "field": "part:1:note",
+              "from": 53,
+              "to": 64,
+              "startMs": 21355,
+              "endMs": 21955
+            },
+            {
+              "field": "part:1:note",
+              "from": 70,
+              "to": 76,
+              "startMs": 22435,
+              "endMs": 22935
+            },
+            {
+              "field": "part:1:note",
+              "from": 77,
+              "to": 78,
+              "startMs": 23010,
+              "endMs": 23060
+            },
+            {
+              "field": "part:1:note",
+              "from": 79,
+              "to": 83,
+              "startMs": 23110,
+              "endMs": 23385
+            },
+            {
+              "field": "part:1:note",
+              "from": 84,
+              "to": 91,
+              "startMs": 23485,
+              "endMs": 24135
+            },
+            {
+              "field": "part:1:note",
+              "from": 95,
+              "to": 102,
+              "startMs": 24690,
+              "endMs": 25290
+            },
+            {
+              "field": "part:1:note",
+              "from": 103,
+              "to": 107,
+              "startMs": 25365,
+              "endMs": 25740
+            },
+            {
+              "field": "part:1:note",
+              "from": 112,
+              "to": 114,
+              "startMs": 26320,
+              "endMs": 26420
+            },
+            {
+              "field": "part:1:note",
+              "from": 115,
+              "to": 119,
+              "startMs": 26470,
+              "endMs": 26670
+            },
+            {
+              "field": "part:1:note",
+              "from": 120,
+              "to": 122,
+              "startMs": 26720,
+              "endMs": 26795
+            },
+            {
+              "field": "part:1:note",
+              "from": 123,
+              "to": 129,
+              "startMs": 26845,
+              "endMs": 27345
+            },
+            {
+              "field": "part:1:note",
+              "from": 131,
+              "to": 133,
+              "startMs": 27445,
+              "endMs": 27520
+            },
+            {
+              "field": "part:1:note",
+              "from": 134,
+              "to": 140,
+              "startMs": 27545,
+              "endMs": 27920
+            },
+            {
+              "field": "part:1:note",
+              "from": 141,
+              "to": 142,
+              "startMs": 27970,
+              "endMs": 28020
+            },
+            {
+              "field": "part:1:note",
+              "from": 143,
+              "to": 149,
+              "startMs": 28070,
+              "endMs": 28420
+            },
+            {
+              "field": "part:1:note",
+              "from": 150,
+              "to": 154,
+              "startMs": 28470,
+              "endMs": 28595
+            },
+            {
+              "field": "part:1:note",
+              "from": 155,
+              "to": 162,
+              "startMs": 28620,
+              "endMs": 29245
+            },
+            {
+              "field": "part:2:label",
+              "from": 0,
+              "to": 5,
+              "startMs": 29920,
+              "endMs": 30220
+            },
+            {
+              "field": "part:2:label",
+              "from": 6,
+              "to": 8,
+              "startMs": 30245,
+              "endMs": 30370
+            },
+            {
+              "field": "part:2:label",
+              "from": 9,
+              "to": 16,
+              "startMs": 30395,
+              "endMs": 30870
+            },
+            {
+              "field": "part:2:label",
+              "from": 17,
+              "to": 18,
+              "startMs": 30920,
+              "endMs": 31245
+            },
+            {
+              "field": "part:2:label",
+              "from": 19,
+              "to": 26,
+              "startMs": 31295,
+              "endMs": 31745
+            },
+            {
+              "field": "part:2:label",
+              "from": 27,
+              "to": 29,
+              "startMs": 31770,
+              "endMs": 32370
+            },
+            {
+              "field": "part:2:note",
+              "from": 0,
+              "to": 3,
+              "startMs": 32955,
+              "endMs": 33080
+            },
+            {
+              "field": "part:2:note",
+              "from": 4,
+              "to": 5,
+              "startMs": 33105,
+              "endMs": 33130
+            },
+            {
+              "field": "part:2:note",
+              "from": 6,
+              "to": 12,
+              "startMs": 33180,
+              "endMs": 33505
+            },
+            {
+              "field": "part:2:note",
+              "from": 13,
+              "to": 19,
+              "startMs": 33555,
+              "endMs": 33880
+            },
+            {
+              "field": "part:2:note",
+              "from": 20,
+              "to": 22,
+              "startMs": 33905,
+              "endMs": 34030
+            },
+            {
+              "field": "part:2:note",
+              "from": 23,
+              "to": 27,
+              "startMs": 34080,
+              "endMs": 34555
+            },
+            {
+              "field": "part:2:note",
+              "from": 29,
+              "to": 36,
+              "startMs": 34655,
+              "endMs": 35105
+            },
+            {
+              "field": "part:2:note",
+              "from": 37,
+              "to": 38,
+              "startMs": 35155,
+              "endMs": 35430
+            },
+            {
+              "field": "part:2:note",
+              "from": 39,
+              "to": 42,
+              "startMs": 35480,
+              "endMs": 35605
+            },
+            {
+              "field": "part:2:note",
+              "from": 43,
+              "to": 49,
+              "startMs": 35655,
+              "endMs": 36105
+            },
+            {
+              "field": "part:2:note",
+              "from": 50,
+              "to": 54,
+              "startMs": 36155,
+              "endMs": 36530
+            },
+            {
+              "field": "part:2:note",
+              "from": 60,
+              "to": 62,
+              "startMs": 37135,
+              "endMs": 37210
+            },
+            {
+              "field": "part:2:note",
+              "from": 63,
+              "to": 69,
+              "startMs": 37260,
+              "endMs": 37710
+            },
+            {
+              "field": "part:2:note",
+              "from": 71,
+              "to": 79,
+              "startMs": 37760,
+              "endMs": 38210
+            },
+            {
+              "field": "part:2:note",
+              "from": 80,
+              "to": 87,
+              "startMs": 38235,
+              "endMs": 38685
+            },
+            {
+              "field": "part:2:note",
+              "from": 88,
+              "to": 90,
+              "startMs": 38710,
+              "endMs": 38835
+            },
+            {
+              "field": "part:2:note",
+              "from": 91,
+              "to": 93,
+              "startMs": 38860,
+              "endMs": 39435
+            }
+          ],
+          "normalizedScript": "Anatomia da validação e propagação de erro com\nContrato de retorno Result<T e >\nPromete devolver um inteiro u32 em Ok ou uma mensagem literal fixa &'static str em Err\nTurbofish mais closure mais operador\ntrim() limpa bordas parse  <u32>( tenta virar u32 map err(| |\ntraduz o erro técnico\ndevolve Err(\nna hora se falhar ou extrai o número para minutos\nRegra de negócio mais retorno Ok\nCom o número válido em mãos rejeita zero com return Err(\nse passar embrulha minutos em Ok"
+        },
+        "dora": {
+          "src": "dora/propagar-com-interrogacao__1.mp3",
+          "durationMs": 38395,
+          "bytes": 307776,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "caption",
+              "from": 0,
+              "to": 8,
+              "startMs": 285,
+              "endMs": 860
+            },
+            {
+              "field": "caption",
+              "from": 9,
+              "to": 11,
+              "startMs": 885,
+              "endMs": 985
+            },
+            {
+              "field": "caption",
+              "from": 12,
+              "to": 21,
+              "startMs": 1010,
+              "endMs": 1685
+            },
+            {
+              "field": "caption",
+              "from": 22,
+              "to": 23,
+              "startMs": 1735,
+              "endMs": 1760
+            },
+            {
+              "field": "caption",
+              "from": 24,
+              "to": 34,
+              "startMs": 1810,
+              "endMs": 2385
+            },
+            {
+              "field": "caption",
+              "from": 35,
+              "to": 37,
+              "startMs": 2410,
+              "endMs": 2560
+            },
+            {
+              "field": "caption",
+              "from": 38,
+              "to": 42,
+              "startMs": 2610,
+              "endMs": 2835
+            },
+            {
+              "field": "caption",
+              "from": 43,
+              "to": 46,
+              "startMs": 2885,
+              "endMs": 3235
+            },
+            {
+              "field": "part:0:label",
+              "from": 0,
+              "to": 8,
+              "startMs": 3835,
+              "endMs": 4385
+            },
+            {
+              "field": "part:0:label",
+              "from": 9,
+              "to": 11,
+              "startMs": 4410,
+              "endMs": 4535
+            },
+            {
+              "field": "part:0:label",
+              "from": 12,
+              "to": 19,
+              "startMs": 4585,
+              "endMs": 5010
+            },
+            {
+              "field": "part:0:label",
+              "from": 20,
+              "to": 28,
+              "startMs": 5060,
+              "endMs": 5885
+            },
+            {
+              "field": "part:0:label",
+              "from": 30,
+              "to": 32,
+              "startMs": 6060,
+              "endMs": 6160
+            },
+            {
+              "field": "part:0:note",
+              "from": 0,
+              "to": 7,
+              "startMs": 6720,
+              "endMs": 7145
+            },
+            {
+              "field": "part:0:note",
+              "from": 8,
+              "to": 16,
+              "startMs": 7170,
+              "endMs": 7570
+            },
+            {
+              "field": "part:0:note",
+              "from": 17,
+              "to": 19,
+              "startMs": 7595,
+              "endMs": 7670
+            },
+            {
+              "field": "part:0:note",
+              "from": 20,
+              "to": 27,
+              "startMs": 7695,
+              "endMs": 8070
+            },
+            {
+              "field": "part:0:note",
+              "from": 28,
+              "to": 31,
+              "startMs": 8095,
+              "endMs": 8795
+            },
+            {
+              "field": "part:0:note",
+              "from": 32,
+              "to": 34,
+              "startMs": 8820,
+              "endMs": 8920
+            },
+            {
+              "field": "part:0:note",
+              "from": 35,
+              "to": 37,
+              "startMs": 8945,
+              "endMs": 9645
+            },
+            {
+              "field": "part:0:note",
+              "from": 39,
+              "to": 41,
+              "startMs": 9845,
+              "endMs": 9920
+            },
+            {
+              "field": "part:0:note",
+              "from": 42,
+              "to": 45,
+              "startMs": 9945,
+              "endMs": 10070
+            },
+            {
+              "field": "part:0:note",
+              "from": 46,
+              "to": 54,
+              "startMs": 10120,
+              "endMs": 10695
+            },
+            {
+              "field": "part:0:note",
+              "from": 55,
+              "to": 62,
+              "startMs": 10720,
+              "endMs": 11145
+            },
+            {
+              "field": "part:0:note",
+              "from": 63,
+              "to": 67,
+              "startMs": 11245,
+              "endMs": 11570
+            },
+            {
+              "field": "part:0:note",
+              "from": 69,
+              "to": 77,
+              "startMs": 11595,
+              "endMs": 12170
+            },
+            {
+              "field": "part:0:note",
+              "from": 78,
+              "to": 81,
+              "startMs": 12220,
+              "endMs": 12770
+            },
+            {
+              "field": "part:0:note",
+              "from": 83,
+              "to": 85,
+              "startMs": 12795,
+              "endMs": 12945
+            },
+            {
+              "field": "part:0:note",
+              "from": 86,
+              "to": 89,
+              "startMs": 12995,
+              "endMs": 13345
+            },
+            {
+              "field": "part:1:label",
+              "from": 0,
+              "to": 9,
+              "startMs": 14020,
+              "endMs": 14595
+            },
+            {
+              "field": "part:1:label",
+              "from": 10,
+              "to": 11,
+              "startMs": 14670,
+              "endMs": 14970
+            },
+            {
+              "field": "part:1:label",
+              "from": 12,
+              "to": 19,
+              "startMs": 15020,
+              "endMs": 15470
+            },
+            {
+              "field": "part:1:label",
+              "from": 20,
+              "to": 21,
+              "startMs": 15520,
+              "endMs": 15770
+            },
+            {
+              "field": "part:1:label",
+              "from": 22,
+              "to": 30,
+              "startMs": 15795,
+              "endMs": 16470
+            },
+            {
+              "field": "part:1:note",
+              "from": 0,
+              "to": 6,
+              "startMs": 17030,
+              "endMs": 17230
+            },
+            {
+              "field": "part:1:note",
+              "from": 7,
+              "to": 12,
+              "startMs": 17255,
+              "endMs": 17505
+            },
+            {
+              "field": "part:1:note",
+              "from": 13,
+              "to": 19,
+              "startMs": 17555,
+              "endMs": 18055
+            },
+            {
+              "field": "part:1:note",
+              "from": 21,
+              "to": 34,
+              "startMs": 18155,
+              "endMs": 19105
+            },
+            {
+              "field": "part:1:note",
+              "from": 36,
+              "to": 41,
+              "startMs": 19155,
+              "endMs": 19430
+            },
+            {
+              "field": "part:1:note",
+              "from": 42,
+              "to": 47,
+              "startMs": 19480,
+              "endMs": 19730
+            },
+            {
+              "field": "part:1:note",
+              "from": 48,
+              "to": 51,
+              "startMs": 19755,
+              "endMs": 20630
+            },
+            {
+              "field": "part:1:note",
+              "from": 53,
+              "to": 64,
+              "startMs": 20755,
+              "endMs": 21380
+            },
+            {
+              "field": "part:1:note",
+              "from": 70,
+              "to": 76,
+              "startMs": 21860,
+              "endMs": 22360
+            },
+            {
+              "field": "part:1:note",
+              "from": 77,
+              "to": 78,
+              "startMs": 22410,
+              "endMs": 22460
+            },
+            {
+              "field": "part:1:note",
+              "from": 79,
+              "to": 83,
+              "startMs": 22510,
+              "endMs": 22735
+            },
+            {
+              "field": "part:1:note",
+              "from": 84,
+              "to": 91,
+              "startMs": 22810,
+              "endMs": 23460
+            },
+            {
+              "field": "part:1:note",
+              "from": 95,
+              "to": 102,
+              "startMs": 24015,
+              "endMs": 24490
+            },
+            {
+              "field": "part:1:note",
+              "from": 103,
+              "to": 107,
+              "startMs": 24565,
+              "endMs": 24940
+            },
+            {
+              "field": "part:1:note",
+              "from": 112,
+              "to": 114,
+              "startMs": 25495,
+              "endMs": 25595
+            },
+            {
+              "field": "part:1:note",
+              "from": 115,
+              "to": 119,
+              "startMs": 25645,
+              "endMs": 25845
+            },
+            {
+              "field": "part:1:note",
+              "from": 120,
+              "to": 122,
+              "startMs": 25895,
+              "endMs": 25970
+            },
+            {
+              "field": "part:1:note",
+              "from": 123,
+              "to": 129,
+              "startMs": 26020,
+              "endMs": 26495
+            },
+            {
+              "field": "part:1:note",
+              "from": 131,
+              "to": 133,
+              "startMs": 26595,
+              "endMs": 26670
+            },
+            {
+              "field": "part:1:note",
+              "from": 134,
+              "to": 140,
+              "startMs": 26695,
+              "endMs": 27070
+            },
+            {
+              "field": "part:1:note",
+              "from": 141,
+              "to": 142,
+              "startMs": 27095,
+              "endMs": 27120
+            },
+            {
+              "field": "part:1:note",
+              "from": 143,
+              "to": 149,
+              "startMs": 27170,
+              "endMs": 27470
+            },
+            {
+              "field": "part:1:note",
+              "from": 150,
+              "to": 154,
+              "startMs": 27520,
+              "endMs": 27645
+            },
+            {
+              "field": "part:1:note",
+              "from": 155,
+              "to": 162,
+              "startMs": 27670,
+              "endMs": 28320
+            },
+            {
+              "field": "part:2:label",
+              "from": 0,
+              "to": 5,
+              "startMs": 28995,
+              "endMs": 29295
+            },
+            {
+              "field": "part:2:label",
+              "from": 6,
+              "to": 8,
+              "startMs": 29320,
+              "endMs": 29420
+            },
+            {
+              "field": "part:2:label",
+              "from": 9,
+              "to": 16,
+              "startMs": 29445,
+              "endMs": 29920
+            },
+            {
+              "field": "part:2:label",
+              "from": 17,
+              "to": 18,
+              "startMs": 29970,
+              "endMs": 30270
+            },
+            {
+              "field": "part:2:label",
+              "from": 19,
+              "to": 26,
+              "startMs": 30320,
+              "endMs": 30745
+            },
+            {
+              "field": "part:2:label",
+              "from": 27,
+              "to": 29,
+              "startMs": 30770,
+              "endMs": 31345
+            },
+            {
+              "field": "part:2:note",
+              "from": 0,
+              "to": 3,
+              "startMs": 31930,
+              "endMs": 32055
+            },
+            {
+              "field": "part:2:note",
+              "from": 4,
+              "to": 5,
+              "startMs": 32080,
+              "endMs": 32105
+            },
+            {
+              "field": "part:2:note",
+              "from": 6,
+              "to": 12,
+              "startMs": 32155,
+              "endMs": 32505
+            },
+            {
+              "field": "part:2:note",
+              "from": 13,
+              "to": 19,
+              "startMs": 32555,
+              "endMs": 32880
+            },
+            {
+              "field": "part:2:note",
+              "from": 20,
+              "to": 22,
+              "startMs": 32905,
+              "endMs": 33005
+            },
+            {
+              "field": "part:2:note",
+              "from": 23,
+              "to": 27,
+              "startMs": 33055,
+              "endMs": 33505
+            },
+            {
+              "field": "part:2:note",
+              "from": 29,
+              "to": 36,
+              "startMs": 33605,
+              "endMs": 34055
+            },
+            {
+              "field": "part:2:note",
+              "from": 37,
+              "to": 38,
+              "startMs": 34105,
+              "endMs": 34355
+            },
+            {
+              "field": "part:2:note",
+              "from": 39,
+              "to": 42,
+              "startMs": 34405,
+              "endMs": 34530
+            },
+            {
+              "field": "part:2:note",
+              "from": 43,
+              "to": 49,
+              "startMs": 34580,
+              "endMs": 34980
+            },
+            {
+              "field": "part:2:note",
+              "from": 50,
+              "to": 54,
+              "startMs": 35030,
+              "endMs": 35405
+            },
+            {
+              "field": "part:2:note",
+              "from": 60,
+              "to": 62,
+              "startMs": 36010,
+              "endMs": 36085
+            },
+            {
+              "field": "part:2:note",
+              "from": 63,
+              "to": 69,
+              "startMs": 36135,
+              "endMs": 36610
+            },
+            {
+              "field": "part:2:note",
+              "from": 71,
+              "to": 79,
+              "startMs": 36660,
+              "endMs": 37085
+            },
+            {
+              "field": "part:2:note",
+              "from": 80,
+              "to": 87,
+              "startMs": 37110,
+              "endMs": 37510
+            },
+            {
+              "field": "part:2:note",
+              "from": 88,
+              "to": 90,
+              "startMs": 37535,
+              "endMs": 37635
+            },
+            {
+              "field": "part:2:note",
+              "from": 91,
+              "to": 93,
+              "startMs": 37660,
+              "endMs": 38210
+            }
+          ],
+          "normalizedScript": "Anatomia da validação e propagação de erro com\nContrato de retorno Result<T e >\nPromete devolver um inteiro u32 em Ok ou uma mensagem literal fixa &'static str em Err\nTurbofish mais closure mais operador\ntrim() limpa bordas parse  <u32>( tenta virar u32 map err(| |\ntraduz o erro técnico\ndevolve Err(\nna hora se falhar ou extrai o número para minutos\nRegra de negócio mais retorno Ok\nCom o número válido em mãos rejeita zero com return Err(\nse passar embrulha minutos em Ok"
+        }
+      },
+      "interactiveKind": "anatomy"
+    },
+    {
+      "id": "propagar-com-interrogacao:2",
       "sectionId": "propagar-com-interrogacao",
       "kind": "code-caption",
       "label": "Legenda de código",
@@ -4511,7 +8363,7 @@
       "clipKey": "58a8b0c1814325f8e5b4dfad",
       "audio": {
         "santa": {
-          "src": "santa/propagar-com-interrogacao__1.mp3",
+          "src": "santa/propagar-com-interrogacao__2.mp3",
           "durationMs": 3720,
           "bytes": 30336,
           "sampleRate": 24000,
@@ -4583,7 +8435,7 @@
           "normalizedScript": "Converta texto e valide a duração para este cadastro"
         },
         "dora": {
-          "src": "dora/propagar-com-interrogacao__1.mp3",
+          "src": "dora/propagar-com-interrogacao__2.mp3",
           "durationMs": 3645,
           "bytes": 29760,
           "sampleRate": 24000,
@@ -4657,7 +8509,7 @@
       }
     },
     {
-      "id": "propagar-com-interrogacao:2",
+      "id": "propagar-com-interrogacao:3",
       "sectionId": "propagar-com-interrogacao",
       "kind": "order",
       "label": "Atividade: ordenação",
@@ -4665,7 +8517,7 @@
       "clipKey": "d2a64f14f7bf9b8c7c68bfd7",
       "audio": {
         "santa": {
-          "src": "santa/propagar-com-interrogacao__2.mp3",
+          "src": "santa/propagar-com-interrogacao__3.mp3",
           "durationMs": 4445,
           "bytes": 36288,
           "sampleRate": 24000,
@@ -4744,7 +8596,7 @@
           "normalizedScript": "Ordene as ações realizadas para uma entrada válida de duração"
         },
         "dora": {
-          "src": "dora/propagar-com-interrogacao__2.mp3",
+          "src": "dora/propagar-com-interrogacao__3.mp3",
           "durationMs": 4245,
           "bytes": 34560,
           "sampleRate": 24000,

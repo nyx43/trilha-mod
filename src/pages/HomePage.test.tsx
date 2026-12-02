@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import HomePage from './HomePage';
@@ -32,7 +32,7 @@ describe('HomePage (itens 16 e 17)', () => {
     expect(screen.getByRole('heading', { name: 'Catálogo de aulas' })).toBeInTheDocument();
   });
 
-  it('direciona "Relate um problema" para as issues do fork mantendo os créditos do projeto original', () => {
+  it('usa o GitHub do Trilha Mod na navegação e mantém um link explícito para o projeto original', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <HomePage />
@@ -48,7 +48,34 @@ describe('HomePage (itens 16 e 17)', () => {
       'https://github.com/nyx43/trilha-mod/blob/main/CONTRIBUTING.md',
     );
 
-    const upstreamLink = screen.getByRole('link', { name: /Ver no GitHub/i });
+    const repository = 'https://github.com/nyx43/trilha-mod';
+    expect(screen.getByRole('link', { name: 'GitHub do Trilha Mod' })).toHaveAttribute(
+      'href',
+      repository,
+    );
+    expect(screen.getByRole('link', { name: 'Código no GitHub' })).toHaveAttribute(
+      'href',
+      repository,
+    );
+    expect(screen.getByRole('link', { name: /Ver no GitHub/i })).toHaveAttribute(
+      'href',
+      repository,
+    );
+    expect(screen.getByRole('link', { name: /Dar uma estrela/i })).toHaveAttribute(
+      'href',
+      repository,
+    );
+    expect(screen.queryByRole('link', { name: /Instagram/i })).not.toBeInTheDocument();
+
+    const upstreamLink = screen.getByRole('link', { name: 'Trilha Info, o projeto original' });
     expect(upstreamLink).toHaveAttribute('href', 'https://github.com/flaviojmendes/trilhainfo');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menu principal' }));
+    const menu = within(screen.getByRole('dialog', { name: 'Menu principal' }));
+    expect(menu.getByRole('link', { name: 'GitHub do Trilha Mod' })).toHaveAttribute(
+      'href',
+      repository,
+    );
+    expect(menu.queryByRole('link', { name: /Instagram/i })).not.toBeInTheDocument();
   });
 });

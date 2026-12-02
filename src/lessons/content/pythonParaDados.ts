@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Quase todo trabalho com dados começa com um arquivo que alguém exportou: a planilha de vendas da loja, o CSV do DATASUS, o JSON de uma API. Esses arquivos chegam com espaços sobrando, vírgula no lugar de ponto, datas em formatos diferentes e células vazias. Nesta aula você vai escrever, com Python puro, o programa que lê esse arquivo, separa o que presta do que não presta e entrega um resumo confiável. É o primeiro pipeline de verdade da sua carreira.',
   sections: [
     {
@@ -106,6 +107,16 @@ print('Total de linhas:', len(linhas))
         {
           type: 'text',
           text: "Você já sabe que **tudo que sai de um CSV é texto** e que é preciso converter antes de calcular. O que muda com dados reais é que, antes de converter, quase sempre é preciso **limpar**: `float('12,50')` quebra por causa da vírgula, e uma cidade escrita `' Recife '` não é igual a `'Recife'` na hora de agrupar.",
+        },
+        {
+          type: 'text',
+          text: '`strip()` retira espaços das bordas. `replace(",", ".")` troca a vírgula por ponto no formato simples do exemplo; não resolve separadores de milhar nem valida qualquer moeda. Converta depois de reconhecer o formato na origem. Para dinheiro real, declare a política de representação e arredondamento.',
+        },
+        {
+          type: 'reveal',
+          question: 'Que resultado você espera para campo vazio, zero e texto malformado?',
+          answer:
+            'Vazio indica ausência; zero é um valor utilizável; texto inválido deve ir a uma rejeição com motivo. Preserve o original para conferir a decisão.',
         },
         {
           type: 'trace',

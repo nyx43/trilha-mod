@@ -1,5 +1,5 @@
 import { useAuth0 } from '@auth0/auth0-react';
-import { FaGithub, FaInstagram } from 'react-icons/fa';
+import { FaGithub } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import {
   Drawer,
@@ -11,6 +11,7 @@ import {
 } from '../Drawer';
 import { siteLinks } from '../Header';
 import { logoutSession } from '../../auth/apiSession';
+import { forkRepositoryUrl } from '../../config/site';
 import { isOfflineApp } from '../../runtime/mode';
 
 export default function MobileMenu() {
@@ -33,7 +34,7 @@ const HeaderDrawer = () => {
     <Drawer position="left">
       <DrawerTitle className="sr-only">Menu principal</DrawerTitle>
       <DrawerDescription className="sr-only">
-        Navegação e links da comunidade Trilha Info.
+        Navegação e link do repositório do Trilha Mod.
       </DrawerDescription>
       <div className="mobile-menu">
         <img className="mobile-menu-logo" src="/logo.png" alt="Trilha Info" />
@@ -77,13 +78,8 @@ const HeaderDrawer = () => {
         </nav>
         <ul className="mobile-menu-social">
           <li>
-            <a target="_blank" href="https://github.com/flaviojmendes/trilhainfo" rel="noreferrer">
-              <FaGithub aria-hidden="true" /> Github
-            </a>
-          </li>
-          <li>
-            <a target="_blank" href="https://instagram.com/trilhainfo" rel="noreferrer">
-              <FaInstagram aria-hidden="true" /> Instagram
+            <a target="_blank" href={forkRepositoryUrl} rel="noreferrer">
+              <FaGithub aria-hidden="true" /> GitHub do Trilha Mod
             </a>
           </li>
         </ul>

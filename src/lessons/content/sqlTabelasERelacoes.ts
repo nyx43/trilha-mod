@@ -47,6 +47,7 @@ const columnInfo = (table: string) =>
   `const info = run("PRAGMA table_info(${table})"); const cols = info ? info.rows : [];`;
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Na aula anterior você fez perguntas a uma tabela que já existia. Agora você passa para o outro lado: decidir como os dados são guardados. Uma tabela mal desenhada deixa entrar um pedido sem cliente, um e-mail repetido ou um Pix que sai de uma conta e não chega na outra. As regras que você aprende aqui são as que protegem o dinheiro e os dados de quem usa o sistema, e são assunto certo em entrevista de backend e de dados.',
   sections: [
     {
@@ -391,6 +392,16 @@ export const content: LessonContent = {
                 'nome       | pedido | valor\nAna Souza  |     10 |   120\nAna Souza  |     11 |    80\nBruno Lima |     12 |    45\nCarla Dias |   NULL |  NULL\nDavi Melo  |     13 |    60',
             },
           ],
+        },
+        {
+          type: 'text',
+          text: 'A condição `ON` diz como ligar as linhas. Um `INNER JOIN` produz somente pares encontrados. Um `LEFT JOIN` também conserva as linhas da tabela à esquerda sem par e preenche o lado direito com `NULL`. Para contar filhos reais, conte a chave do lado direito em vez de `COUNT(*)`.',
+        },
+        {
+          type: 'reveal',
+          question: 'Qual junção permite mostrar também clientes sem pedido?',
+          answer:
+            'A junção à esquerda, com clientes no lado esquerdo. Confirme que a contagem usa uma coluna de pedido que nunca é nula quando existe correspondência.',
         },
         {
           type: 'sql',

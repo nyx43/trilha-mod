@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
+import { forkRepository, forkRepositoryApiUrl } from '../../config/site';
 import { isOfflineApp } from '../../runtime/mode';
 
-const repository = 'flaviojmendes/trilhainfo';
 const cacheKey = 'trilha:github-stars';
 const maxAge = 12 * 60 * 60 * 1000;
 
 function cached(): number | undefined {
   try {
     const value = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-    if (value && Date.now() - value.at < maxAge && typeof value.stars === 'number')
+    if (
+      value?.repository === forkRepository &&
+      Date.now() - value.at < maxAge &&
+      typeof value.stars === 'number'
+    )
       return value.stars;
   } catch {
     // Storage can be unavailable or hold stale data; fetch again.
@@ -22,7 +26,7 @@ export function useGithubStars(): number | undefined {
   useEffect(() => {
     if (isOfflineApp() || stars !== undefined) return;
     const controller = new AbortController();
-    fetch(`https://api.github.com/repos/${repository}`, { signal: controller.signal })
+    fetch(forkRepositoryApiUrl, { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : undefined))
       .then((body) => {
         if (typeof body?.stargazers_count !== 'number') return;
@@ -30,7 +34,11 @@ export function useGithubStars(): number | undefined {
         try {
           localStorage.setItem(
             cacheKey,
-            JSON.stringify({ stars: body.stargazers_count, at: Date.now() }),
+            JSON.stringify({
+              repository: forkRepository,
+              stars: body.stargazers_count,
+              at: Date.now(),
+            }),
           );
         } catch {
           // Not caching is fine.

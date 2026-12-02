@@ -44,6 +44,7 @@ const vigiarIntervalos = `if (!window.__intervalos) {
 }`;
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Aquele número entre parênteses no título da aba do WhatsApp Web, o cronômetro do Pomodoro, o campo de busca que já abre com o cursor piscando: nada disso é desenhar a tela. É o React conversando com coisas que ficam fora dele. Fazer isso do jeito certo evita os bugs mais chatos de React, como timers que aceleram sozinhos e telas que piscam sem parar.',
   sections: [
     {
@@ -630,8 +631,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<Perfil />);`,
 if (!ir) return false;
 if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 ir.click();
-await esperar(60);
-return document.activeElement?.id === 'busca';`),
+return await ate(() => document.activeElement?.id === 'busca', 600);`),
             },
             {
               label: 'Ao clicar em **Editar nome**, o campo de nome já aparece com foco',
@@ -639,8 +639,7 @@ return document.activeElement?.id === 'busca';`),
 if (!editar) return false;
 if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 editar.click();
-await esperar(120);
-const focou = document.activeElement?.id === 'nome';
+const focou = await ate(() => document.activeElement?.id === 'nome', 800);
 const salvar = botao('Salvar');
 if (salvar) salvar.click();
 await esperar(60);

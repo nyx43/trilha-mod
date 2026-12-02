@@ -1,7 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  revision: 2,
+  revision: 4,
   hook: 'Imagine um cliente clicando em "Finalizar Compra" na Black Friday e a requisição HTTP ficar presa 18 segundos esperando o serviço de e-mail, a emissão de nota fiscal na prefeitura e o antifraude responderem em cadeia — e se o servidor de e-mail piscar, a venda inteira falha. **Mensageria assíncrona com RabbitMQ** resolve esse acoplamento temporal, mas traz novos desafios reais: mensagens duplicadas, venenosas e consistência eventual.',
   sections: [
     {
@@ -10,7 +10,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Na comunicação **síncrona** (REST/HTTP direto), o cliente bloqueia aguardando resposta imediata e todos os serviços da cadeia precisam estar no ar ao mesmo tempo. Na comunicação **assíncrona com broker** (RabbitMQ / AMQP), o produtor publica um evento e responde `202 Accepted` em milissegundos; os consumidores processam no seu próprio ritmo, mesmo sob picos de tráfego ou reinícios.',
+          text: 'Na comunicação **síncrona**, a operação que fez o pedido precisa esperar o resultado para seguir. Na **assíncrona**, ela pode seguir enquanto o trabalho está pendente. Um cliente pode usar HTTP para cadastrar um usuário e receber a confirmação do cadastro na hora. O servidor pode agendar o e-mail em uma fila e enviá-lo depois.',
         },
         {
           type: 'table',
@@ -44,6 +44,238 @@ export const content: LessonContent = {
           tone: 'warning',
           title: 'Nem tudo deve virar fila!',
           text: 'Se o usuário precisa da resposta na hora para continuar (ex.: validar senha no login, consultar saldo atual ou verificar se um cupom existe), use **HTTP síncrono**. Mensageria adiciona complexidade operacional e consistência eventual — só pague esse preço quando desacoplamento, resiliência ou pico de carga justificarem.',
+        },
+      ],
+    },
+    {
+      id: 'primeira-mensagem',
+      title: 'Acompanhe uma mensagem do cadastro ao e-mail',
+      blocks: [
+        {
+          type: 'flow',
+          caption: 'Cadastro concluído com e-mail ainda pendente',
+          actors: ['API de cadastro', 'Broker', 'Fila de e-mails', 'Consumidor de e-mail'],
+          steps: [
+            {
+              from: 0,
+              to: 0,
+              label: '1. Criar o cadastro',
+              text: 'A API valida os dados e grava a conta. Isso é o Create do CRUD.',
+            },
+            {
+              from: 0,
+              to: 1,
+              label: '2. Publicar conta.criada',
+              text: 'A API é a produtora. A mensagem pode representar um fato, como uma conta criada, ou pedir uma tarefa específica.',
+            },
+            {
+              from: 1,
+              to: 2,
+              label: '3. Encaminhar para a fila',
+              text: 'O broker intermedeia a troca. A fila armazena a mensagem enquanto aguarda um consumidor disponível.',
+            },
+            {
+              from: 2,
+              to: 3,
+              label: '4. Consumir e enviar',
+              text: 'O consumidor recebe a mensagem e executa a tarefa. Entre o cadastro e o envio, a conta existe e o e-mail ainda está pendente. Esse é um exemplo de inconsistência temporária.',
+            },
+          ],
+        },
+        {
+          type: 'text',
+          text: 'O produtor e o consumidor combinam o **contrato** da mensagem. Por exemplo, o consumidor espera que `usuarioId` seja o número da conta. Se a API trocar o campo por `id` sem combinar a transição, o consumidor pode receber a mensagem e ainda assim falhar ao interpretá-la.',
+        },
+        {
+          type: 'classify',
+          activityId: 'primeira-mensagem-papeis',
+          prompt: 'Associe cada ação a quem a executa.',
+          buckets: ['Produtor', 'Broker', 'Consumidor'],
+          items: [
+            { text: 'Publica conta.criada após salvar a conta', bucket: 0 },
+            { text: 'Recebe a publicação e encaminha para a fila', bucket: 1 },
+            { text: 'Lê o usuário da mensagem e envia o e-mail', bucket: 2 },
+          ],
+          explanation:
+            'A API publica, o broker intermedeia e o consumidor realiza o trabalho. A fila conserva o trabalho pendente enquanto o consumidor estiver indisponível, desde que o broker continue mantendo a mensagem.',
+        },
+      ],
+    },
+    {
+      id: 'contas-de-fila',
+      title: 'Calcule o saldo, o tempo e a quantidade de consumidores',
+      blocks: [
+        {
+          type: 'text',
+          text: 'Comece com **um minuto**. Se entram 900 mensagens e saem 650, sobram 250 nesse minuto. Com as mesmas taxas por quatro minutos, some 250 quatro vezes. Partindo de zero, os saldos ao fim de cada minuto são 250, 500, 750 e **1.000 mensagens**.',
+        },
+        {
+          type: 'table',
+          caption: 'Escolha a conta pelo que o enunciado pede',
+          head: ['Pergunta', 'Passo a passo', 'Resultado'],
+          rows: [
+            [
+              'Quanto acumulou?',
+              'Entradas menos saídas dá o aumento por minuto. Multiplique pelos minutos e some ao saldo inicial.',
+              '800 − 500 = 300 por minuto. Em 2 minutos, o acúmulo cresce 600.',
+            ],
+            [
+              'Quando esvazia?',
+              'Saídas menos entradas dá o quanto a fila diminui por minuto. Divida o saldo inicial por essa diferença positiva.',
+              '350 − 200 = 150 por minuto. Com 600 na fila, 600 ÷ 150 = 4 minutos.',
+            ],
+            [
+              'Quantos consumidores reduzem a fila?',
+              'Multiplique a taxa por consumidor pelo número de consumidores. Para reduzir o que já está na fila, a capacidade total precisa superar as entradas.',
+              '4 × 200 = 800 e só mantém o saldo. 5 × 200 = 1.000 e reduz a fila em 200 por minuto.',
+            ],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Essas contas supõem taxas constantes e capacidade suficiente para cumprir as saídas informadas enquanto houver trabalho. O saldo para em zero. Se saídas e entradas se igualam, o saldo permanece estável.',
+        },
+        {
+          type: 'fill',
+          activityId: 'contas-de-fila-novo-saldo',
+          prompt:
+            'Uma fila começa com 120 mensagens. Entram 380/min e saem 300/min. Complete o aumento por minuto e o saldo após 3 minutos.',
+          language: 'text',
+          template:
+            'Aumento por minuto = [[80]] mensagens\nSaldo após 3 minutos = [[360]] mensagens',
+          explanation:
+            '380 − 300 = 80 por minuto. Em três minutos entram 240 mensagens a mais do que saem. Some ao saldo inicial: 120 + 240 = 360.',
+        },
+        {
+          type: 'quiz',
+          activityId: 'contas-de-fila-capacidade-estrita',
+          question:
+            'Chegam 600 mensagens por minuto. Cada consumidor processa 150 por minuto. Qual é o menor número que reduz uma fila já acumulada?',
+          options: [
+            {
+              text: '4',
+              feedback:
+                'Quatro dão capacidade de 600 por minuto, igual à entrada. O saldo antigo fica estável.',
+            },
+            {
+              text: '5',
+              correct: true,
+              feedback:
+                'Cinco processam até 750 por minuto. Sobram 150 por minuto de capacidade para consumir o acúmulo.',
+            },
+            {
+              text: '6',
+              feedback:
+                'Seis reduzem a fila, mas o enunciado pede o mínimo. Teste se cinco já superam 600.',
+            },
+          ],
+        },
+        {
+          type: 'reveal',
+          question:
+            'Sem olhar os exemplos: há 480 mensagens, entram 180 por minuto e saem 300. Em quanto tempo a fila chega a zero?',
+          answer:
+            'A fila diminui em 300 − 180 = 120 mensagens por minuto. Divida o saldo inicial pela redução: 480 ÷ 120 = 4 minutos.',
+        },
+      ],
+    },
+    {
+      id: 'fifo-e-paralelismo',
+      title: 'Preveja a ordem de conclusão com dois consumidores',
+      blocks: [
+        {
+          type: 'text',
+          text: '**FIFO** significa primeiro a entrar, primeiro a sair. Pense na ordem em que tarefas são tiradas da fila. Com consumidores em paralelo, cada consumidor tem seu próprio tempo de execução. A primeira tarefa a sair da fila pode ser a última a terminar.',
+        },
+        {
+          type: 'table',
+          caption: 'Duas tarefas começam juntas e duram tempos diferentes',
+          head: ['Instante', 'Consumidor A', 'Consumidor B'],
+          rows: [
+            ['0 s', 'Pega a primeira tarefa, de 12 s.', 'Pega a segunda, de 3 s.'],
+            ['3 s', 'Ainda está processando.', 'Termina a segunda tarefa.'],
+            ['12 s', 'Termina a primeira tarefa.', 'Já está livre.'],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Com seis tarefas iguais de 4 segundos e dois consumidores livres, faça pares. As tarefas 1 e 2 terminam em 4 s, as tarefas 3 e 4 em 8 s e as tarefas 5 e 6 em 12 s. O tempo total vai até o último par: **12 segundos**.',
+        },
+        {
+          type: 'quiz',
+          activityId: 'fifo-e-paralelismo-rodada-incompleta',
+          question:
+            'Cinco tarefas de 3 segundos já estão na fila. Dois consumidores começam juntos e pegam a próxima tarefa assim que ficam livres. Em quanto tempo as cinco terminam?',
+          options: [
+            {
+              text: '6 segundos',
+              feedback:
+                'Em duas rodadas saem quatro tarefas. A quinta ainda precisa de três segundos.',
+            },
+            {
+              text: '9 segundos',
+              correct: true,
+              feedback: 'Duas tarefas terminam em 3 s, mais duas em 6 s e a última em 9 s.',
+            },
+            {
+              text: '15 segundos',
+              feedback:
+                'Esse seria o tempo sequencial. Faça duas tarefas por rodada até sobrar a última.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'publicacao-e-ack',
+      title: 'Distinga confirmação de publicação e ACK do consumidor',
+      blocks: [
+        {
+          type: 'table',
+          caption: 'Duas confirmações com responsabilidades diferentes',
+          head: ['Confirmação', 'Caminho', 'O que indica'],
+          rows: [
+            [
+              'Confirmação de publicação',
+              'Broker → produtor',
+              'O broker confirmou a publicação. O e-mail ainda pode estar pendente.',
+            ],
+            [
+              'ACK em modo manual',
+              'Consumidor → broker',
+              'O consumidor informou que terminou sua parte. Envie após o processamento bem-sucedido.',
+            ],
+          ],
+        },
+        {
+          type: 'quiz',
+          activityId: 'publicacao-e-ack-produtor-confirmado',
+          question:
+            'O broker confirmou a publicação e ainda não recebeu ACK do consumidor. O que é possível afirmar?',
+          options: [
+            {
+              text: 'O produtor recebeu a confirmação de publicação.',
+              correct: true,
+              feedback:
+                'Cada confirmação cobre uma etapa. O consumidor pode estar trabalhando ou a mensagem pode estar aguardando.',
+            },
+            {
+              text: 'O envio do e-mail terminou.',
+              feedback: 'A publicação é confirmada pelo broker. O envio acontece em outra etapa.',
+            },
+            {
+              text: 'O consumidor falhou.',
+              feedback:
+                'A ausência de ACK nesse instante também é compatível com o trabalho ainda pendente.',
+            },
+          ],
+        },
+        {
+          type: 'reveal',
+          question:
+            'O consumidor enviou ACK antes de processar e caiu logo depois. O que pode acontecer?',
+          answer:
+            'A tarefa pode ser perdida. O broker já recebeu o sinal de que aquela entrega foi tratada. Com ACK manual após o trabalho, uma queda antes do ACK permite reentrega, que pode exigir proteção contra repetir o efeito.',
         },
       ],
     },
@@ -245,7 +477,41 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Simule o roteamento Topic em Python (**Nível 1**), pratique retries, DLQ e deduplicação em memória durante um lote (**Nível 2**) e ordene as etapas do Transactional Outbox (**Nível 3**).',
+          text: 'Antes de programar o roteador `Topic` (**Nível 1**) e o worker com retry/DLQ (**Nível 2**), examine na anatomia abaixo como opções AMQP reais (`prefetch_count`, `auto_ack=False`, `basic_nack(..., requeue=False)` e `event_id`) evitam sobrecarga, perda silenciosa e efeitos duplicados.',
+        },
+        {
+          type: 'anatomy',
+          caption: 'Anatomia de um consumidor RabbitMQ confiável e idempotente',
+          language: 'python',
+          parts: [
+            {
+              text: 'channel.basic_qos(prefetch_count=1)\n',
+              label: 'Controle de vazão (`prefetch_count=1`)',
+              note: 'Entrega 1 mensagem não confirmada por vez a cada worker, impedindo um único consumidor de acumular centenas de tarefas.',
+            },
+            {
+              text: 'def on_message(ch, tag, event_id, payload):\n    if ja_processado(event_id): return ch.basic_ack(tag)\n',
+              label: 'Idempotência por `event_id`',
+              note: 'Se o broker reenviar a mesma mensagem após queda de rede, o consumidor reconhece o ID já concluído e confirma sem repetir efeito colateral.',
+            },
+            {
+              text: '    try: processar(payload); ch.basic_ack(tag)\n',
+              label: 'Confirmação manual (`auto_ack=False` + `basic_ack`)',
+              note: 'A mensagem só sai da fila depois que o trabalho terminou com segurança.',
+            },
+            {
+              text: '    except ErroPermanente:\n        ch.basic_nack(tag, requeue=False)',
+              label: 'Descarte controlado para DLQ (`requeue=False`)',
+              note: 'Com `requeue=False` e uma Dead-Letter Exchange configurada, mensagens venenosas saem do loop infinito para inspeção.',
+            },
+          ],
+        },
+        {
+          type: 'reveal',
+          question:
+            'Previsão PRIMM antes dos laboratórios: no padrão Topic AMQP, por que `pedido.*` aceita `pedido.pago` mas rejeita `pedido.pago.pix`, enquanto `pedido.#` aceita `pedido` e `pedido.pago.pix`?',
+          answer:
+            'Porque `*` casa exatamente **1 palavra** separada por ponto (nem 0 nem 2), enquanto `#` casa **0 ou mais palavras**.',
         },
         {
           type: 'python',

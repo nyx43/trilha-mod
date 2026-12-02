@@ -182,6 +182,7 @@ test('avisa quando o CEP é inválido', async ({ page }) => {
 });`;
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Imagine a Black Friday: o site da loja recebe milhares de compras por minuto e, depois de uma atualização na madrugada, o botão “Finalizar compra” parou de responder. Nenhum teste de função pegou, porque cada peça sozinha funcionava. Um teste de ponta a ponta abre o navegador e faz a compra inteira, como uma pessoa faria, minutos depois de cada mudança. Saber escrever esses testes sem deixá-los lentos e instáveis é o que separa uma automação que ajuda de uma que todo mundo ignora.',
   sections: [
     {
@@ -460,6 +461,17 @@ export const content: LessonContent = {
           tone: 'warning',
           title: 'Erros comuns',
           text: 'Usar esperas fixas como `page.waitForTimeout(3000)`: no seu computador sobra tempo, na CI falta. Ler o texto uma vez, sem espera, logo depois do clique. Fazer um teste depender do que outro deixou pronto. E procurar elementos por classes CSS geradas, como `.x91`, que mudam a cada build.',
+        },
+        {
+          type: 'text',
+          text: 'Uma ação como `click` espera o elemento estar acionável. Uma asserção como `expect(locator).toHaveText(...)` repete a consulta até o texto esperado ou o prazo. Prefira observar o resultado útil ao usuário em vez de introduzir um tempo fixo. Use um servidor de teste e dados próprios.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Se uma página carrega mais devagar na CI, qual condição torna o teste mais confiável?',
+          answer:
+            'Esperar o estado que prova a conclusão, como o pedido aparecer na lista, com limite de tempo coerente. Um atraso fixo não comprova esse estado.',
         },
         {
           type: 'playground',

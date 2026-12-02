@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Toda semana alguém perde horas fazendo à mão o que um programa de dez linhas faria em um segundo: somar a planilha do caixa, conferir se um site está no ar, checar se a resposta de um sistema veio com todos os campos. Python é a linguagem mais usada para esse tipo de tarefa no backend, em DevOps, em dados e em automação de testes, porque se lê quase como português. Nesta aula você escreve seus primeiros programas de verdade, rodando aqui mesmo no navegador.',
   sections: [
     {
@@ -37,7 +38,7 @@ export const content: LessonContent = {
           checks: [
             {
               label: 'Mostra a frase Estou aprendendo Python',
-              test: "'Estou aprendendo Python' in __saida__",
+              test: "'estou aprendendo python' in __saida__.casefold()",
             },
             { label: 'Mostra o resultado de 7 * 8', test: "'56' in __saida__" },
           ],
@@ -500,6 +501,16 @@ export const content: LessonContent = {
           tone: 'warning',
           title: 'print não é return',
           text: '`print` mostra um valor na tela para uma pessoa ler. `return` entrega o valor para o programa continuar usando. Uma função que só faz `print` parece funcionar, mas `resultado = funcao()` guarda `None`, e a próxima conta quebra.',
+        },
+        {
+          type: 'text',
+          text: 'Na definição, os nomes entre parênteses são parâmetros. Na chamada, os valores fornecidos são argumentos. `return` entrega um valor à expressão chamadora. `print` envia texto à saída; a função ainda pode terminar sem entregar o número usado no cálculo.',
+        },
+        {
+          type: 'reveal',
+          question: 'Para usar a média em outra conta, de que comportamento você precisa?',
+          answer:
+            'A função precisa retornar a média. Faça a chamada e guarde o resultado, depois imprima apenas quando quiser mostrá-lo.',
         },
         {
           type: 'python',

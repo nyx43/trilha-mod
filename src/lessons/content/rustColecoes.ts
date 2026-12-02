@@ -1,20 +1,43 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  hook: 'Na tela do catálogo, a ordem de cadastro importa. Para encontrar uma aula pelo ID, o que importa é uma chave. Nesta aula você implementa as duas consultas e decide quando vale manter um índice.',
+  revision: 2,
+  hook: 'Na tela do catálogo, a ordem de cadastro importa (`Vec`). Para encontrar uma aula pelo ID sem varrer a lista inteira, o que importa é uma chave (`HashMap`). Antes do código, você vai entender tuplas, o sufixo numérico `7_u32`, `if let`, `_`, formatação `{:?}` e `&chave` no mapa.',
   sections: [
     {
       id: 'vetor-em-ordem',
-      title: 'Guarde aulas na ordem de cadastro',
+      title: 'Vetores, tuplas `(u32, &str)`, sufixo `7_u32` e `if let`',
       blocks: [
         {
           type: 'text',
-          text: '`Vec<Aula>` mantém uma sequência. `push` adiciona ao fim e `get` recebe uma posição a partir de zero, devolvendo `Option<&Aula>`. Um ID faz parte dos dados da aula. Um índice de posição descreve onde a aula está no vetor naquele momento.',
+          text: 'Cinco recursos pequenos aparecem juntos neste exemplo — confira o papel de cada um antes de ler:\n- **Tupla `(7_u32, "Cargo")`**: par fixo que agrupa valores de tipos diferentes sem precisar criar uma `struct` nova.\n- **Sufixo `7_u32`**: o `_u32` colado no número diz ao compilador que aquele literal é explicitamente `u32` (o sublinhado apenas melhora leitura).\n- **`for (id, titulo) in &aulas`**: o padrão entre parênteses já **desestrutura** cada tupla emprestada em duas variáveis (`id` e `titulo`).\n- **`if let Some((_, titulo)) = aulas.get(0)`**: quando você só se importa com **um** caso do `Option` (e quer ignorar `None`), `if let` substitui um `match` inteiro; o `_` descarta o primeiro campo (ID) da tupla porque só `titulo` será impresso.',
+        },
+        {
+          type: 'anatomy',
+          caption: 'Anatomia de tupla, sufixo numérico e desestruturação com `if let`',
+          language: 'rust',
+          parts: [
+            {
+              text: 'let mut aulas = vec![(7_u32, "Cargo")];\n',
+              label: 'Vetor de tuplas `(u32, &str)`',
+              note: '`7_u32` fixa o tipo do primeiro campo; o segundo infere `&str`.',
+            },
+            {
+              text: 'aulas.push((42, "Empréstimos"));\n',
+              label: 'Adiciona ao fim (`push`)',
+              note: 'Agora o vetor tem índice 0 (`(7, "Cargo")`) e índice 1 (`(42, "Empréstimos")`).',
+            },
+            {
+              text: 'if let Some((_, titulo)) = aulas.get(0) {\n    println!("Primeira: {titulo}");\n}',
+              label: 'Padrão `if let` + wildcard `_`',
+              note: '`aulas.get(0)` retorna `Option<&(u32, &str)>`. `(_, titulo)` ignora o ID com `_` e extrai o título.',
+            },
+          ],
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'Insira uma aula e confira a primeira posição',
+          caption: 'Insira uma aula e confira a primeira posição por índice',
           code: `fn main() {
     let mut aulas = vec![(7_u32, "Cargo")];
     aulas.push((42, "Empréstimos"));
@@ -48,11 +71,11 @@ export const content: LessonContent = {
     },
     {
       id: 'busca-por-id',
-      title: 'Procure por um campo com uma busca sequencial',
+      title: 'Busca sequencial, `for &(id, titulo)` e formatação Debug `{:?}`',
       blocks: [
         {
           type: 'text',
-          text: 'Percorra o vetor comparando uma chave por vez. Ao encontrar o ID, devolva o título com `Some`. Se chegar ao fim do vetor, devolva `None`. Uma busca por ID ausente examina todos os registros. Esse pode ser um custo aceitável para uma lista curta consultada poucas vezes.',
+          text: 'Para inspecionar um `Option<&str>` ou uma coleção direto em `println!`, `{}` sozinho não basta porque esses tipos são para exibição de desenvolvimento (*Debug*), não texto simples de usuário final. Por isso escrevemos `{:?}` — ele imprime `Some("Cargo")` ou `None` legíveis. E no laço `for &(id, titulo) in aulas`, o `&` extrai cópias dos valores `u32` e `&\'static str` de dentro da fatia emprestada sem manter referências duplas.',
         },
         {
           type: 'code',
@@ -108,11 +131,11 @@ fn main() {
     },
     {
       id: 'indice-por-chave',
-      title: 'Use um HashMap quando a consulta é pela chave',
+      title: 'Use HashMap<K, V>, .insert() e .get(&chave)',
       blocks: [
         {
           type: 'text',
-          text: '`HashMap<K, V>` associa uma chave a um valor. Aqui a chave é o ID. `get(&id)` consulta a chave e devolve `Option<&V>`. Cada chave tem um único valor. Inserir a mesma chave substitui o valor e devolve o anterior. Se seu contrato rejeita duplicatas, decida o que fazer antes de inserir.',
+          text: '`use std::collections::HashMap;` importa a tabela hash da biblioteca padrão. Diferente do `Vec` (indexado por posição `0, 1, ...`), o `HashMap<K, V>` associa uma **chave** `K` a um **valor** `V`. Note dois detalhes:\n- **`get(&7)` pede referência `&K`**: em mapas genéricos (que podem ter chaves grandes como `String`), `.get` empresta a chave para não tomar posse dela — mesmo com número `7`.\n- **`insert(chave, valor)`**: se a chave já existir, substitui o valor antigo e devolve `Some(valor_antigo)`. `{titulo_anterior:?}` usa a sintaxe abreviada com Debug.',
         },
         {
           type: 'code',

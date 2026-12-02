@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Na vida real, ninguém trabalha com um valor só. É a lista de pedidos do dia, o cadastro de cada cliente, a planilha que o financeiro manda por e-mail, a resposta em JSON de um sistema. Nesta aula você aprende a guardar muitos dados de uma vez, ler e escrever arquivos CSV e JSON, e fazer o programa sobreviver quando os dados vêm errados. É o que separa um exercício de um script que alguém usa no trabalho.',
   sections: [
     {
@@ -331,6 +332,16 @@ export const content: LessonContent = {
           tone: 'warning',
           title: 'Tudo que vem de arquivo é texto',
           text: 'Mesmo que a coluna tenha números, o `csv` entrega `"10"` e `"0.75"` como `str`. Se você fizer conta sem converter, vai ver textos colados ou um `TypeError`. Converta com `int()` e `float()` antes.',
+        },
+        {
+          type: 'text',
+          text: 'Distinga abrir, ler e interpretar. `with open(...)` fecha o arquivo quando o bloco termina. `encoding="utf-8"` interpreta os bytes como texto para preservar acentos. No CSV, o leitor usa o cabeçalho e devolve campos de texto. No JSON, use `load` para um arquivo aberto e `loads` para um texto já em uma variável.',
+        },
+        {
+          type: 'reveal',
+          question: 'Ler o campo `quantidade` de um CSV já produz um inteiro?',
+          answer:
+            'O leitor fornece texto. Valide e converta antes de somar; trate um campo vazio separadamente de um zero explícito.',
         },
         {
           type: 'python',

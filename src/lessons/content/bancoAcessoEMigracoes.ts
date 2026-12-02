@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Uma API sem banco de dados esquece tudo quando é reiniciada: suas despesas sumiriam toda vez que o servidor fosse atualizado. Ligar a API ao banco parece só "rodar um SQL", mas é aí que moram alguns dos problemas mais caros da área: dados vazados por SQL injection, saldos pela metade e um banco de produção que ninguém sabe como chegou no estado atual. Nesta aula você aprende as práticas que evitam cada um deles.',
   sections: [
     {
@@ -60,6 +61,17 @@ export const content: LessonContent = {
               tone: 'ok',
             },
           ],
+        },
+        {
+          type: 'text',
+          text: 'A variável de ambiente `DATABASE_URL` fornece o endereço e a configuração de conexão sem deixar a credencial no código. O driver abre a conexão com PostgreSQL. Um cursor executa SQL e devolve linhas para a aplicação converter em resposta. Use um banco de laboratório e um conjunto de dados conhecido.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Se a consulta devolve uma lista vazia, o que você deve verificar antes de atribuir a causa ao banco?',
+          answer:
+            'Compare o filtro usado, a identidade da sessão e os dados do laboratório. Uma consulta correta pode trazer zero linhas quando nenhuma atende ao filtro.',
         },
         {
           type: 'code',
@@ -292,6 +304,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Uma **transação** agrupa vários comandos para que valham **juntos**. Você começa com `BEGIN`, executa os comandos e termina com `COMMIT` (confirmar tudo) ou `ROLLBACK` (desfazer tudo). Se o servidor cair antes do `COMMIT`, o banco descarta o que estava pela metade.',
+        },
+        {
+          type: 'text',
+          text: '`BEGIN` reúne as mudanças. Confira a atualização das duas contas antes de confirmar com `COMMIT`; diante de falha, `ROLLBACK` desfaz o grupo. Para demonstrar a regra, anote os dois saldos antes e depois. Um débito ter retornado sem erro não prova que a transferência terminou.',
+        },
+        {
+          type: 'reveal',
+          question: 'Se o crédito falhar depois do débito e houver reversão, como ficam os saldos?',
+          answer:
+            'Voltam ao par inicial. Compare ambos e repita em um caso válido para mostrar que a confirmação também funciona.',
         },
         {
           type: 'code',

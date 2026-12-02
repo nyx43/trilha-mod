@@ -8,6 +8,7 @@ import { percursoStoreKey, readPercursoStore } from '../percurso/progress';
 import { findLesson, lessonPlace } from '.';
 import { lessonStoreKey, readLessons, readReview, reviewStoreKey } from './progress';
 import { resolveSectionPosition } from './sectionPosition';
+import { studyInterfaceKey } from '../learning/useStudyInterface';
 import type { LessonContent } from './types';
 
 const lessonId = 'integracao-front-e-api';
@@ -15,7 +16,10 @@ const percursoId = 'api-react-tailwind';
 const stageSlug = 'integracao-front-api';
 const cardId = `${lessonId}:quem-aplica-cors`;
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  localStorage.setItem(studyInterfaceKey, 'classic');
+});
 
 it('recupera a primeira seção anterior ainda existente quando a seção salva foi removida', () => {
   const ids = ['nova', 'introducao', 'aplicacao'];

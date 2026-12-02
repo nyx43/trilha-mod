@@ -1,4 +1,5 @@
 import { roadmapTitles } from './titles';
+import { data as fundamentosData } from '../roadmaps/fundamentos';
 import { data as frontendData } from '../roadmaps/frontend';
 import { data as reactData } from '../roadmaps/react';
 import { data as backendData } from '../roadmaps/backend';
@@ -12,6 +13,7 @@ import { data as rustData } from './rust';
 import { RoadmapFileModel } from '../entity/RoadmapFileModel';
 
 export const roadmaps: RoadmapFileModel = {
+  fundamentos: { file: fundamentosData, title: roadmapTitles.fundamentos },
   frontend: { file: frontendData, title: roadmapTitles.frontend },
   react: { file: reactData, title: roadmapTitles.react },
   backend: { file: backendData, title: roadmapTitles.backend },

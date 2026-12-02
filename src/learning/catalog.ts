@@ -1,4 +1,5 @@
 import { Level, Link, LinkType, RoadmapItem } from '../entity/RoadmapModel';
+import { forkRepositoryUrl } from '../config/site';
 import { RoadmapGuide, curriculumReviewedAt } from '../roadmaps/guides';
 import { LearningNode, RoadmapCatalog } from './types';
 import { applyContributions } from '../contributions/apply';
@@ -57,7 +58,7 @@ export function createCatalog(
     version: `${curriculumReviewedAt}.${contentHash(JSON.stringify(levels))}`,
     language: 'pt-BR',
     license: 'MIT',
-    source: `https://github.com/flaviojmendes/trilhainfo/tree/main/src/roadmaps`,
+    source: `${forkRepositoryUrl}/tree/main/src/roadmaps`,
     audience: guide?.audience || 'Pessoas que estudam tecnologia e participam da comunidade.',
     outcome: guide?.outcome || 'Consultar referências e participar da comunidade.',
     ...(guide?.prerequisite ? { prerequisite: guide.prerequisite } : {}),

@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'O painel de vendas que a gerente abre às 8h, o relatório de vacinação do SUS e a lista de “pedidos de novo” do iFood dependem de dados que alguém trouxe de um lugar, arrumou e guardou em outro, todo dia, sem ninguém apertar botão. Esse trabalho é um **pipeline**. Construir um que não duplica, não perde dados e se recupera sozinho de falhas é a habilidade central de quem trabalha com engenharia de dados.',
   sections: [
     {
@@ -368,6 +369,16 @@ SELECT * FROM vendas_diarias ORDER BY loja;`,
         {
           type: 'text',
           text: 'Para saber onde parou, o pipeline guarda uma **marca d’água** (watermark): o maior valor de uma coluna como `atualizado_em` que ele já carregou. Na próxima execução, pede só as linhas com `atualizado_em` maior que a marca.',
+        },
+        {
+          type: 'text',
+          text: 'A marca de progresso indica até onde uma carga bem-sucedida chegou. Grave o destino e só então avance a marca. Para eventos com o mesmo horário, defina uma segunda chave estável ou releia uma janela com escrita idempotente. Compare horários convertidos para uma base comum.',
+        },
+        {
+          type: 'reveal',
+          question: 'Se a escrita falhar, qual marca deve ser usada na próxima execução?',
+          answer:
+            'A última confirmada. Avançar a marca antes da gravação pode pular linhas ainda não entregues.',
         },
         {
           type: 'trace',

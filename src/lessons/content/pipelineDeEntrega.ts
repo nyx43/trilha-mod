@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Sexta-feira, 18h, alguém publica uma versão nova do app de delivery e o botão de pagar some. Em uma empresa sem pipeline, começa a correria: quem publicou, o que mudou, como voltava mesmo? Em uma empresa com pipeline, alguém aperta “voltar para a versão anterior” e vai jantar. Esta aula é sobre construir o segundo cenário.',
   sections: [
     {
@@ -148,6 +149,17 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Então como o mesmo pacote fala com bancos diferentes? Pela **configuração**, que vem de fora: variáveis de ambiente e segredos de cada ambiente. O artefato é igual; o endereço do banco muda.',
+        },
+        {
+          type: 'text',
+          text: 'Um artefato é a saída construída, como um pacote identificado por hash ou uma imagem por digest. Verifique o mesmo artefato em teste e na promoção seguinte. Configuração de ambiente como URL ou credencial é fornecida fora do artefato.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Se o código é igual e o pacote é reconstruído com dependências diferentes, qual conclusão você pode tirar do teste anterior?',
+          answer:
+            'O teste comprovou o pacote anterior. Para sustentar a promoção, compare a identidade do artefato ou teste também o novo.',
         },
         {
           type: 'classify',

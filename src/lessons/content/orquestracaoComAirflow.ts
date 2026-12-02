@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Seu pipeline funciona quando você roda à mão. Agora ele precisa rodar sozinho toda madrugada, esperar o arquivo do parceiro chegar, tentar de novo quando a API cair e avisar alguém quando não tiver jeito. E, quando o financeiro pedir para refazer setembro inteiro, isso precisa ser um comando, não uma semana de trabalho. Quem cuida disso é um **orquestrador**, e o Apache Airflow é o mais pedido nas vagas de dados.',
   sections: [
     {
@@ -299,6 +300,16 @@ except ValueError:
         {
           type: 'text',
           text: '**Backfill** é rodar o DAG para períodos passados: um mês que falhou, ou uma tabela nova que precisa de histórico. Com tarefas que usam `ds` e cargas idempotentes, é só pedir as datas. Se uma única tarefa falhou, você **limpa** (clear) só ela, e o Airflow a roda de novo junto com as que vêm depois.',
+        },
+        {
+          type: 'text',
+          text: 'Associe cada execução ao intervalo de dados que ela processa. Ao preencher datas antigas, use o intervalo fornecido pela plataforma e grave pelo limite desse intervalo. Em uma tarefa repetível, a mesma data pode ser reexecutada sem duplicar as linhas.',
+        },
+        {
+          type: 'reveal',
+          question: 'Por que usar a data do relógio dentro da tarefa é problemático no backfill?',
+          answer:
+            'Uma execução histórica passaria a ler dados do dia atual. Confira com dois intervalos diferentes e repita um deles para validar a reexecução.',
         },
         {
           type: 'terminal',

@@ -6,6 +6,7 @@ import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GuideBlockView } from '../components/Guide/GuideBlock';
 import { lessons } from '../lessons';
+import { studyInterfaceKey } from '../learning/useStudyInterface';
 import { content as pilotContent } from '../lessons/content/integracaoFrontEApi';
 import { lessonStoreKey, reviewStoreKey } from '../lessons/progress';
 import { percursoStoreKey } from '../percurso/progress';
@@ -100,6 +101,7 @@ describe('Narração sincronizada — extrator, manifesto e player piloto', () =
 
   beforeEach(() => {
     localStorage.clear();
+    localStorage.setItem(studyInterfaceKey, 'classic');
     audioInstances.length = 0;
     vi.stubGlobal('Audio', TrackedAudioElement);
     fetchSpy = vi.fn(async (input: RequestInfo | URL) => {

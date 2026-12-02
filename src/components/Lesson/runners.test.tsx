@@ -373,7 +373,7 @@ describe('Registro da primeira tentativa (Item 3)', () => {
     expect(runPythonSpy).toHaveBeenCalledTimes(2);
     freshPy.unmount();
 
-    // Em Playground, revelar a solução grava answers=false imediatamente
+    // Em Playground, revelar a solução grava answers=false e solutionRevealed=true
     render(
       <LessonContext.Provider value={{ lessonId: 'play-aula', revision: 1 }}>
         <Playground
@@ -390,6 +390,158 @@ describe('Registro da primeira tentativa (Item 3)', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: /Ver uma solução/i }));
     expect(readLessons().lessons['play-aula'].answers['play:0']).toBe(false);
+    expect(readLessons().lessons['play-aula'].solutionRevealed?.['play:0']).toBe(true);
     expect(readLessons().lessons['play-aula'].completed?.['play:0']).toBeUndefined();
+  });
+
+  it('separa prévia de verificação intencional no Playground e descarta resultados obsoletos', () => {
+    const htmlBlock = {
+      type: 'playground' as const,
+      title: 'Título intencional',
+      html: '<p>oi</p>',
+      solution: { html: '<h1>oi</h1>' },
+      checks: [{ label: 'Tem h1', test: 'return !!document.querySelector("h1")' }],
+    };
+
+    const { container } = render(
+      <LessonContext.Provider value={{ lessonId: 'play-fluxo', revision: 1 }}>
+        <Playground activityId="play:1" block={htmlBlock} />
+      </LessonContext.Provider>,
+    );
+
+    // 1. Apenas digitar na prévia NÃO monta iframe de verificação e NÃO grava progresso
+    expect(container.querySelector('iframe.lesson-check-frame')).toBeNull();
+    const editor = screen.getByRole('textbox', { name: /Código/i });
+    fireEvent.change(editor, { target: { value: '<h2>quase</h2>' } });
+    expect(container.querySelector('iframe.lesson-check-frame')).toBeNull();
+    expect(readLessons().lessons['play-fluxo']).toBeUndefined();
+
+    // Helper para extrair token e evalId do srcdoc do iframe de verificação
+    function readEvalMeta() {
+      const frame = container.querySelector('iframe.lesson-check-frame') as HTMLIFrameElement;
+      expect(frame).not.toBeNull();
+      const srcdoc = frame.getAttribute('srcdoc') || '';
+      const tokenMatch = srcdoc.match(/var token="([^"]+)"/);
+      const evalMatch = srcdoc.match(/evalId=(\d+)/);
+      return {
+        frame,
+        token: tokenMatch ? tokenMatch[1] : '',
+        evalId: evalMatch ? Number(evalMatch[1]) : 0,
+      };
+    }
+
+    // 2. Primeira verificação falha -> grava answers=false sem completed
+    fireEvent.click(screen.getByRole('button', { name: /Verificar objetivos/i }));
+    const firstEval = readEvalMeta();
+    expect(firstEval.evalId).toBe(1);
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          source: firstEval.frame.contentWindow,
+          data: {
+            source: 'trilha-playground',
+            token: firstEval.token,
+            type: 'checks',
+            evalId: firstEval.evalId,
+            results: [false],
+          },
+        }),
+      );
+    });
+    expect(readLessons().lessons['play-fluxo'].answers['play:1']).toBe(false);
+    expect(readLessons().lessons['play-fluxo'].completed?.['play:1']).toBeUndefined();
+    expect(container.querySelector('iframe.lesson-check-frame')).toBeNull();
+
+    // 3. Dispara verificação 2 e 3 seguidas; resultado atrasado da 2 (stale) é ignorado
+    fireEvent.change(editor, { target: { value: '<h1>oi</h1>' } });
+    fireEvent.click(screen.getByRole('button', { name: /Verificar objetivos/i }));
+    const secondEval = readEvalMeta();
+    const secondWindow = secondEval.frame.contentWindow;
+    fireEvent.click(screen.getByRole('button', { name: /Verificando/i }));
+    const thirdEval = readEvalMeta();
+    expect(thirdEval.evalId).toBeGreaterThan(secondEval.evalId);
+
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          source: secondWindow,
+          data: {
+            source: 'trilha-playground',
+            token: secondEval.token,
+            type: 'checks',
+            evalId: secondEval.evalId,
+            results: [false],
+          },
+        }),
+      );
+    });
+    expect(readLessons().lessons['play-fluxo'].completed?.['play:1']).toBeUndefined();
+
+    // 4. Resultado atual passa -> Missão cumprida! e completed=true mantendo answers=false
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          source: thirdEval.frame.contentWindow,
+          data: {
+            source: 'trilha-playground',
+            token: thirdEval.token,
+            type: 'checks',
+            evalId: thirdEval.evalId,
+            results: [true],
+          },
+        }),
+      );
+    });
+    expect(screen.getByText(/Missão cumprida!/i)).toBeInTheDocument();
+    expect(readLessons().lessons['play-fluxo'].answers['play:1']).toBe(false);
+    expect(readLessons().lessons['play-fluxo'].completed?.['play:1']).toBe(true);
+
+    // 5. Editar depois de passar sinaliza código alterado e remove estado de cumprido
+    fireEvent.change(editor, { target: { value: '<p>alterado</p>' } });
+    expect(screen.getByText(/Código alterado após a última verificação/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Missão cumprida!/i)).not.toBeInTheDocument();
+  });
+
+  it('ignora resultado tardio em PythonLab após Recomeçar ou desmontagem', async () => {
+    vi.spyOn(pythonRunner, 'pythonLoaded').mockReturnValue(true);
+    let resolveRun: ((value: pythonRunner.PythonRun) => void) | undefined;
+    vi.spyOn(pythonRunner, 'runPython').mockImplementation(
+      () =>
+        new Promise<pythonRunner.PythonRun>((resolve) => {
+          resolveRun = resolve;
+        }),
+    );
+
+    const view = render(
+      <LessonContext.Provider value={{ lessonId: 'py-stale', revision: 1 }}>
+        <PythonLab
+          activityId="py:0"
+          block={{
+            type: 'python',
+            title: 'Corrida Python',
+            code: 'print(1)',
+            checks: [{ label: 'Imprime 1', test: 'return output.trim() === "1"' }],
+          }}
+        />
+      </LessonContext.Provider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Executar/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Recomeçar/i }));
+
+    await act(async () => {
+      resolveRun?.({ output: '1\n', error: null, checks: [true] });
+      await Promise.resolve();
+    });
+    expect(readLessons().lessons['py-stale']).toBeUndefined();
+
+    // Executa novamente e desmonta antes de terminar
+    fireEvent.click(screen.getByRole('button', { name: /Executar/i }));
+    view.unmount();
+    await act(async () => {
+      resolveRun?.({ output: '1\n', error: null, checks: [true] });
+      await Promise.resolve();
+    });
+    expect(readLessons().lessons['py-stale']).toBeUndefined();
   });
 });

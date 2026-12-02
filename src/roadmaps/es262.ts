@@ -62,11 +62,25 @@ export const data: Level[] = withAILearning(
           'es262.web-rest-e-dados',
         ),
         topic(
-          'React e Tailwind CSS na prática',
-          'Construa interfaces modulares com componentes, props, estado imutável, eventos controlados e estilização utilitária responsiva com Tailwind.',
+          'Node.js, Express e organização em camadas',
+          'Crie um projeto Node, teste uma rota Express e acompanhe a requisição pelo Controller, Service e Repository.',
+          [r.http, r.openapi],
+          'Cadastre um jogo pela API e identifique em qual camada ocorre a validação do título.',
+          'es262.web-node-e-express',
+        ),
+        topic(
+          'React, estado e efeitos',
+          'Construa interfaces com componentes, props, estado imutável, formulários e efeitos.',
           [r.react, r.tailwind, r.youtubeRocketseatTailwind],
           'Crie um catálogo interativo com filtro em tempo real, contador com limites e foco acessível por teclado.',
           'es262.web-react-e-tailwind',
+        ),
+        topic(
+          'Tailwind CSS e responsividade',
+          'Leia classes utilitárias, calcule espaçamentos e preveja colunas nos limites dos breakpoints.',
+          [r.tailwind, r.youtubeRocketseatTailwind],
+          'Preveja a grade a 1279 px e a 1280 px. Depois confira o resultado no navegador.',
+          'es262.web-tailwind',
         ),
         topic(
           'Django, integração full-stack e depuração',

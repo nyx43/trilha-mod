@@ -7,6 +7,7 @@ import {
   PiBug,
   PiChatsCircle,
   PiCode,
+  PiCompass,
   PiDatabase,
   PiFlowArrow,
   PiGraduationCap,
@@ -17,9 +18,11 @@ import {
 import { DevFlip } from '../../devmode/DevFlip';
 import { readProgressSnapshots } from '../../learning/progressSnapshot';
 import { curriculumReviewLabel } from '../../roadmaps/guides';
+import { isPersonalizedCourse } from '../../lessons/personalized';
 import { mainRoadmapsData } from './mainRoadmapsData';
 
 const icons: Record<string, IconType> = {
+  fundamentos: PiCompass,
   frontend: PiLayout,
   backend: PiDatabase,
   fullstack: PiStack,
@@ -121,7 +124,9 @@ export default function MainRoadmaps() {
   }
 
   const careers = mainRoadmapsData.filter((roadmap) => roadmap.group === 'career');
-  const complements = mainRoadmapsData.filter((roadmap) => roadmap.group === 'complement');
+  const complements = mainRoadmapsData.filter(
+    (roadmap) => roadmap.group === 'complement' && !isPersonalizedCourse(roadmap.id),
+  );
 
   return (
     <section id="trilhas" className="home-section" aria-labelledby="trilhas-title">

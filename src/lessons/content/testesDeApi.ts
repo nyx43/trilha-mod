@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Por trás de cada tela de aplicativo existe uma API respondendo pedidos: o saldo do banco, o status da entrega, a lista de consultas do SUS. Quando ela erra, toda tela que depende dela erra junto, e às vezes do jeito mais perigoso: mostrando o pedido de uma pessoa para outra. Testar a API direto, sem tela, é rápido, estável e pega esses defeitos antes de qualquer clique. É uma das habilidades mais pedidas em vagas de QA.',
   sections: [
     {
@@ -223,6 +224,15 @@ Content-Length: 34
         {
           type: 'text',
           text: 'Conferir no terminal funciona uma vez. Para conferir a cada mudança, você escreve as verificações em código. Cada verificação é uma **asserção**: uma afirmação que precisa ser verdadeira, senão o teste para e falha. Em Python, ela se escreve `assert condição`.',
+        },
+        {
+          type: 'text',
+          text: 'Um teste de API organiza os dados, envia a requisição e verifica status, campos e efeito esperado. No exemplo simulado, a função devolve um dicionário: ele ensina a estrutura da resposta. Num teste de integração, o cliente fala com o roteador real ou com um servidor local e percorre o contrato HTTP.',
+        },
+        {
+          type: 'reveal',
+          question: 'Um corpo com um campo correto compensa um status inesperado?',
+          answer: 'Não. Verifique os dois separadamente e indique qual parte do contrato divergiu.',
         },
         {
           type: 'codeTabs',

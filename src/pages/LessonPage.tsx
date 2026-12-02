@@ -2,8 +2,10 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import MainLayout from '../components/layouts/MainLayout';
 import { LessonView } from '../components/Lesson/LessonView';
 import { findLesson, lessonPlace } from '../lessons';
+import { useStudyInterface } from '../learning/useStudyInterface';
 
 export default function LessonPage() {
+  const { minimal } = useStudyInterface();
   const { lesson: id } = useParams();
   const [params] = useSearchParams();
   const lesson = findLesson(id);
@@ -12,7 +14,12 @@ export default function LessonPage() {
   return (
     <MainLayout>
       {lesson && place ? (
-        <LessonView key={`${lesson.id}:${place.course.id}`} lesson={lesson} place={place} />
+        <LessonView
+          key={`${lesson.id}:${place.course.id}`}
+          lesson={lesson}
+          place={place}
+          minimal={minimal}
+        />
       ) : (
         <section className="site-empty">
           <p className="home-eyebrow">Aula não encontrada</p>

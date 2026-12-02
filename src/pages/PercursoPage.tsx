@@ -19,12 +19,14 @@ import { Flashcards } from '../components/Lesson/Flashcards';
 import { LessonBlockView } from '../components/Lesson/LessonBlock';
 import {
   closingId,
+  LessonSectionDisclosure,
   LessonSectionLinks,
   LessonSectionPager,
   useLessonSection,
 } from '../components/Lesson/LessonSectionNavigation';
 import { LessonContext } from '../components/Lesson/context';
 import { activityKey, findLesson } from '../lessons';
+import { personalizedPath } from '../lessons/personalized';
 import { NarrationProvider } from '../narration/controller';
 import { NarrationBlockButton, NarrationPlayer } from '../narration/NarrationPlayer';
 import { isTutorEnabled, OFFLINE_APP_BUILD } from '../runtime/mode';
@@ -32,6 +34,7 @@ import { cardKey, enrollCards, localDay, updateLesson, useLessonStore } from '..
 import { LessonContent } from '../lessons/types';
 import { resolveSectionPosition } from '../lessons/sectionPosition';
 import { publishedStageOrder } from '../percurso/publishedSectionOrder';
+import { useStudyInterface } from '../learning/useStudyInterface';
 import { MissionReview } from '../percurso/MissionReview';
 import {
   diagnosticoWebSlug,
@@ -89,9 +92,9 @@ function PercursoOverview({ percurso }: { percurso: Percurso }) {
               <Link to="/">Início</Link>
             </li>
             <li>
-              <Link to="/aulas">Aulas</Link>
+              <Link to={personalizedPath}>Personalizado</Link>
             </li>
-            <li>Percurso curto</li>
+            <li>Percurso Web</li>
           </ol>
         </nav>
         <p className="lesson-number">{percurso.eyebrow}</p>
@@ -211,7 +214,9 @@ function PercursoLessonStageView({
 }) {
   const [content, setContent] = useState<LessonContent | null>(null);
   const [failed, setFailed] = useState(false);
-  const [showAll, setShowAll] = useState(false);
+  const [showFullClassic, setShowAll] = useState(false);
+  const { minimal } = useStudyInterface();
+  const showAll = minimal || showFullClassic;
   const stageContainerRef = useRef<HTMLElement>(null);
   const sourceLesson = useMemo(
     () =>
@@ -329,6 +334,7 @@ function PercursoLessonStageView({
         <article
           ref={stageContainerRef}
           className="guide-page lesson-page"
+          data-study-interface={minimal ? 'minimal' : 'classic'}
           aria-labelledby="lesson-title"
         >
           <header className="guide-hero lesson-hero">
@@ -362,13 +368,15 @@ function PercursoLessonStageView({
               <p>{done ? 'Etapa concluída' : `${percent}% da etapa`}</p>
             </div>
             <div className="lessons-actions">
-              <button
-                type="button"
-                className="lesson-button-quiet"
-                onClick={() => setShowAll((prev) => !prev)}
-              >
-                {showAll ? 'Voltar para leitura passo a passo' : 'Mostrar todas as seções'}
-              </button>
+              {!minimal && (
+                <button
+                  type="button"
+                  className="lesson-button-quiet"
+                  onClick={() => setShowAll((prev) => !prev)}
+                >
+                  {showAll ? 'Voltar para leitura passo a passo' : 'Mostrar todas as seções'}
+                </button>
+              )}
               <Link className="lesson-button-quiet" to={`/aula/${stage.lessonId}`}>
                 Abrir aula completa avulsa <PiArrowUpRight aria-hidden="true" />
               </Link>
@@ -389,19 +397,30 @@ function PercursoLessonStageView({
                     showAll={showAll}
                     done={done}
                   />
-                  <label className="option-check lesson-show-all" htmlFor="percurso-show-all">
-                    <input
-                      id="percurso-show-all"
-                      name="percursoShowAll"
-                      type="checkbox"
-                      checked={showAll}
-                      onChange={(event) => setShowAll(event.target.checked)}
-                    />
-                    Mostrar a aula inteira
-                  </label>
+                  {!minimal && (
+                    <label className="option-check lesson-show-all" htmlFor="percurso-show-all">
+                      <input
+                        id="percurso-show-all"
+                        name="percursoShowAll"
+                        type="checkbox"
+                        checked={showAll}
+                        onChange={(event) => setShowAll(event.target.checked)}
+                      />
+                      Mostrar a aula inteira
+                    </label>
+                  )}
                 </>
               )}
             </nav>
+            {minimal && content && (
+              <LessonSectionDisclosure
+                sections={pages}
+                navigation={navigation}
+                reached={reached}
+                showAll={showAll}
+                done={done}
+              />
+            )}
 
             <div className="guide-body lesson-body">
               {failed ? (
@@ -419,6 +438,7 @@ function PercursoLessonStageView({
               ) : (
                 <>
                   <NarrationPlayer
+                    collapsible={minimal}
                     sectionId={showAll ? undefined : navigation.id}
                     includeIntro={includeIntro}
                   />
@@ -472,6 +492,19 @@ function PercursoLessonStageView({
                           activityId={activityKey(section.id, blockIndex)}
                         />
                       ))}
+                      {minimal && (
+                        <div className="lesson-section-next">
+                          <button
+                            className="lesson-button-quiet"
+                            type="button"
+                            onClick={() => openSection(offset + 1)}
+                          >
+                            {offset + 1 < sections.length
+                              ? 'Próxima seção'
+                              : 'Ir para o fechamento'}
+                          </button>
+                        </div>
+                      )}
                     </section>
                   ))}
                   {showClosing && (

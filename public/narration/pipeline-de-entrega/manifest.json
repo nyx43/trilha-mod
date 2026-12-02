@@ -9,14 +9,14 @@
     "santa",
     "dora"
   ],
-  "generatedAt": "2026-11-18T04:47:21.556905+00:00",
+  "generatedAt": "2026-11-30T10:56:29.186907+00:00",
   "totalDurationMs": {
-    "santa": 711772,
-    "dora": 690597
+    "santa": 746247,
+    "dora": 724096
   },
   "totalBytes": {
-    "santa": 5730800,
-    "dora": 5561264
+    "santa": 6008360,
+    "dora": 5830952
   },
   "clips": [
     {
@@ -8789,15 +8789,1220 @@
     {
       "id": "artefatos-e-ambientes:2",
       "sectionId": "artefatos-e-ambientes",
-      "kind": "classify",
-      "label": "Atividade: classificação",
-      "textHash": "bdcd5037811ea8043903c6121b8903b192401e86c2d3cdd5f137d9582e7667fa",
-      "clipKey": "7629a92d20f81a74666a5f91",
+      "kind": "prose",
+      "label": "Parágrafo",
+      "textHash": "80e627e1320c1631fb04950ac2d683ae0978bfaf0e54e8e7d10a0ac6ae86c0e0",
+      "clipKey": "adcd7c12df8e580af4881b9c",
       "audio": {
         "santa": {
           "src": "santa/artefatos-e-ambientes__2.mp3",
+          "durationMs": 16805,
+          "bytes": 135168,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 2,
+              "startMs": 285,
+              "endMs": 360
+            },
+            {
+              "field": "text",
+              "from": 3,
+              "to": 11,
+              "startMs": 385,
+              "endMs": 1060
+            },
+            {
+              "field": "text",
+              "from": 12,
+              "to": 13,
+              "startMs": 1085,
+              "endMs": 1110
+            },
+            {
+              "field": "text",
+              "from": 14,
+              "to": 15,
+              "startMs": 1135,
+              "endMs": 1160
+            },
+            {
+              "field": "text",
+              "from": 16,
+              "to": 21,
+              "startMs": 1210,
+              "endMs": 1560
+            },
+            {
+              "field": "text",
+              "from": 22,
+              "to": 32,
+              "startMs": 1610,
+              "endMs": 2485
+            },
+            {
+              "field": "text",
+              "from": 34,
+              "to": 38,
+              "startMs": 2585,
+              "endMs": 2735
+            },
+            {
+              "field": "text",
+              "from": 39,
+              "to": 41,
+              "startMs": 2760,
+              "endMs": 2835
+            },
+            {
+              "field": "text",
+              "from": 42,
+              "to": 48,
+              "startMs": 2885,
+              "endMs": 3385
+            },
+            {
+              "field": "text",
+              "from": 49,
+              "to": 61,
+              "startMs": 3410,
+              "endMs": 4235
+            },
+            {
+              "field": "text",
+              "from": 62,
+              "to": 65,
+              "startMs": 4285,
+              "endMs": 4410
+            },
+            {
+              "field": "text",
+              "from": 66,
+              "to": 70,
+              "startMs": 4460,
+              "endMs": 4835
+            },
+            {
+              "field": "text",
+              "from": 71,
+              "to": 73,
+              "startMs": 4910,
+              "endMs": 4985
+            },
+            {
+              "field": "text",
+              "from": 74,
+              "to": 77,
+              "startMs": 5010,
+              "endMs": 5135
+            },
+            {
+              "field": "text",
+              "from": 78,
+              "to": 84,
+              "startMs": 5160,
+              "endMs": 5610
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 88,
+              "startMs": 5660,
+              "endMs": 5785
+            },
+            {
+              "field": "text",
+              "from": 89,
+              "to": 95,
+              "startMs": 5835,
+              "endMs": 6535
+            },
+            {
+              "field": "text",
+              "from": 97,
+              "to": 106,
+              "startMs": 7090,
+              "endMs": 7590
+            },
+            {
+              "field": "text",
+              "from": 107,
+              "to": 108,
+              "startMs": 7615,
+              "endMs": 7640
+            },
+            {
+              "field": "text",
+              "from": 109,
+              "to": 114,
+              "startMs": 7690,
+              "endMs": 7940
+            },
+            {
+              "field": "text",
+              "from": 115,
+              "to": 123,
+              "startMs": 7965,
+              "endMs": 8540
+            },
+            {
+              "field": "text",
+              "from": 124,
+              "to": 126,
+              "startMs": 8565,
+              "endMs": 8715
+            },
+            {
+              "field": "text",
+              "from": 127,
+              "to": 132,
+              "startMs": 8790,
+              "endMs": 9315
+            },
+            {
+              "field": "text",
+              "from": 133,
+              "to": 134,
+              "startMs": 9390,
+              "endMs": 9415
+            },
+            {
+              "field": "text",
+              "from": 135,
+              "to": 137,
+              "startMs": 9440,
+              "endMs": 9540
+            },
+            {
+              "field": "text",
+              "from": 138,
+              "to": 146,
+              "startMs": 9590,
+              "endMs": 10090
+            },
+            {
+              "field": "text",
+              "from": 147,
+              "to": 155,
+              "startMs": 10140,
+              "endMs": 10790
+            },
+            {
+              "field": "text",
+              "from": 157,
+              "to": 169,
+              "startMs": 11320,
+              "endMs": 11995
+            },
+            {
+              "field": "text",
+              "from": 170,
+              "to": 172,
+              "startMs": 12020,
+              "endMs": 12095
+            },
+            {
+              "field": "text",
+              "from": 173,
+              "to": 181,
+              "startMs": 12120,
+              "endMs": 12670
+            },
+            {
+              "field": "text",
+              "from": 182,
+              "to": 186,
+              "startMs": 12720,
+              "endMs": 12920
+            },
+            {
+              "field": "text",
+              "from": 187,
+              "to": 190,
+              "startMs": 12945,
+              "endMs": 13745
+            },
+            {
+              "field": "text",
+              "from": 191,
+              "to": 193,
+              "startMs": 13820,
+              "endMs": 13920
+            },
+            {
+              "field": "text",
+              "from": 194,
+              "to": 204,
+              "startMs": 13970,
+              "endMs": 14795
+            },
+            {
+              "field": "text",
+              "from": 205,
+              "to": 206,
+              "startMs": 14870,
+              "endMs": 14895
+            },
+            {
+              "field": "text",
+              "from": 207,
+              "to": 216,
+              "startMs": 14945,
+              "endMs": 15470
+            },
+            {
+              "field": "text",
+              "from": 217,
+              "to": 221,
+              "startMs": 15570,
+              "endMs": 15820
+            },
+            {
+              "field": "text",
+              "from": 222,
+              "to": 224,
+              "startMs": 15845,
+              "endMs": 15895
+            },
+            {
+              "field": "text",
+              "from": 225,
+              "to": 233,
+              "startMs": 15920,
+              "endMs": 16620
+            }
+          ],
+          "normalizedScript": "Um artefato é a saída construída como um pacote identificado por hash ou uma imagem por digest\nVerifique o mesmo artefato em teste e na promoção seguinte\nConfiguração de ambiente como u érre éle ou credencial é fornecida fora do artefato"
+        },
+        "dora": {
+          "src": "dora/artefatos-e-ambientes__2.mp3",
+          "durationMs": 16430,
+          "bytes": 132096,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 2,
+              "startMs": 310,
+              "endMs": 410
+            },
+            {
+              "field": "text",
+              "from": 3,
+              "to": 11,
+              "startMs": 435,
+              "endMs": 1035
+            },
+            {
+              "field": "text",
+              "from": 12,
+              "to": 13,
+              "startMs": 1060,
+              "endMs": 1085
+            },
+            {
+              "field": "text",
+              "from": 14,
+              "to": 15,
+              "startMs": 1110,
+              "endMs": 1135
+            },
+            {
+              "field": "text",
+              "from": 16,
+              "to": 21,
+              "startMs": 1185,
+              "endMs": 1510
+            },
+            {
+              "field": "text",
+              "from": 22,
+              "to": 32,
+              "startMs": 1560,
+              "endMs": 2460
+            },
+            {
+              "field": "text",
+              "from": 34,
+              "to": 38,
+              "startMs": 2585,
+              "endMs": 2735
+            },
+            {
+              "field": "text",
+              "from": 39,
+              "to": 41,
+              "startMs": 2760,
+              "endMs": 2835
+            },
+            {
+              "field": "text",
+              "from": 42,
+              "to": 48,
+              "startMs": 2860,
+              "endMs": 3310
+            },
+            {
+              "field": "text",
+              "from": 49,
+              "to": 61,
+              "startMs": 3335,
+              "endMs": 4135
+            },
+            {
+              "field": "text",
+              "from": 62,
+              "to": 65,
+              "startMs": 4185,
+              "endMs": 4310
+            },
+            {
+              "field": "text",
+              "from": 66,
+              "to": 70,
+              "startMs": 4360,
+              "endMs": 4735
+            },
+            {
+              "field": "text",
+              "from": 71,
+              "to": 73,
+              "startMs": 4810,
+              "endMs": 4885
+            },
+            {
+              "field": "text",
+              "from": 74,
+              "to": 77,
+              "startMs": 4910,
+              "endMs": 5010
+            },
+            {
+              "field": "text",
+              "from": 78,
+              "to": 84,
+              "startMs": 5035,
+              "endMs": 5485
+            },
+            {
+              "field": "text",
+              "from": 85,
+              "to": 88,
+              "startMs": 5535,
+              "endMs": 5660
+            },
+            {
+              "field": "text",
+              "from": 89,
+              "to": 95,
+              "startMs": 5685,
+              "endMs": 6360
+            },
+            {
+              "field": "text",
+              "from": 97,
+              "to": 106,
+              "startMs": 6915,
+              "endMs": 7415
+            },
+            {
+              "field": "text",
+              "from": 107,
+              "to": 108,
+              "startMs": 7440,
+              "endMs": 7465
+            },
+            {
+              "field": "text",
+              "from": 109,
+              "to": 114,
+              "startMs": 7515,
+              "endMs": 7765
+            },
+            {
+              "field": "text",
+              "from": 115,
+              "to": 123,
+              "startMs": 7790,
+              "endMs": 8365
+            },
+            {
+              "field": "text",
+              "from": 124,
+              "to": 126,
+              "startMs": 8390,
+              "endMs": 8515
+            },
+            {
+              "field": "text",
+              "from": 127,
+              "to": 132,
+              "startMs": 8590,
+              "endMs": 9090
+            },
+            {
+              "field": "text",
+              "from": 133,
+              "to": 134,
+              "startMs": 9165,
+              "endMs": 9190
+            },
+            {
+              "field": "text",
+              "from": 135,
+              "to": 137,
+              "startMs": 9215,
+              "endMs": 9290
+            },
+            {
+              "field": "text",
+              "from": 138,
+              "to": 146,
+              "startMs": 9340,
+              "endMs": 9765
+            },
+            {
+              "field": "text",
+              "from": 147,
+              "to": 155,
+              "startMs": 9815,
+              "endMs": 10415
+            },
+            {
+              "field": "text",
+              "from": 157,
+              "to": 169,
+              "startMs": 10970,
+              "endMs": 11645
+            },
+            {
+              "field": "text",
+              "from": 170,
+              "to": 172,
+              "startMs": 11670,
+              "endMs": 11745
+            },
+            {
+              "field": "text",
+              "from": 173,
+              "to": 181,
+              "startMs": 11770,
+              "endMs": 12270
+            },
+            {
+              "field": "text",
+              "from": 182,
+              "to": 186,
+              "startMs": 12320,
+              "endMs": 12520
+            },
+            {
+              "field": "text",
+              "from": 187,
+              "to": 190,
+              "startMs": 12570,
+              "endMs": 13420
+            },
+            {
+              "field": "text",
+              "from": 191,
+              "to": 193,
+              "startMs": 13520,
+              "endMs": 13595
+            },
+            {
+              "field": "text",
+              "from": 194,
+              "to": 204,
+              "startMs": 13645,
+              "endMs": 14445
+            },
+            {
+              "field": "text",
+              "from": 205,
+              "to": 206,
+              "startMs": 14520,
+              "endMs": 14570
+            },
+            {
+              "field": "text",
+              "from": 207,
+              "to": 216,
+              "startMs": 14620,
+              "endMs": 15120
+            },
+            {
+              "field": "text",
+              "from": 217,
+              "to": 221,
+              "startMs": 15195,
+              "endMs": 15445
+            },
+            {
+              "field": "text",
+              "from": 222,
+              "to": 224,
+              "startMs": 15470,
+              "endMs": 15520
+            },
+            {
+              "field": "text",
+              "from": 225,
+              "to": 233,
+              "startMs": 15545,
+              "endMs": 16245
+            }
+          ],
+          "normalizedScript": "Um artefato é a saída construída como um pacote identificado por hash ou uma imagem por digest\nVerifique o mesmo artefato em teste e na promoção seguinte\nConfiguração de ambiente como u érre éle ou credencial é fornecida fora do artefato"
+        }
+      }
+    },
+    {
+      "id": "artefatos-e-ambientes:3",
+      "sectionId": "artefatos-e-ambientes",
+      "kind": "reveal",
+      "label": "Pergunta para refletir (resposta oculta)",
+      "textHash": "d47cb32f19a8f303d2b66102242a82d6a2387372a0227c009074693fa93f4b1d",
+      "clipKey": "5712394316621d9e00b047ca",
+      "audio": {
+        "santa": {
+          "src": "santa/artefatos-e-ambientes__3.mp3",
+          "durationMs": 8745,
+          "bytes": 70656,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "question",
+              "from": 0,
+              "to": 2,
+              "startMs": 310,
+              "endMs": 385
+            },
+            {
+              "field": "question",
+              "from": 3,
+              "to": 4,
+              "startMs": 410,
+              "endMs": 460
+            },
+            {
+              "field": "question",
+              "from": 5,
+              "to": 11,
+              "startMs": 535,
+              "endMs": 1060
+            },
+            {
+              "field": "question",
+              "from": 12,
+              "to": 13,
+              "startMs": 1135,
+              "endMs": 1185
+            },
+            {
+              "field": "question",
+              "from": 14,
+              "to": 19,
+              "startMs": 1235,
+              "endMs": 1785
+            },
+            {
+              "field": "question",
+              "from": 20,
+              "to": 21,
+              "startMs": 1835,
+              "endMs": 1860
+            },
+            {
+              "field": "question",
+              "from": 22,
+              "to": 23,
+              "startMs": 1885,
+              "endMs": 1910
+            },
+            {
+              "field": "question",
+              "from": 24,
+              "to": 30,
+              "startMs": 1960,
+              "endMs": 2485
+            },
+            {
+              "field": "question",
+              "from": 31,
+              "to": 32,
+              "startMs": 2535,
+              "endMs": 2560
+            },
+            {
+              "field": "question",
+              "from": 33,
+              "to": 45,
+              "startMs": 2610,
+              "endMs": 3360
+            },
+            {
+              "field": "question",
+              "from": 46,
+              "to": 49,
+              "startMs": 3410,
+              "endMs": 3535
+            },
+            {
+              "field": "question",
+              "from": 50,
+              "to": 62,
+              "startMs": 3585,
+              "endMs": 4360
+            },
+            {
+              "field": "question",
+              "from": 63,
+              "to": 73,
+              "startMs": 4410,
+              "endMs": 5485
+            },
+            {
+              "field": "question",
+              "from": 75,
+              "to": 79,
+              "startMs": 5585,
+              "endMs": 5710
+            },
+            {
+              "field": "question",
+              "from": 80,
+              "to": 89,
+              "startMs": 5760,
+              "endMs": 6285
+            },
+            {
+              "field": "question",
+              "from": 90,
+              "to": 94,
+              "startMs": 6335,
+              "endMs": 6610
+            },
+            {
+              "field": "question",
+              "from": 95,
+              "to": 99,
+              "startMs": 6660,
+              "endMs": 6935
+            },
+            {
+              "field": "question",
+              "from": 100,
+              "to": 105,
+              "startMs": 6985,
+              "endMs": 7335
+            },
+            {
+              "field": "question",
+              "from": 106,
+              "to": 108,
+              "startMs": 7360,
+              "endMs": 7435
+            },
+            {
+              "field": "question",
+              "from": 109,
+              "to": 114,
+              "startMs": 7510,
+              "endMs": 7810
+            },
+            {
+              "field": "question",
+              "from": 115,
+              "to": 123,
+              "startMs": 7835,
+              "endMs": 8560
+            }
+          ],
+          "normalizedScript": "Se o código é igual e o pacote é reconstruído com dependências diferentes qual conclusão você pode tirar do teste anterior"
+        },
+        "dora": {
+          "src": "dora/artefatos-e-ambientes__3.mp3",
+          "durationMs": 8420,
+          "bytes": 67968,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "question",
+              "from": 0,
+              "to": 2,
+              "startMs": 310,
+              "endMs": 385
+            },
+            {
+              "field": "question",
+              "from": 3,
+              "to": 4,
+              "startMs": 410,
+              "endMs": 460
+            },
+            {
+              "field": "question",
+              "from": 5,
+              "to": 11,
+              "startMs": 510,
+              "endMs": 1035
+            },
+            {
+              "field": "question",
+              "from": 12,
+              "to": 13,
+              "startMs": 1110,
+              "endMs": 1160
+            },
+            {
+              "field": "question",
+              "from": 14,
+              "to": 19,
+              "startMs": 1210,
+              "endMs": 1710
+            },
+            {
+              "field": "question",
+              "from": 20,
+              "to": 21,
+              "startMs": 1785,
+              "endMs": 1810
+            },
+            {
+              "field": "question",
+              "from": 22,
+              "to": 23,
+              "startMs": 1835,
+              "endMs": 1860
+            },
+            {
+              "field": "question",
+              "from": 24,
+              "to": 30,
+              "startMs": 1910,
+              "endMs": 2435
+            },
+            {
+              "field": "question",
+              "from": 31,
+              "to": 32,
+              "startMs": 2485,
+              "endMs": 2510
+            },
+            {
+              "field": "question",
+              "from": 33,
+              "to": 45,
+              "startMs": 2535,
+              "endMs": 3260
+            },
+            {
+              "field": "question",
+              "from": 46,
+              "to": 49,
+              "startMs": 3310,
+              "endMs": 3435
+            },
+            {
+              "field": "question",
+              "from": 50,
+              "to": 62,
+              "startMs": 3460,
+              "endMs": 4210
+            },
+            {
+              "field": "question",
+              "from": 63,
+              "to": 73,
+              "startMs": 4235,
+              "endMs": 5310
+            },
+            {
+              "field": "question",
+              "from": 75,
+              "to": 79,
+              "startMs": 5435,
+              "endMs": 5585
+            },
+            {
+              "field": "question",
+              "from": 80,
+              "to": 89,
+              "startMs": 5635,
+              "endMs": 6135
+            },
+            {
+              "field": "question",
+              "from": 90,
+              "to": 94,
+              "startMs": 6185,
+              "endMs": 6460
+            },
+            {
+              "field": "question",
+              "from": 95,
+              "to": 99,
+              "startMs": 6510,
+              "endMs": 6760
+            },
+            {
+              "field": "question",
+              "from": 100,
+              "to": 105,
+              "startMs": 6810,
+              "endMs": 7160
+            },
+            {
+              "field": "question",
+              "from": 106,
+              "to": 108,
+              "startMs": 7185,
+              "endMs": 7260
+            },
+            {
+              "field": "question",
+              "from": 109,
+              "to": 114,
+              "startMs": 7310,
+              "endMs": 7560
+            },
+            {
+              "field": "question",
+              "from": 115,
+              "to": 123,
+              "startMs": 7585,
+              "endMs": 8235
+            }
+          ],
+          "normalizedScript": "Se o código é igual e o pacote é reconstruído com dependências diferentes qual conclusão você pode tirar do teste anterior"
+        }
+      },
+      "pauseAfter": true
+    },
+    {
+      "id": "artefatos-e-ambientes:3:answer",
+      "sectionId": "artefatos-e-ambientes",
+      "kind": "revealed-answer",
+      "label": "Resposta revelada",
+      "textHash": "ff9c8f8a111b9d2d16dc22b8a8b840a85b7d5929b3c745e077c052206dcb9ca6",
+      "clipKey": "c5a60cace2b3843ec9cf991c",
+      "audio": {
+        "santa": {
+          "src": "santa/artefatos-e-ambientes__3__answer.mp3",
+          "durationMs": 8925,
+          "bytes": 72000,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "answer",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "answer",
+              "from": 2,
+              "to": 7,
+              "startMs": 435,
+              "endMs": 860
+            },
+            {
+              "field": "answer",
+              "from": 8,
+              "to": 17,
+              "startMs": 910,
+              "endMs": 1485
+            },
+            {
+              "field": "answer",
+              "from": 18,
+              "to": 19,
+              "startMs": 1510,
+              "endMs": 1535
+            },
+            {
+              "field": "answer",
+              "from": 20,
+              "to": 26,
+              "startMs": 1585,
+              "endMs": 2010
+            },
+            {
+              "field": "answer",
+              "from": 27,
+              "to": 35,
+              "startMs": 2035,
+              "endMs": 2785
+            },
+            {
+              "field": "answer",
+              "from": 37,
+              "to": 41,
+              "startMs": 3315,
+              "endMs": 3490
+            },
+            {
+              "field": "answer",
+              "from": 42,
+              "to": 51,
+              "startMs": 3540,
+              "endMs": 4115
+            },
+            {
+              "field": "answer",
+              "from": 52,
+              "to": 53,
+              "startMs": 4140,
+              "endMs": 4165
+            },
+            {
+              "field": "answer",
+              "from": 54,
+              "to": 62,
+              "startMs": 4215,
+              "endMs": 4965
+            },
+            {
+              "field": "answer",
+              "from": 64,
+              "to": 71,
+              "startMs": 5065,
+              "endMs": 5490
+            },
+            {
+              "field": "answer",
+              "from": 72,
+              "to": 73,
+              "startMs": 5515,
+              "endMs": 5540
+            },
+            {
+              "field": "answer",
+              "from": 74,
+              "to": 84,
+              "startMs": 5565,
+              "endMs": 6290
+            },
+            {
+              "field": "answer",
+              "from": 85,
+              "to": 87,
+              "startMs": 6315,
+              "endMs": 6365
+            },
+            {
+              "field": "answer",
+              "from": 88,
+              "to": 96,
+              "startMs": 6390,
+              "endMs": 7090
+            },
+            {
+              "field": "answer",
+              "from": 97,
+              "to": 99,
+              "startMs": 7140,
+              "endMs": 7240
+            },
+            {
+              "field": "answer",
+              "from": 100,
+              "to": 105,
+              "startMs": 7315,
+              "endMs": 7740
+            },
+            {
+              "field": "answer",
+              "from": 106,
+              "to": 112,
+              "startMs": 7790,
+              "endMs": 8165
+            },
+            {
+              "field": "answer",
+              "from": 113,
+              "to": 114,
+              "startMs": 8190,
+              "endMs": 8215
+            },
+            {
+              "field": "answer",
+              "from": 115,
+              "to": 119,
+              "startMs": 8265,
+              "endMs": 8740
+            }
+          ],
+          "normalizedScript": "O teste comprovou o pacote anterior\nPara sustentar a promoção compare a identidade do artefato ou teste também o novo"
+        },
+        "dora": {
+          "src": "dora/artefatos-e-ambientes__3__answer.mp3",
+          "durationMs": 8650,
+          "bytes": 69888,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "answer",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 385
+            },
+            {
+              "field": "answer",
+              "from": 2,
+              "to": 7,
+              "startMs": 460,
+              "endMs": 910
+            },
+            {
+              "field": "answer",
+              "from": 8,
+              "to": 17,
+              "startMs": 960,
+              "endMs": 1535
+            },
+            {
+              "field": "answer",
+              "from": 18,
+              "to": 19,
+              "startMs": 1560,
+              "endMs": 1585
+            },
+            {
+              "field": "answer",
+              "from": 20,
+              "to": 26,
+              "startMs": 1635,
+              "endMs": 2060
+            },
+            {
+              "field": "answer",
+              "from": 27,
+              "to": 35,
+              "startMs": 2085,
+              "endMs": 2735
+            },
+            {
+              "field": "answer",
+              "from": 37,
+              "to": 41,
+              "startMs": 3265,
+              "endMs": 3440
+            },
+            {
+              "field": "answer",
+              "from": 42,
+              "to": 51,
+              "startMs": 3490,
+              "endMs": 4040
+            },
+            {
+              "field": "answer",
+              "from": 52,
+              "to": 53,
+              "startMs": 4065,
+              "endMs": 4090
+            },
+            {
+              "field": "answer",
+              "from": 54,
+              "to": 62,
+              "startMs": 4140,
+              "endMs": 4865
+            },
+            {
+              "field": "answer",
+              "from": 64,
+              "to": 71,
+              "startMs": 4990,
+              "endMs": 5415
+            },
+            {
+              "field": "answer",
+              "from": 72,
+              "to": 73,
+              "startMs": 5440,
+              "endMs": 5465
+            },
+            {
+              "field": "answer",
+              "from": 74,
+              "to": 84,
+              "startMs": 5490,
+              "endMs": 6190
+            },
+            {
+              "field": "answer",
+              "from": 85,
+              "to": 87,
+              "startMs": 6215,
+              "endMs": 6265
+            },
+            {
+              "field": "answer",
+              "from": 88,
+              "to": 96,
+              "startMs": 6290,
+              "endMs": 6915
+            },
+            {
+              "field": "answer",
+              "from": 97,
+              "to": 99,
+              "startMs": 6965,
+              "endMs": 7065
+            },
+            {
+              "field": "answer",
+              "from": 100,
+              "to": 105,
+              "startMs": 7115,
+              "endMs": 7515
+            },
+            {
+              "field": "answer",
+              "from": 106,
+              "to": 112,
+              "startMs": 7565,
+              "endMs": 7940
+            },
+            {
+              "field": "answer",
+              "from": 113,
+              "to": 114,
+              "startMs": 7965,
+              "endMs": 7990
+            },
+            {
+              "field": "answer",
+              "from": 115,
+              "to": 119,
+              "startMs": 8040,
+              "endMs": 8465
+            }
+          ],
+          "normalizedScript": "O teste comprovou o pacote anterior\nPara sustentar a promoção compare a identidade do artefato ou teste também o novo"
+        }
+      }
+    },
+    {
+      "id": "artefatos-e-ambientes:4",
+      "sectionId": "artefatos-e-ambientes",
+      "kind": "classify",
+      "label": "Atividade: classificação",
+      "textHash": "b6a2919adfeb3853a9206213e1a07fabf172d6bfebee0bcd3157e083e6ecbe50",
+      "clipKey": "a848d2147c7881dc37cad8d9",
+      "audio": {
+        "santa": {
+          "src": "santa/artefatos-e-ambientes__4.mp3",
           "durationMs": 26300,
-          "bytes": 211052,
+          "bytes": 211008,
           "sampleRate": 24000,
           "words": [
             {
@@ -8948,264 +10153,264 @@
               "endMs": 8955
             },
             {
-              "field": "item:1",
+              "field": "item:3",
               "from": 0,
               "to": 1,
               "startMs": 9515,
               "endMs": 9565
             },
             {
-              "field": "item:1",
+              "field": "item:3",
               "from": 2,
+              "to": 7,
+              "startMs": 9665,
+              "endMs": 9915
+            },
+            {
+              "field": "item:3",
+              "from": 8,
               "to": 10,
-              "startMs": 9615,
-              "endMs": 10240
+              "startMs": 9940,
+              "endMs": 10015
             },
             {
-              "field": "item:1",
+              "field": "item:3",
               "from": 11,
-              "to": 13,
-              "startMs": 10290,
-              "endMs": 10390
+              "to": 14,
+              "startMs": 10065,
+              "endMs": 10515
             },
             {
-              "field": "item:1",
-              "from": 14,
-              "to": 19,
-              "startMs": 10465,
-              "endMs": 10765
+              "field": "item:3",
+              "from": 15,
+              "to": 17,
+              "startMs": 10540,
+              "endMs": 10665
             },
             {
-              "field": "item:1",
-              "from": 20,
-              "to": 22,
-              "startMs": 10815,
-              "endMs": 10965
-            },
-            {
-              "field": "item:1",
-              "from": 23,
+              "field": "item:3",
+              "from": 18,
               "to": 28,
-              "startMs": 11015,
+              "startMs": 10715,
               "endMs": 11615
             },
             {
-              "field": "item:4",
+              "field": "item:0",
               "from": 0,
               "to": 1,
               "startMs": 12175,
               "endMs": 12225
             },
             {
-              "field": "item:4",
-              "from": 2,
-              "to": 7,
-              "startMs": 12275,
-              "endMs": 12650
-            },
-            {
-              "field": "item:4",
-              "from": 8,
-              "to": 10,
-              "startMs": 12700,
-              "endMs": 12850
-            },
-            {
-              "field": "item:4",
-              "from": 11,
-              "to": 18,
-              "startMs": 12900,
-              "endMs": 13375
-            },
-            {
-              "field": "item:4",
-              "from": 19,
-              "to": 22,
-              "startMs": 13425,
-              "endMs": 13600
-            },
-            {
-              "field": "item:4",
-              "from": 23,
-              "to": 27,
-              "startMs": 13650,
-              "endMs": 14175
-            },
-            {
-              "field": "item:5",
-              "from": 0,
-              "to": 2,
-              "startMs": 14760,
-              "endMs": 14835
-            },
-            {
-              "field": "item:5",
-              "from": 3,
-              "to": 11,
-              "startMs": 14860,
-              "endMs": 15285
-            },
-            {
-              "field": "item:5",
-              "from": 12,
-              "to": 14,
-              "startMs": 15310,
-              "endMs": 15460
-            },
-            {
-              "field": "item:5",
-              "from": 15,
-              "to": 18,
-              "startMs": 15535,
-              "endMs": 16310
-            },
-            {
-              "field": "item:5",
-              "from": 19,
-              "to": 20,
-              "startMs": 16335,
-              "endMs": 16360
-            },
-            {
-              "field": "item:5",
-              "from": 21,
-              "to": 28,
-              "startMs": 16385,
-              "endMs": 16885
-            },
-            {
-              "field": "item:5",
-              "from": 29,
-              "to": 31,
-              "startMs": 16910,
-              "endMs": 17010
-            },
-            {
-              "field": "item:5",
-              "from": 32,
-              "to": 36,
-              "startMs": 17085,
-              "endMs": 17635
-            },
-            {
-              "field": "item:0",
-              "from": 0,
-              "to": 1,
-              "startMs": 18195,
-              "endMs": 18245
-            },
-            {
               "field": "item:0",
               "from": 2,
               "to": 8,
-              "startMs": 18320,
-              "endMs": 18845
+              "startMs": 12300,
+              "endMs": 12825
             },
             {
               "field": "item:0",
               "from": 9,
               "to": 18,
-              "startMs": 18895,
-              "endMs": 19545
+              "startMs": 12875,
+              "endMs": 13525
             },
             {
               "field": "item:0",
               "from": 19,
               "to": 21,
-              "startMs": 19595,
-              "endMs": 19645
+              "startMs": 13575,
+              "endMs": 13625
             },
             {
               "field": "item:0",
               "from": 22,
               "to": 31,
-              "startMs": 19670,
-              "endMs": 20420
+              "startMs": 13650,
+              "endMs": 14400
             },
             {
-              "field": "item:3",
+              "field": "item:4",
               "from": 0,
               "to": 1,
-              "startMs": 20980,
-              "endMs": 21030
+              "startMs": 14960,
+              "endMs": 15010
             },
             {
-              "field": "item:3",
+              "field": "item:4",
               "from": 2,
               "to": 7,
-              "startMs": 21130,
-              "endMs": 21380
+              "startMs": 15060,
+              "endMs": 15435
             },
             {
-              "field": "item:3",
+              "field": "item:4",
               "from": 8,
               "to": 10,
-              "startMs": 21405,
-              "endMs": 21480
+              "startMs": 15485,
+              "endMs": 15635
             },
             {
-              "field": "item:3",
+              "field": "item:4",
               "from": 11,
-              "to": 14,
-              "startMs": 21530,
-              "endMs": 21980
+              "to": 18,
+              "startMs": 15685,
+              "endMs": 16160
             },
             {
-              "field": "item:3",
-              "from": 15,
-              "to": 17,
-              "startMs": 22005,
-              "endMs": 22130
+              "field": "item:4",
+              "from": 19,
+              "to": 22,
+              "startMs": 16210,
+              "endMs": 16385
             },
             {
-              "field": "item:3",
-              "from": 18,
+              "field": "item:4",
+              "from": 23,
+              "to": 27,
+              "startMs": 16435,
+              "endMs": 16960
+            },
+            {
+              "field": "item:1",
+              "from": 0,
+              "to": 1,
+              "startMs": 17545,
+              "endMs": 17595
+            },
+            {
+              "field": "item:1",
+              "from": 2,
+              "to": 10,
+              "startMs": 17645,
+              "endMs": 18270
+            },
+            {
+              "field": "item:1",
+              "from": 11,
+              "to": 13,
+              "startMs": 18320,
+              "endMs": 18420
+            },
+            {
+              "field": "item:1",
+              "from": 14,
+              "to": 19,
+              "startMs": 18495,
+              "endMs": 18795
+            },
+            {
+              "field": "item:1",
+              "from": 20,
+              "to": 22,
+              "startMs": 18845,
+              "endMs": 18995
+            },
+            {
+              "field": "item:1",
+              "from": 23,
               "to": 28,
-              "startMs": 22180,
-              "endMs": 23080
+              "startMs": 19045,
+              "endMs": 19645
             },
             {
               "field": "item:2",
               "from": 0,
               "to": 2,
-              "startMs": 23640,
-              "endMs": 23765
+              "startMs": 20205,
+              "endMs": 20330
             },
             {
               "field": "item:2",
               "from": 3,
               "to": 14,
-              "startMs": 23815,
-              "endMs": 24640
+              "startMs": 20380,
+              "endMs": 21205
             },
             {
               "field": "item:2",
               "from": 15,
               "to": 18,
-              "startMs": 24690,
-              "endMs": 24840
+              "startMs": 21255,
+              "endMs": 21405
             },
             {
               "field": "item:2",
               "from": 19,
               "to": 26,
-              "startMs": 24890,
-              "endMs": 25340
+              "startMs": 21455,
+              "endMs": 21905
             },
             {
               "field": "item:2",
               "from": 27,
               "to": 35,
-              "startMs": 25390,
+              "startMs": 21955,
+              "endMs": 22755
+            },
+            {
+              "field": "item:5",
+              "from": 0,
+              "to": 2,
+              "startMs": 23315,
+              "endMs": 23390
+            },
+            {
+              "field": "item:5",
+              "from": 3,
+              "to": 11,
+              "startMs": 23415,
+              "endMs": 23840
+            },
+            {
+              "field": "item:5",
+              "from": 12,
+              "to": 14,
+              "startMs": 23865,
+              "endMs": 24015
+            },
+            {
+              "field": "item:5",
+              "from": 15,
+              "to": 18,
+              "startMs": 24090,
+              "endMs": 24865
+            },
+            {
+              "field": "item:5",
+              "from": 19,
+              "to": 20,
+              "startMs": 24890,
+              "endMs": 24915
+            },
+            {
+              "field": "item:5",
+              "from": 21,
+              "to": 28,
+              "startMs": 24940,
+              "endMs": 25440
+            },
+            {
+              "field": "item:5",
+              "from": 29,
+              "to": 31,
+              "startMs": 25465,
+              "endMs": 25565
+            },
+            {
+              "field": "item:5",
+              "from": 32,
+              "to": 36,
+              "startMs": 25640,
               "endMs": 26190
             }
           ],
-          "normalizedScript": "O que fica dentro do artefato e o que muda por ambiente\nIgual em todos no artefato\nMuda por ambiente configuração\nO endereço do banco de dados\nO nível de detalhe dos logs\nOs arquivos de c s s e imagens do site\nO código compilado da aplicação\nA chave da a pê i de pagamentos\nAs bibliotecas nas versões travadas"
+          "normalizedScript": "O que fica dentro do artefato e o que muda por ambiente\nIgual em todos no artefato\nMuda por ambiente configuração\nA chave da a pê i de pagamentos\nO código compilado da aplicação\nO nível de detalhe dos logs\nO endereço do banco de dados\nAs bibliotecas nas versões travadas\nOs arquivos de c s s e imagens do site"
         },
         "dora": {
-          "src": "dora/artefatos-e-ambientes__2.mp3",
+          "src": "dora/artefatos-e-ambientes__4.mp3",
           "durationMs": 25575,
-          "bytes": 205292,
+          "bytes": 205248,
           "sampleRate": 24000,
           "words": [
             {
@@ -9356,265 +10561,265 @@
               "endMs": 8755
             },
             {
-              "field": "item:1",
+              "field": "item:3",
               "from": 0,
               "to": 1,
               "startMs": 9315,
-              "endMs": 9390
-            },
-            {
-              "field": "item:1",
-              "from": 2,
-              "to": 10,
-              "startMs": 9440,
-              "endMs": 10065
-            },
-            {
-              "field": "item:1",
-              "from": 11,
-              "to": 13,
-              "startMs": 10115,
-              "endMs": 10215
-            },
-            {
-              "field": "item:1",
-              "from": 14,
-              "to": 19,
-              "startMs": 10265,
-              "endMs": 10565
-            },
-            {
-              "field": "item:1",
-              "from": 20,
-              "to": 22,
-              "startMs": 10615,
-              "endMs": 10765
-            },
-            {
-              "field": "item:1",
-              "from": 23,
-              "to": 28,
-              "startMs": 10815,
-              "endMs": 11415
-            },
-            {
-              "field": "item:4",
-              "from": 0,
-              "to": 1,
-              "startMs": 11975,
-              "endMs": 12050
-            },
-            {
-              "field": "item:4",
-              "from": 2,
-              "to": 7,
-              "startMs": 12100,
-              "endMs": 12475
-            },
-            {
-              "field": "item:4",
-              "from": 8,
-              "to": 10,
-              "startMs": 12525,
-              "endMs": 12675
-            },
-            {
-              "field": "item:4",
-              "from": 11,
-              "to": 18,
-              "startMs": 12725,
-              "endMs": 13150
-            },
-            {
-              "field": "item:4",
-              "from": 19,
-              "to": 22,
-              "startMs": 13175,
-              "endMs": 13350
-            },
-            {
-              "field": "item:4",
-              "from": 23,
-              "to": 27,
-              "startMs": 13400,
-              "endMs": 13900
-            },
-            {
-              "field": "item:5",
-              "from": 0,
-              "to": 2,
-              "startMs": 14460,
-              "endMs": 14535
-            },
-            {
-              "field": "item:5",
-              "from": 3,
-              "to": 11,
-              "startMs": 14560,
-              "endMs": 14985
-            },
-            {
-              "field": "item:5",
-              "from": 12,
-              "to": 14,
-              "startMs": 15010,
-              "endMs": 15135
-            },
-            {
-              "field": "item:5",
-              "from": 15,
-              "to": 18,
-              "startMs": 15210,
-              "endMs": 15960
-            },
-            {
-              "field": "item:5",
-              "from": 19,
-              "to": 20,
-              "startMs": 15985,
-              "endMs": 16010
-            },
-            {
-              "field": "item:5",
-              "from": 21,
-              "to": 28,
-              "startMs": 16035,
-              "endMs": 16535
-            },
-            {
-              "field": "item:5",
-              "from": 29,
-              "to": 31,
-              "startMs": 16560,
-              "endMs": 16635
-            },
-            {
-              "field": "item:5",
-              "from": 32,
-              "to": 36,
-              "startMs": 16710,
-              "endMs": 17235
-            },
-            {
-              "field": "item:0",
-              "from": 0,
-              "to": 1,
-              "startMs": 17795,
-              "endMs": 17870
-            },
-            {
-              "field": "item:0",
-              "from": 2,
-              "to": 8,
-              "startMs": 17945,
-              "endMs": 18470
-            },
-            {
-              "field": "item:0",
-              "from": 9,
-              "to": 18,
-              "startMs": 18520,
-              "endMs": 19145
-            },
-            {
-              "field": "item:0",
-              "from": 19,
-              "to": 21,
-              "startMs": 19170,
-              "endMs": 19220
-            },
-            {
-              "field": "item:0",
-              "from": 22,
-              "to": 31,
-              "startMs": 19245,
-              "endMs": 19995
-            },
-            {
-              "field": "item:3",
-              "from": 0,
-              "to": 1,
-              "startMs": 20555,
-              "endMs": 20605
+              "endMs": 9365
             },
             {
               "field": "item:3",
               "from": 2,
               "to": 7,
-              "startMs": 20705,
-              "endMs": 20955
+              "startMs": 9465,
+              "endMs": 9715
             },
             {
               "field": "item:3",
               "from": 8,
               "to": 10,
-              "startMs": 20980,
-              "endMs": 21055
+              "startMs": 9740,
+              "endMs": 9815
             },
             {
               "field": "item:3",
               "from": 11,
               "to": 14,
-              "startMs": 21105,
-              "endMs": 21530
+              "startMs": 9865,
+              "endMs": 10290
             },
             {
               "field": "item:3",
               "from": 15,
               "to": 17,
-              "startMs": 21555,
-              "endMs": 21630
+              "startMs": 10315,
+              "endMs": 10390
             },
             {
               "field": "item:3",
               "from": 18,
               "to": 28,
-              "startMs": 21680,
-              "endMs": 22530
+              "startMs": 10440,
+              "endMs": 11290
+            },
+            {
+              "field": "item:0",
+              "from": 0,
+              "to": 1,
+              "startMs": 11850,
+              "endMs": 11925
+            },
+            {
+              "field": "item:0",
+              "from": 2,
+              "to": 8,
+              "startMs": 12000,
+              "endMs": 12525
+            },
+            {
+              "field": "item:0",
+              "from": 9,
+              "to": 18,
+              "startMs": 12575,
+              "endMs": 13200
+            },
+            {
+              "field": "item:0",
+              "from": 19,
+              "to": 21,
+              "startMs": 13225,
+              "endMs": 13275
+            },
+            {
+              "field": "item:0",
+              "from": 22,
+              "to": 31,
+              "startMs": 13300,
+              "endMs": 14050
+            },
+            {
+              "field": "item:4",
+              "from": 0,
+              "to": 1,
+              "startMs": 14610,
+              "endMs": 14685
+            },
+            {
+              "field": "item:4",
+              "from": 2,
+              "to": 7,
+              "startMs": 14735,
+              "endMs": 15110
+            },
+            {
+              "field": "item:4",
+              "from": 8,
+              "to": 10,
+              "startMs": 15160,
+              "endMs": 15310
+            },
+            {
+              "field": "item:4",
+              "from": 11,
+              "to": 18,
+              "startMs": 15360,
+              "endMs": 15785
+            },
+            {
+              "field": "item:4",
+              "from": 19,
+              "to": 22,
+              "startMs": 15810,
+              "endMs": 15985
+            },
+            {
+              "field": "item:4",
+              "from": 23,
+              "to": 27,
+              "startMs": 16035,
+              "endMs": 16535
+            },
+            {
+              "field": "item:1",
+              "from": 0,
+              "to": 1,
+              "startMs": 17095,
+              "endMs": 17170
+            },
+            {
+              "field": "item:1",
+              "from": 2,
+              "to": 10,
+              "startMs": 17220,
+              "endMs": 17845
+            },
+            {
+              "field": "item:1",
+              "from": 11,
+              "to": 13,
+              "startMs": 17895,
+              "endMs": 17995
+            },
+            {
+              "field": "item:1",
+              "from": 14,
+              "to": 19,
+              "startMs": 18045,
+              "endMs": 18345
+            },
+            {
+              "field": "item:1",
+              "from": 20,
+              "to": 22,
+              "startMs": 18395,
+              "endMs": 18545
+            },
+            {
+              "field": "item:1",
+              "from": 23,
+              "to": 28,
+              "startMs": 18595,
+              "endMs": 19195
             },
             {
               "field": "item:2",
               "from": 0,
               "to": 2,
-              "startMs": 23090,
-              "endMs": 23215
+              "startMs": 19755,
+              "endMs": 19880
             },
             {
               "field": "item:2",
               "from": 3,
               "to": 14,
-              "startMs": 23265,
-              "endMs": 24040
+              "startMs": 19930,
+              "endMs": 20705
             },
             {
               "field": "item:2",
               "from": 15,
               "to": 18,
-              "startMs": 24090,
-              "endMs": 24215
+              "startMs": 20755,
+              "endMs": 20880
             },
             {
               "field": "item:2",
               "from": 19,
               "to": 26,
-              "startMs": 24240,
-              "endMs": 24665
+              "startMs": 20905,
+              "endMs": 21330
             },
             {
               "field": "item:2",
               "from": 27,
               "to": 35,
-              "startMs": 24715,
+              "startMs": 21380,
+              "endMs": 22130
+            },
+            {
+              "field": "item:5",
+              "from": 0,
+              "to": 2,
+              "startMs": 22690,
+              "endMs": 22765
+            },
+            {
+              "field": "item:5",
+              "from": 3,
+              "to": 11,
+              "startMs": 22790,
+              "endMs": 23215
+            },
+            {
+              "field": "item:5",
+              "from": 12,
+              "to": 14,
+              "startMs": 23240,
+              "endMs": 23365
+            },
+            {
+              "field": "item:5",
+              "from": 15,
+              "to": 18,
+              "startMs": 23440,
+              "endMs": 24190
+            },
+            {
+              "field": "item:5",
+              "from": 19,
+              "to": 20,
+              "startMs": 24215,
+              "endMs": 24240
+            },
+            {
+              "field": "item:5",
+              "from": 21,
+              "to": 28,
+              "startMs": 24265,
+              "endMs": 24765
+            },
+            {
+              "field": "item:5",
+              "from": 29,
+              "to": 31,
+              "startMs": 24790,
+              "endMs": 24865
+            },
+            {
+              "field": "item:5",
+              "from": 32,
+              "to": 36,
+              "startMs": 24940,
               "endMs": 25465
             }
           ],
-          "normalizedScript": "O que fica dentro do artefato e o que muda por ambiente\nIgual em todos no artefato\nMuda por ambiente configuração\nO endereço do banco de dados\nO nível de detalhe dos logs\nOs arquivos de c s s e imagens do site\nO código compilado da aplicação\nA chave da a pê i de pagamentos\nAs bibliotecas nas versões travadas"
+          "normalizedScript": "O que fica dentro do artefato e o que muda por ambiente\nIgual em todos no artefato\nMuda por ambiente configuração\nA chave da a pê i de pagamentos\nO código compilado da aplicação\nO nível de detalhe dos logs\nO endereço do banco de dados\nAs bibliotecas nas versões travadas\nOs arquivos de c s s e imagens do site"
         }
       },
       "pauseAfter": true
     },
     {
-      "id": "artefatos-e-ambientes:2:feedback:correct",
+      "id": "artefatos-e-ambientes:4:feedback:correct",
       "sectionId": "artefatos-e-ambientes",
       "kind": "activity-feedback",
       "label": "Feedback da classificação",
@@ -9622,9 +10827,9 @@
       "clipKey": "76fce1ba5c09c3dc937df5b7",
       "audio": {
         "santa": {
-          "src": "santa/artefatos-e-ambientes__2__feedback__correct.mp3",
+          "src": "santa/artefatos-e-ambientes__4__feedback__correct.mp3",
           "durationMs": 12760,
-          "bytes": 102764,
+          "bytes": 102720,
           "sampleRate": 24000,
           "words": [
             {
@@ -9876,9 +11081,9 @@
           "normalizedScript": "Tudo no lugar certo\nTudo que é o programa vai no artefato tudo que é onde e com quem ele conversa vem do ambiente\nPor isso nenhuma senha deveria estar dentro de uma imagem Docker"
         },
         "dora": {
-          "src": "dora/artefatos-e-ambientes__2__feedback__correct.mp3",
-          "durationMs": 12386,
-          "bytes": 99884,
+          "src": "dora/artefatos-e-ambientes__4__feedback__correct.mp3",
+          "durationMs": 12385,
+          "bytes": 99840,
           "sampleRate": 24000,
           "words": [
             {
@@ -10132,7 +11337,7 @@
       }
     },
     {
-      "id": "artefatos-e-ambientes:2:feedback:retry",
+      "id": "artefatos-e-ambientes:4:feedback:retry",
       "sectionId": "artefatos-e-ambientes",
       "kind": "activity-feedback",
       "label": "Feedback da classificação",
@@ -10140,9 +11345,9 @@
       "clipKey": "2ebffecf32682307f181c8f3",
       "audio": {
         "santa": {
-          "src": "santa/artefatos-e-ambientes__2__feedback__retry.mp3",
+          "src": "santa/artefatos-e-ambientes__4__feedback__retry.mp3",
           "durationMs": 2845,
-          "bytes": 23468,
+          "bytes": 23424,
           "sampleRate": 24000,
           "words": [
             {
@@ -10191,9 +11396,9 @@
           "normalizedScript": "Revise os itens marcados com erro"
         },
         "dora": {
-          "src": "dora/artefatos-e-ambientes__2__feedback__retry.mp3",
+          "src": "dora/artefatos-e-ambientes__4__feedback__retry.mp3",
           "durationMs": 2795,
-          "bytes": 23084,
+          "bytes": 23040,
           "sampleRate": 24000,
           "words": [
             {
@@ -10244,7 +11449,7 @@
       }
     },
     {
-      "id": "artefatos-e-ambientes:3",
+      "id": "artefatos-e-ambientes:5",
       "sectionId": "artefatos-e-ambientes",
       "kind": "prose",
       "label": "Parágrafo",
@@ -10252,9 +11457,9 @@
       "clipKey": "8a675c66fdc07c4dcdc6f82a",
       "audio": {
         "santa": {
-          "src": "santa/artefatos-e-ambientes__3.mp3",
+          "src": "santa/artefatos-e-ambientes__5.mp3",
           "durationMs": 18780,
-          "bytes": 150956,
+          "bytes": 150912,
           "sampleRate": 24000,
           "words": [
             {
@@ -10541,9 +11746,9 @@
           "normalizedScript": "Para saber o que está no ar cada artefato precisa de uma versão\nUma convenção comum é o versionamento semântico MAIOR MENOR CORREÇÃO como 1 4 2\nCorreção sobe o último número função nova o do meio mudança que quebra quem usa o primeiro"
         },
         "dora": {
-          "src": "dora/artefatos-e-ambientes__3.mp3",
+          "src": "dora/artefatos-e-ambientes__5.mp3",
           "durationMs": 18480,
-          "bytes": 148460,
+          "bytes": 148416,
           "sampleRate": 24000,
           "words": [
             {
@@ -10832,7 +12037,7 @@
       }
     },
     {
-      "id": "artefatos-e-ambientes:4",
+      "id": "artefatos-e-ambientes:6",
       "sectionId": "artefatos-e-ambientes",
       "kind": "terminal",
       "label": "Terminal: Gerando e registrando uma versão",
@@ -10840,9 +12045,9 @@
       "clipKey": "328b483cbaaf54c672d49dce",
       "audio": {
         "santa": {
-          "src": "santa/artefatos-e-ambientes__4.mp3",
+          "src": "santa/artefatos-e-ambientes__6.mp3",
           "durationMs": 9580,
-          "bytes": 77420,
+          "bytes": 77376,
           "sampleRate": 24000,
           "words": [
             {
@@ -11024,9 +12229,9 @@
           "normalizedScript": "Gerando e registrando uma versão\nVocê vai empacotar a loja como imagem Docker com versão enviá la a um registro e marcar o commit no Git"
         },
         "dora": {
-          "src": "dora/artefatos-e-ambientes__4.mp3",
+          "src": "dora/artefatos-e-ambientes__6.mp3",
           "durationMs": 9405,
-          "bytes": 75884,
+          "bytes": 75840,
           "sampleRate": 24000,
           "words": [
             {
@@ -11211,7 +12416,7 @@
       "pauseAfter": true
     },
     {
-      "id": "artefatos-e-ambientes:5",
+      "id": "artefatos-e-ambientes:7",
       "sectionId": "artefatos-e-ambientes",
       "kind": "callout",
       "label": "Observação: Por que versão e tag juntas",
@@ -11219,9 +12424,9 @@
       "clipKey": "ee531852e1af5cc28e7aa141",
       "audio": {
         "santa": {
-          "src": "santa/artefatos-e-ambientes__5.mp3",
+          "src": "santa/artefatos-e-ambientes__7.mp3",
           "durationMs": 17165,
-          "bytes": 138092,
+          "bytes": 138048,
           "sampleRate": 24000,
           "words": [
             {
@@ -11529,9 +12734,9 @@
           "normalizedScript": "Por que versão e tag juntas\nA imagem 1 4 0 diz o que roda a tag v1 4 0 no Git diz de qual código veio\nCom as duas qualquer pessoa responde em segundos o que está em produção agora\na primeira pergunta de todo incidente"
         },
         "dora": {
-          "src": "dora/artefatos-e-ambientes__5.mp3",
+          "src": "dora/artefatos-e-ambientes__7.mp3",
           "durationMs": 16365,
-          "bytes": 131564,
+          "bytes": 131520,
           "sampleRate": 24000,
           "words": [
             {

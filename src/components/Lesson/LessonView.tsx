@@ -6,12 +6,16 @@ import {
   PiBookmarkSimple,
   PiBookmarkSimpleFill,
   PiCheckBold,
-  PiClock,
-  PiTarget,
 } from 'react-icons/pi';
 import { Link } from 'react-router-dom';
 import { activityKey, LessonPlace, lessonUrl } from '../../lessons';
 import publishedSectionOrder from '../../lessons/publishedSectionOrder.json';
+import {
+  isPersonalizedCourse,
+  isSemesterCourse,
+  personalizedPath,
+  personalizedSemesterId,
+} from '../../lessons/personalized';
 import { resolveSectionPosition, sectionPosition } from '../../lessons/sectionPosition';
 import {
   cardKey,
@@ -30,11 +34,13 @@ import { NarrationProvider } from '../../narration/controller';
 import { NarrationBlockButton, NarrationPlayer } from '../../narration/NarrationPlayer';
 import { isTutorEnabled, OFFLINE_APP_BUILD } from '../../runtime/mode';
 import { LessonContext } from './context';
+import { LessonPrerequisiteBanner } from './EntryPathPanel';
 import { Flashcards } from './Flashcards';
 import { LessonBlockView } from './LessonBlock';
 import { PersistencePilot } from './PersistencePilot';
 import {
   closingId,
+  LessonSectionDisclosure,
   LessonSectionLinks,
   LessonSectionPager,
   useLessonSection,
@@ -47,16 +53,26 @@ const LazyLessonTutor = OFFLINE_APP_BUILD
   ? null
   : lazy(() => import('../../tutor/LessonTutor').then((m) => ({ default: m.LessonTutor })));
 
-export function LessonView({ lesson, place }: { lesson: LessonMeta; place: LessonPlace }) {
+export function LessonView({
+  lesson,
+  place,
+  minimal = false,
+}: {
+  lesson: LessonMeta;
+  place: LessonPlace;
+  minimal?: boolean;
+}) {
   const [content, setContent] = useState<LessonContent | null>(null);
   const [failed, setFailed] = useState(false);
   const [record, update] = useLessonRecord(lesson.id);
   const bookmarks = useBookmarks();
   const isSaved = Boolean(bookmarks.savedLessons[lesson.id]);
-  const [showAll, setShowAll] = useState(false);
+  const [showFullClassic, setShowAll] = useState(false);
+  const showAll = minimal || showFullClassic;
   const lessonContainerRef = useRef<HTMLElement>(null);
   const { course, previous, next } = place;
   const trailGroup = course.groups[lesson.id] || lesson.groupIds[0];
+  const practiceMapId = isSemesterCourse(course.id) ? personalizedSemesterId : course.id;
   const hasPersistencePilot = lesson.id === persistenceLessonId;
 
   useEffect(() => {
@@ -130,6 +146,68 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
     enrollCards(content.cards.map((card) => cardKey(lesson.id, card.id)));
   }
 
+  const sectionLinks = (
+    <LessonSectionLinks
+      sections={pages}
+      navigation={navigation}
+      reached={reached}
+      showAll={showAll}
+      done={done}
+    />
+  );
+
+  const lessonTools = (
+    <div className="lesson-header-tools">
+      <button
+        type="button"
+        className={isSaved ? 'lesson-button' : 'lesson-button-quiet'}
+        aria-pressed={isSaved}
+        onClick={() => toggleSavedLesson(lesson.id, course.id)}
+      >
+        {isSaved ? (
+          <PiBookmarkSimpleFill aria-hidden="true" />
+        ) : (
+          <PiBookmarkSimple aria-hidden="true" />
+        )}
+        <span>{isSaved ? 'Aula salva' : 'Salvar aula'}</span>
+      </button>
+      <FeedbackDialog
+        triggerLabel="Avaliar / relatar"
+        triggerClassName="lesson-button-quiet"
+        lessonId={lesson.id}
+        lessonTitle={lesson.title}
+        courseId={course.id}
+        courseTitle={course.title}
+        sectionId={sections[navigation.index]?.id}
+      />
+    </div>
+  );
+
+  const lessonInfo = (
+    <>
+      <div className="lesson-objectives">
+        <p>Ao final, você vai conseguir</p>
+        <ul>
+          {lesson.objectives.map((objective) => (
+            <li key={objective}>{objective}</li>
+          ))}
+        </ul>
+      </div>
+      <ul className="guide-facts">
+        <li>Para quem está começando</li>
+        <li>Progresso salvo neste navegador</li>
+        <li>
+          Revisado em{' '}
+          <time dateTime={lesson.updatedAt}>
+            {new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' }).format(
+              new Date(`${lesson.updatedAt}T12:00:00`),
+            )}
+          </time>
+        </li>
+      </ul>
+    </>
+  );
+
   return (
     <NarrationProvider
       lesson={lesson}
@@ -142,25 +220,34 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
         <article
           ref={lessonContainerRef}
           className="guide-page lesson-page"
+          data-study-interface={minimal ? 'minimal' : 'classic'}
           aria-labelledby="lesson-title"
         >
           <header
             className="guide-hero lesson-hero"
             data-narration-clip={includeIntro ? 'header' : undefined}
           >
-            <nav className="guide-crumbs" aria-label="Você está em">
-              <ol>
-                <li>
-                  <Link to="/">Início</Link>
-                </li>
-                <li>
-                  <Link to={`/aulas/${course.id}`}>Aulas de {course.title}</Link>
-                </li>
-                <li>{place.module.title}</li>
-              </ol>
-            </nav>
+            <div className="lesson-heading-nav">
+              <nav className="guide-crumbs" aria-label="Você está em">
+                <ol>
+                  {!minimal && (
+                    <li>
+                      <Link to="/">Início</Link>
+                    </li>
+                  )}
+                  <li>
+                    {isPersonalizedCourse(course.id) ? (
+                      <Link to={personalizedPath}>Personalizado</Link>
+                    ) : (
+                      <Link to={`/aulas/${course.id}`}>Aulas de {course.title}</Link>
+                    )}
+                  </li>
+                  {!minimal && <li>{place.module.title}</li>}
+                </ol>
+              </nav>
+            </div>
             <p className="lesson-number">
-              Aula {place.number} de {place.total} · {course.title}
+              Aula {place.number} de {place.total} · {course.title} · {lesson.minutes} min
             </p>
             <h1 id="lesson-title" data-narration-field="title">
               {lesson.title}
@@ -168,60 +255,13 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
             <p className="guide-summary" data-narration-field="summary">
               {lesson.summary}
             </p>
-            <div className="lesson-header-tools">
-              {content && includeIntro && (
-                <div className="narration-clip-controls">
-                  <NarrationBlockButton clipId="header" label="Ouvir apresentação" />
-                </div>
-              )}
-              <button
-                type="button"
-                className={isSaved ? 'lesson-button' : 'lesson-button-quiet'}
-                aria-pressed={isSaved}
-                onClick={() => toggleSavedLesson(lesson.id, course.id)}
-              >
-                {isSaved ? (
-                  <PiBookmarkSimpleFill aria-hidden="true" />
-                ) : (
-                  <PiBookmarkSimple aria-hidden="true" />
-                )}
-                <span>{isSaved ? 'Aula salva' : 'Salvar aula'}</span>
-              </button>
-              <FeedbackDialog
-                triggerLabel="Avaliar / relatar"
-                triggerClassName="lesson-button-quiet"
-                lessonId={lesson.id}
-                lessonTitle={lesson.title}
-                courseId={course.id}
-                courseTitle={course.title}
-                sectionId={sections[navigation.index]?.id}
-              />
-            </div>
-            <ul className="guide-facts">
-              <li>
-                <PiClock aria-hidden="true" /> cerca de {lesson.minutes} min
-              </li>
-              <li>Para quem está começando</li>
-              <li>Progresso salvo neste navegador</li>
-              <li>
-                Revisado em{' '}
-                <time dateTime={lesson.updatedAt}>
-                  {new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' }).format(
-                    new Date(`${lesson.updatedAt}T12:00:00`),
-                  )}
-                </time>
-              </li>
-            </ul>
-            <div className="lesson-objectives">
-              <p>
-                <PiTarget aria-hidden="true" /> Ao final, você vai conseguir:
-              </p>
-              <ul>
-                {lesson.objectives.map((objective) => (
-                  <li key={objective}>{objective}</li>
-                ))}
-              </ul>
-            </div>
+            {content && includeIntro && (
+              <div className="narration-clip-controls">
+                <NarrationBlockButton clipId="header" label="Ouvir apresentação" />
+              </div>
+            )}
+            {!minimal && lessonTools}
+            {!minimal && lessonInfo}
             <div className="lesson-progress">
               <div className="lesson-progress-bar" aria-hidden="true">
                 <span style={{ width: `${percent}%` }} />
@@ -247,25 +287,30 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
               </p>
               {content && (
                 <>
-                  <LessonSectionLinks
-                    sections={pages}
-                    navigation={navigation}
-                    reached={reached}
-                    showAll={showAll}
-                    done={done}
-                  />
-                  <label className="option-check lesson-show-all">
-                    <input
-                      type="checkbox"
-                      checked={showAll}
-                      onChange={(event) => setShowAll(event.target.checked)}
-                    />
-                    Mostrar a aula inteira
-                  </label>
+                  {sectionLinks}
+                  {!minimal && (
+                    <label className="option-check lesson-show-all">
+                      <input
+                        type="checkbox"
+                        checked={showAll}
+                        onChange={(event) => setShowAll(event.target.checked)}
+                      />
+                      Mostrar a aula inteira
+                    </label>
+                  )}
                 </>
               )}
             </nav>
 
+            {minimal && content && (
+              <LessonSectionDisclosure
+                sections={pages}
+                navigation={navigation}
+                reached={reached}
+                showAll={showAll}
+                done={done}
+              />
+            )}
             <div className="guide-body lesson-body">
               {failed ? (
                 <div className="guide-failed" role="alert">
@@ -282,9 +327,13 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
               ) : (
                 <>
                   <NarrationPlayer
+                    collapsible={minimal}
                     sectionId={showAll ? undefined : navigation.id}
                     includeIntro={includeIntro}
                   />
+                  {!minimal && (
+                    <LessonPrerequisiteBanner lessonId={lesson.id} courseId={course.id} />
+                  )}
                   {includeIntro && hasPersistencePilot && <PersistencePilot id="diagnostico" />}
                   {includeIntro && (
                     <p className="lesson-hook" data-narration-clip="hook">
@@ -293,6 +342,14 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                       </span>{' '}
                       <NarrationBlockButton clipId="hook" label="Ouvir abertura" />
                     </p>
+                  )}
+                  {minimal && (
+                    <details className="study-disclosure lesson-info">
+                      <summary>Sobre esta aula</summary>
+                      {lessonTools}
+                      {lessonInfo}
+                      <LessonPrerequisiteBanner lessonId={lesson.id} courseId={course.id} />
+                    </details>
                   )}
                   {displayedSections.map((section, offset) => (
                     <section
@@ -330,6 +387,19 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                       ))}
                       {hasPersistencePilot && section.id === persistencePracticeSection && (
                         <PersistencePilot id="livros" />
+                      )}
+                      {minimal && (
+                        <div className="lesson-section-next">
+                          <button
+                            className="lesson-button-quiet"
+                            type="button"
+                            onClick={() => openSection(offset + 1)}
+                          >
+                            {offset + 1 < sections.length
+                              ? 'Próxima seção'
+                              : 'Ir para o fechamento'}
+                          </button>
+                        </div>
                       )}
                     </section>
                   ))}
@@ -404,11 +474,13 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                           className="lesson-trail-link"
                           to={
                             trailGroup
-                              ? `/roadmap/${course.id}#${encodeURIComponent(trailGroup)}`
-                              : `/roadmap/${course.id}`
+                              ? `/roadmap/${practiceMapId}#${encodeURIComponent(trailGroup)}`
+                              : `/roadmap/${practiceMapId}`
                           }
                         >
-                          Registrar a prática na trilha {course.title}{' '}
+                          {isSemesterCourse(course.id)
+                            ? 'Registrar a prática no mapa do semestre'
+                            : `Registrar a prática na trilha ${course.title}`}{' '}
                           <PiArrowUpRight aria-hidden="true" />
                         </Link>
                       </div>

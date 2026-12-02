@@ -32,17 +32,29 @@ export const GroupContent = memo(function GroupContent({
   onNode,
   onResource,
   animated = true,
+  minimal = false,
+  linkedNode,
 }: {
   catalog: RoadmapCatalog;
   group: LearningGroup;
   prefs: StudyPreferences;
-  onDepth: (id: string, depth: Depth) => void;
+  onDepth?: (id: string, depth: Depth) => void;
   onNode: (id: string, checked: boolean) => void;
   onResource: (id: string, checked: boolean) => void;
   animated?: boolean;
+  minimal?: boolean;
+  linkedNode?: string;
 }) {
   const depth = prefs.depthByGroup[group.id] || 'standard';
-  const nodes = useMemo(() => projectBranch(catalog, group.id, depth), [catalog, group.id, depth]);
+  const nodes = useMemo(() => {
+    if (!minimal) return projectBranch(catalog, group.id, depth);
+    const ids = new Set(group.requiredIds);
+    if (linkedNode) ids.add(linkedNode);
+    return [...ids].map((id) => catalog.nodes[id]);
+  }, [catalog, group, depth, minimal, linkedNode]);
+  const referencesForGroup = minimal
+    ? [...new Set(nodes.flatMap((node) => node.resourceIds))].map((id) => catalog.resources[id])
+    : [];
   const reduced = useReducedMotion();
   const ownIds = group.variants.deep.stepIds;
   const complete = group.requiredIds.every((id) => prefs.completedNodeIds.includes(id));
@@ -54,43 +66,49 @@ export const GroupContent = memo(function GroupContent({
   return (
     <DevFlip id="learning-group" label={group.title} data={{ group, depth, nodes }}>
       <article className="learning-group" aria-labelledby={`title-${group.id}`}>
-        <header className="group-heading">
-          <div>
-            <p className="group-state">
-              {complete ? 'Prática essencial concluída' : 'Em estudo'} · Modo {depthNames[depth]}
-            </p>
-            {group.ai && (
-              <p className="group-ai-label">
-                <AISymbol />{' '}
-                {group.ai === 'focused'
-                  ? 'Aprender desenvolvimento com IA'
-                  : 'Projeto com prática de IA'}
+        {minimal ? (
+          <h4 className="sr-only" id={`title-${group.id}`}>
+            {group.title}
+          </h4>
+        ) : (
+          <header className="group-heading">
+            <div>
+              <p className="group-state">
+                {complete ? 'Prática essencial concluída' : 'Em estudo'} · Modo {depthNames[depth]}
               </p>
-            )}
-            <h3 id={`title-${group.id}`} tabIndex={-1}>
-              {group.title}
-            </h3>
-          </div>
-          <div
-            className="depth-controls"
-            role="group"
-            aria-label={`Detalhamento de ${group.title}`}
-          >
-            {modes.map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                aria-pressed={depth === mode}
-                aria-controls={`steps-${group.id}`}
-                onClick={() => onDepth(group.id, mode)}
-              >
-                {depthLabels[mode]}
-              </button>
-            ))}
-          </div>
-        </header>
+              {group.ai && (
+                <p className="group-ai-label">
+                  <AISymbol />{' '}
+                  {group.ai === 'focused'
+                    ? 'Aprender desenvolvimento com IA'
+                    : 'Projeto com prática de IA'}
+                </p>
+              )}
+              <h3 id={`title-${group.id}`} tabIndex={-1}>
+                {group.title}
+              </h3>
+            </div>
+            <div
+              className="depth-controls"
+              role="group"
+              aria-label={`Detalhamento de ${group.title}`}
+            >
+              {modes.map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-pressed={depth === mode}
+                  aria-controls={`steps-${group.id}`}
+                  onClick={() => onDepth?.(group.id, mode)}
+                >
+                  {depthLabels[mode]}
+                </button>
+              ))}
+            </div>
+          </header>
+        )}
         <p className="group-description">
-          {depth === 'simple'
+          {!minimal && depth === 'simple'
             ? group.variants.simple.summary
             : group.description || group.variants[depth].summary}
         </p>
@@ -105,7 +123,9 @@ export const GroupContent = memo(function GroupContent({
               <h4 id={`lessons-${group.id}`}>
                 {topicLessons.length === 1 ? 'Sua aula' : `Suas ${topicLessons.length} aulas`}
               </h4>
-              <p>Explicação, exemplos animados, exercícios e revisão, tudo aqui dentro.</p>
+              {!minimal && (
+                <p>Explicação, exemplos animados, exercícios e revisão, tudo aqui dentro.</p>
+              )}
             </div>
             <ol>
               {topicLessons.map((lesson) => {
@@ -144,10 +164,12 @@ export const GroupContent = memo(function GroupContent({
                 );
               })}
             </ol>
-            <p className="group-lessons-note">
-              Concluir as aulas registra “{catalog.nodes[group.requiredIds[0]]?.title}” como
-              estudado.
-            </p>
+            {!minimal && (
+              <p className="group-lessons-note">
+                Concluir as aulas registra “{catalog.nodes[group.requiredIds[0]]?.title}” como
+                estudado.
+              </p>
+            )}
           </section>
         )}
         {topicGuides.length > 0 && (
@@ -164,7 +186,7 @@ export const GroupContent = memo(function GroupContent({
             </ul>
           </aside>
         )}
-        {hasLessons && (
+        {hasLessons && !minimal && (
           <div className="learning-steps-head">
             <h4>Depois da aula, confira o que você já consegue</h4>
             <p>
@@ -179,7 +201,7 @@ export const GroupContent = memo(function GroupContent({
         >
           {nodes.map((node) => {
             const prerequisite = !ownIds.includes(node.id);
-            const resources = node.resourceIds.map((id) => catalog.resources[id]);
+            const resources = minimal ? [] : node.resourceIds.map((id) => catalog.resources[id]);
             const references = resources.length > 0 && (
               <DevFlip id="resources" label={node.title} data={resources}>
                 <ResourceList
@@ -232,7 +254,7 @@ export const GroupContent = memo(function GroupContent({
                   <p className="community-credit">{creditLabel(node.contribution)}</p>
                 )}
                 {node.description && <p className="node-description">{node.description}</p>}
-                {node.requires.length > 0 && !prerequisite && (
+                {node.requires.length > 0 && !prerequisite && !minimal && (
                   <p className="node-prerequisites">
                     Antes de praticar:{' '}
                     {node.requires
@@ -246,12 +268,12 @@ export const GroupContent = memo(function GroupContent({
                     .
                   </p>
                 )}
-                {hasLessons && node.id === group.requiredIds[0] && (
+                {!minimal && hasLessons && node.id === group.requiredIds[0] && (
                   <p className="node-lesson-cover">
                     <BookIcon /> As aulas acima cobrem este passo.
                   </p>
                 )}
-                {hasLessons ? (
+                {hasLessons && !minimal ? (
                   (references || prompt) && (
                     <details className="node-extras">
                       <summary>
@@ -295,11 +317,23 @@ export const GroupContent = memo(function GroupContent({
             );
           })}
         </ol>
-        <ContributeDialog catalog={catalog} group={group} />
-        <p className="learning-footnote">
-          Marque a prática depois de cumprir seus critérios. Uma referência lida continua separada
-          da habilidade demonstrada.
-        </p>
+        {referencesForGroup.length > 0 && (
+          <details className="node-extras minimal-references">
+            <summary>Referências do assunto</summary>
+            <ResourceList
+              resources={referencesForGroup}
+              studied={prefs.studiedResourceIds}
+              onStudy={onResource}
+            />
+          </details>
+        )}
+        {!minimal && <ContributeDialog catalog={catalog} group={group} />}
+        {!minimal && (
+          <p className="learning-footnote">
+            Marque a prática depois de cumprir seus critérios. Uma referência lida continua separada
+            da habilidade demonstrada.
+          </p>
+        )}
       </article>
     </DevFlip>
   );

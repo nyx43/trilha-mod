@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Quase todo servidor que mantém um site, um app de delivery ou um sistema de banco no ar roda Linux, e quase sempre sem tela nem mouse: só um terminal. Quando algo quebra às três da manhã, quem resolve é a pessoa que sabe entrar nessa máquina, ler um log e encontrar o processo culpado. Nesta aula você vai treinar exatamente isso, num terminal simulado, sem medo de estragar nada.',
   sections: [
     {
@@ -294,6 +295,16 @@ export const content: LessonContent = {
           type: 'analogy',
           title: 'O pipe é uma esteira de fábrica',
           text: 'O caractere `|`, chamado **pipe** (cano), liga dois comandos: a saída do primeiro vira a entrada do segundo, como uma esteira que leva a peça de uma máquina para a próxima. Já `>` despeja a saída num arquivo, **apagando** o que havia, e `>>` acrescenta no final, como anotar mais uma linha no caderno.',
+        },
+        {
+          type: 'text',
+          text: 'Use arquivos de laboratório ou logs que você tem autorização para ler. `tail -n 20` mostra as últimas vinte linhas e `tail -f` acompanha novas linhas até Ctrl+C. O pipe `|` envia a saída de um comando para a entrada do seguinte. Em `grep -i erro`, `-i` ignora diferenças de maiúsculas e minúsculas.',
+        },
+        {
+          type: 'reveal',
+          question: 'O que fica fora ao filtrar as últimas vinte linhas?',
+          answer:
+            'Uma ocorrência mais antiga. Se a pergunta for sobre um intervalo maior, amplie a amostra ou pesquise o arquivo antes de limitar a saída.',
         },
         {
           type: 'terminal',

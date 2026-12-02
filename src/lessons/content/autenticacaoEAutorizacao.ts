@@ -8,6 +8,7 @@ const comToken = (resto: string) => [
 ];
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Muitos vazamentos de dados que viram notícia não exigiram nenhum ataque genial: bastava trocar o número no fim da URL para ver o cadastro de outra pessoa. O login funcionava; o que faltava era perguntar "essa pessoa pode ver isso?". Nesta aula você aprende a responder as duas perguntas que todo backend faz em cada requisição, quem é você e o que você pode fazer, e a evitar os erros que mais vazam dados.',
   sections: [
     {
@@ -337,6 +338,17 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'A falha mais comum em APIs, primeira da lista de riscos de API da OWASP, é checar só o login e esquecer a posse. A rota `GET /despesas/12` confere que existe alguém logado e devolve a despesa, sem perguntar de quem ela é. Trocar o 12 por 13 na URL basta para ler dados alheios.',
+        },
+        {
+          type: 'text',
+          text: 'Teste com duas identidades fictícias de mesmo papel e objetos com proprietários diferentes. Primeiro identifique quem está solicitando. Depois confira se essa identidade pode tocar naquele objeto. Um identificador no endereço escolhe o objeto; a autorização vem da regra do servidor.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Que par de casos distingue uma checagem de papel de uma checagem de propriedade?',
+          answer:
+            'Com a mesma sessão autorizada, consulte um objeto da própria pessoa e um de outra pessoa com o mesmo papel. Os resultados devem refletir a regra de acesso a cada objeto.',
         },
         {
           type: 'python',

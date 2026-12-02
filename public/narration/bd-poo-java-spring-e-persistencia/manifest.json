@@ -9,14 +9,14 @@
     "santa",
     "dora"
   ],
-  "generatedAt": "2026-11-24T16:14:23.916654+00:00",
+  "generatedAt": "2026-11-29T18:57:29.440359+00:00",
   "totalDurationMs": {
-    "santa": 761205,
-    "dora": 741480
+    "santa": 838300,
+    "dora": 816850
   },
   "totalBytes": {
-    "santa": 6114816,
-    "dora": 5957376
+    "santa": 6733632,
+    "dora": 6562560
   },
   "clips": [
     {
@@ -11438,633 +11438,2847 @@
       "sectionId": "pratica-progressiva",
       "kind": "prose",
       "label": "Parágrafo",
-      "textHash": "3a410314be227f5a05d23189802b2b21d7069e0a47d429c2e3401e58a2dd530e",
-      "clipKey": "5914d0e133cd9145f4d56f6a",
+      "textHash": "5e9e35f9d365275571fa6b129f29ac2ad34712ae68a42beff2ae2e115dcd0a94",
+      "clipKey": "a36026860cbd93572830748e",
       "audio": {
         "santa": {
           "src": "santa/pratica-progressiva__0.mp3",
-          "durationMs": 19000,
-          "bytes": 152640,
+          "durationMs": 28755,
+          "bytes": 230784,
           "sampleRate": 24000,
           "words": [
             {
               "field": "text",
               "from": 0,
-              "to": 6,
+              "to": 4,
               "startMs": 310,
-              "endMs": 735
+              "endMs": 485
+            },
+            {
+              "field": "text",
+              "from": 5,
+              "to": 6,
+              "startMs": 510,
+              "endMs": 535
             },
             {
               "field": "text",
               "from": 7,
-              "to": 10,
-              "startMs": 785,
-              "endMs": 860
+              "to": 16,
+              "startMs": 560,
+              "endMs": 1060
             },
             {
               "field": "text",
-              "from": 11,
-              "to": 14,
-              "startMs": 885,
-              "endMs": 1035
-            },
-            {
-              "field": "text",
-              "from": 15,
-              "to": 28,
+              "from": 17,
+              "to": 24,
               "startMs": 1085,
-              "endMs": 1835
+              "endMs": 1585
             },
             {
               "field": "text",
-              "from": 29,
-              "to": 39,
-              "startMs": 1885,
-              "endMs": 2810
+              "from": 25,
+              "to": 31,
+              "startMs": 1610,
+              "endMs": 2335
             },
             {
               "field": "text",
-              "from": 40,
-              "to": 41,
+              "from": 32,
+              "to": 33,
+              "startMs": 2385,
+              "endMs": 2410
+            },
+            {
+              "field": "text",
+              "from": 34,
+              "to": 40,
+              "startMs": 2460,
+              "endMs": 2835
+            },
+            {
+              "field": "text",
+              "from": 41,
+              "to": 51,
               "startMs": 2885,
-              "endMs": 2935
+              "endMs": 3560
             },
             {
               "field": "text",
-              "from": 42,
-              "to": 47,
-              "startMs": 2985,
-              "endMs": 3285
+              "from": 53,
+              "to": 56,
+              "startMs": 3635,
+              "endMs": 3860
             },
             {
               "field": "text",
-              "from": 48,
-              "to": 57,
-              "startMs": 3335,
-              "endMs": 4160
-            },
-            {
-              "field": "text",
-              "from": 58,
+              "from": 57,
               "to": 60,
-              "startMs": 4210,
-              "endMs": 4310
+              "startMs": 3910,
+              "endMs": 4560
             },
             {
               "field": "text",
               "from": 61,
-              "to": 67,
-              "startMs": 4335,
-              "endMs": 5185
+              "to": 63,
+              "startMs": 4585,
+              "endMs": 4660
             },
             {
               "field": "text",
-              "from": 68,
-              "to": 73,
-              "startMs": 5235,
+              "from": 64,
+              "to": 71,
+              "startMs": 4710,
+              "endMs": 5535
+            },
+            {
+              "field": "text",
+              "from": 74,
+              "to": 76,
+              "startMs": 5635,
+              "endMs": 5710
+            },
+            {
+              "field": "text",
+              "from": 77,
+              "to": 89,
+              "startMs": 5735,
+              "endMs": 6360
+            },
+            {
+              "field": "text",
+              "from": 90,
+              "to": 96,
+              "startMs": 6385,
+              "endMs": 6760
+            },
+            {
+              "field": "text",
+              "from": 97,
+              "to": 107,
+              "startMs": 6810,
+              "endMs": 7435
+            },
+            {
+              "field": "text",
+              "from": 108,
+              "to": 118,
+              "startMs": 7460,
+              "endMs": 8160
+            },
+            {
+              "field": "text",
+              "from": 119,
+              "to": 121,
+              "startMs": 8210,
+              "endMs": 8310
+            },
+            {
+              "field": "text",
+              "from": 122,
+              "to": 128,
+              "startMs": 8360,
+              "endMs": 8685
+            },
+            {
+              "field": "text",
+              "from": 129,
+              "to": 140,
+              "startMs": 8710,
+              "endMs": 9360
+            },
+            {
+              "field": "text",
+              "from": 141,
+              "to": 143,
+              "startMs": 9410,
+              "endMs": 9510
+            },
+            {
+              "field": "text",
+              "from": 144,
+              "to": 148,
+              "startMs": 9560,
+              "endMs": 9785
+            },
+            {
+              "field": "text",
+              "from": 149,
+              "to": 151,
+              "startMs": 9810,
+              "endMs": 10010
+            },
+            {
+              "field": "text",
+              "from": 152,
+              "to": 163,
+              "startMs": 10085,
+              "endMs": 10935
+            },
+            {
+              "field": "text",
+              "from": 165,
+              "to": 174,
+              "startMs": 11110,
+              "endMs": 11635
+            },
+            {
+              "field": "text",
+              "from": 175,
+              "to": 182,
+              "startMs": 11660,
+              "endMs": 12160
+            },
+            {
+              "field": "text",
+              "from": 184,
+              "to": 189,
+              "startMs": 12210,
+              "endMs": 13060
+            },
+            {
+              "field": "text",
+              "from": 190,
+              "to": 201,
+              "startMs": 13135,
+              "endMs": 15035
+            },
+            {
+              "field": "text",
+              "from": 206,
+              "to": 212,
+              "startMs": 15540,
+              "endMs": 16590
+            },
+            {
+              "field": "text",
+              "from": 213,
+              "to": 224,
+              "startMs": 16640,
+              "endMs": 17240
+            },
+            {
+              "field": "text",
+              "from": 225,
+              "to": 226,
+              "startMs": 17265,
+              "endMs": 17290
+            },
+            {
+              "field": "text",
+              "from": 227,
+              "to": 241,
+              "startMs": 17340,
+              "endMs": 18140
+            },
+            {
+              "field": "text",
+              "from": 243,
+              "to": 245,
+              "startMs": 18165,
+              "endMs": 18265
+            },
+            {
+              "field": "text",
+              "from": 246,
+              "to": 251,
+              "startMs": 18315,
+              "endMs": 18615
+            },
+            {
+              "field": "text",
+              "from": 252,
+              "to": 253,
+              "startMs": 18640,
+              "endMs": 18715
+            },
+            {
+              "field": "text",
+              "from": 254,
+              "to": 255,
+              "startMs": 18740,
+              "endMs": 18765
+            },
+            {
+              "field": "text",
+              "from": 256,
+              "to": 270,
+              "startMs": 18790,
+              "endMs": 19590
+            },
+            {
+              "field": "text",
+              "from": 271,
+              "to": 273,
+              "startMs": 19615,
+              "endMs": 19740
+            },
+            {
+              "field": "text",
+              "from": 274,
+              "to": 279,
+              "startMs": 19815,
+              "endMs": 20090
+            },
+            {
+              "field": "text",
+              "from": 280,
+              "to": 281,
+              "startMs": 20140,
+              "endMs": 20515
+            },
+            {
+              "field": "text",
+              "from": 282,
+              "to": 285,
+              "startMs": 20590,
+              "endMs": 21315
+            },
+            {
+              "field": "text",
+              "from": 286,
+              "to": 289,
+              "startMs": 21365,
+              "endMs": 21590
+            },
+            {
+              "field": "text",
+              "from": 290,
+              "to": 295,
+              "startMs": 21640,
+              "endMs": 21965
+            },
+            {
+              "field": "text",
+              "from": 296,
+              "to": 301,
+              "startMs": 22015,
+              "endMs": 22315
+            },
+            {
+              "field": "text",
+              "from": 302,
+              "to": 311,
+              "startMs": 22365,
+              "endMs": 23040
+            },
+            {
+              "field": "text",
+              "from": 312,
+              "to": 314,
+              "startMs": 23090,
+              "endMs": 23140
+            },
+            {
+              "field": "text",
+              "from": 315,
+              "to": 320,
+              "startMs": 23190,
+              "endMs": 23465
+            },
+            {
+              "field": "text",
+              "from": 321,
+              "to": 322,
+              "startMs": 23515,
+              "endMs": 23990
+            },
+            {
+              "field": "text",
+              "from": 324,
+              "to": 328,
+              "startMs": 24545,
+              "endMs": 24845
+            },
+            {
+              "field": "text",
+              "from": 329,
+              "to": 337,
+              "startMs": 24895,
+              "endMs": 25370
+            },
+            {
+              "field": "text",
+              "from": 338,
+              "to": 340,
+              "startMs": 25420,
+              "endMs": 25495
+            },
+            {
+              "field": "text",
+              "from": 341,
+              "to": 350,
+              "startMs": 25520,
+              "endMs": 26145
+            },
+            {
+              "field": "text",
+              "from": 351,
+              "to": 355,
+              "startMs": 26220,
+              "endMs": 26720
+            },
+            {
+              "field": "text",
+              "from": 356,
+              "to": 359,
+              "startMs": 26795,
+              "endMs": 26870
+            },
+            {
+              "field": "text",
+              "from": 360,
+              "to": 372,
+              "startMs": 26920,
+              "endMs": 27620
+            },
+            {
+              "field": "text",
+              "from": 373,
+              "to": 374,
+              "startMs": 27670,
+              "endMs": 27720
+            },
+            {
+              "field": "text",
+              "from": 375,
+              "to": 379,
+              "startMs": 27795,
+              "endMs": 28045
+            },
+            {
+              "field": "text",
+              "from": 380,
+              "to": 385,
+              "startMs": 28095,
+              "endMs": 28570
+            }
+          ],
+          "normalizedScript": "Como o navegador executa SQLite e Python localmente sem j v m no cliente os laboratórios abaixo reproduzem exatamente as mesmas invariantes da aula em Java Spring transação atômica b e g i n t r a n s a c t i o n\nc o m m i t equivalente a Transactional no Nível um e encapsulamento de saldo mais d t o sem expor dados sensíveis no Nível dois\nVeja primeiro as anotações Java que correspondem a cada regra"
+        },
+        "dora": {
+          "src": "dora/pratica-progressiva__0.mp3",
+          "durationMs": 28330,
+          "bytes": 227328,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 4,
+              "startMs": 310,
+              "endMs": 485
+            },
+            {
+              "field": "text",
+              "from": 5,
+              "to": 6,
+              "startMs": 510,
+              "endMs": 535
+            },
+            {
+              "field": "text",
+              "from": 7,
+              "to": 16,
+              "startMs": 560,
+              "endMs": 1060
+            },
+            {
+              "field": "text",
+              "from": 17,
+              "to": 24,
+              "startMs": 1085,
+              "endMs": 1560
+            },
+            {
+              "field": "text",
+              "from": 25,
+              "to": 31,
+              "startMs": 1585,
+              "endMs": 2310
+            },
+            {
+              "field": "text",
+              "from": 32,
+              "to": 33,
+              "startMs": 2360,
+              "endMs": 2385
+            },
+            {
+              "field": "text",
+              "from": 34,
+              "to": 40,
+              "startMs": 2435,
+              "endMs": 2785
+            },
+            {
+              "field": "text",
+              "from": 41,
+              "to": 51,
+              "startMs": 2835,
+              "endMs": 3535
+            },
+            {
+              "field": "text",
+              "from": 53,
+              "to": 56,
+              "startMs": 3635,
+              "endMs": 3785
+            },
+            {
+              "field": "text",
+              "from": 57,
+              "to": 60,
+              "startMs": 3835,
+              "endMs": 4460
+            },
+            {
+              "field": "text",
+              "from": 61,
+              "to": 63,
+              "startMs": 4485,
+              "endMs": 4535
+            },
+            {
+              "field": "text",
+              "from": 64,
+              "to": 71,
+              "startMs": 4585,
               "endMs": 5435
             },
             {
               "field": "text",
               "from": 74,
-              "to": 75,
-              "startMs": 5460,
-              "endMs": 5485
+              "to": 76,
+              "startMs": 5560,
+              "endMs": 5635
             },
             {
               "field": "text",
-              "from": 76,
-              "to": 82,
-              "startMs": 5535,
-              "endMs": 5910
+              "from": 77,
+              "to": 89,
+              "startMs": 5660,
+              "endMs": 6285
             },
             {
               "field": "text",
-              "from": 83,
-              "to": 97,
-              "startMs": 5960,
-              "endMs": 6835
+              "from": 90,
+              "to": 96,
+              "startMs": 6310,
+              "endMs": 6710
             },
             {
               "field": "text",
-              "from": 99,
-              "to": 104,
-              "startMs": 6885,
-              "endMs": 7260
+              "from": 97,
+              "to": 107,
+              "startMs": 6760,
+              "endMs": 7335
             },
             {
               "field": "text",
-              "from": 105,
-              "to": 106,
-              "startMs": 7310,
-              "endMs": 7510
+              "from": 108,
+              "to": 118,
+              "startMs": 7360,
+              "endMs": 8035
             },
             {
               "field": "text",
-              "from": 109,
-              "to": 115,
-              "startMs": 8040,
-              "endMs": 8465
+              "from": 119,
+              "to": 121,
+              "startMs": 8085,
+              "endMs": 8185
             },
             {
               "field": "text",
-              "from": 116,
-              "to": 119,
-              "startMs": 8490,
-              "endMs": 8640
+              "from": 122,
+              "to": 128,
+              "startMs": 8235,
+              "endMs": 8560
             },
             {
               "field": "text",
-              "from": 120,
-              "to": 123,
-              "startMs": 8665,
-              "endMs": 8815
+              "from": 129,
+              "to": 140,
+              "startMs": 8585,
+              "endMs": 9235
             },
             {
               "field": "text",
-              "from": 124,
-              "to": 133,
-              "startMs": 8865,
-              "endMs": 9390
+              "from": 141,
+              "to": 143,
+              "startMs": 9260,
+              "endMs": 9360
             },
             {
               "field": "text",
-              "from": 134,
-              "to": 139,
-              "startMs": 9415,
-              "endMs": 9815
+              "from": 144,
+              "to": 148,
+              "startMs": 9385,
+              "endMs": 9610
             },
             {
               "field": "text",
-              "from": 140,
-              "to": 142,
-              "startMs": 9840,
-              "endMs": 9990
+              "from": 149,
+              "to": 151,
+              "startMs": 9635,
+              "endMs": 9835
             },
             {
               "field": "text",
-              "from": 143,
-              "to": 149,
-              "startMs": 10065,
-              "endMs": 10465
-            },
-            {
-              "field": "text",
-              "from": 150,
-              "to": 154,
-              "startMs": 10515,
-              "endMs": 10640
-            },
-            {
-              "field": "text",
-              "from": 155,
+              "from": 152,
               "to": 163,
-              "startMs": 10665,
-              "endMs": 11140
+              "startMs": 9885,
+              "endMs": 10810
             },
             {
               "field": "text",
-              "from": 164,
-              "to": 178,
-              "startMs": 11165,
-              "endMs": 12415
+              "from": 165,
+              "to": 174,
+              "startMs": 11085,
+              "endMs": 11610
             },
             {
               "field": "text",
-              "from": 180,
-              "to": 187,
-              "startMs": 12540,
-              "endMs": 13015
+              "from": 175,
+              "to": 182,
+              "startMs": 11635,
+              "endMs": 12085
             },
             {
               "field": "text",
-              "from": 188,
-              "to": 190,
-              "startMs": 13040,
-              "endMs": 13115
+              "from": 184,
+              "to": 189,
+              "startMs": 12135,
+              "endMs": 13060
             },
             {
               "field": "text",
-              "from": 191,
-              "to": 203,
-              "startMs": 13165,
-              "endMs": 14040
-            },
-            {
-              "field": "text",
-              "from": 204,
-              "to": 205,
-              "startMs": 14090,
-              "endMs": 14115
+              "from": 190,
+              "to": 201,
+              "startMs": 13135,
+              "endMs": 14985
             },
             {
               "field": "text",
               "from": 206,
-              "to": 210,
-              "startMs": 14165,
-              "endMs": 14490
+              "to": 212,
+              "startMs": 15490,
+              "endMs": 16665
             },
             {
               "field": "text",
-              "from": 212,
-              "to": 217,
-              "startMs": 14540,
-              "endMs": 14815
-            },
-            {
-              "field": "text",
-              "from": 218,
-              "to": 219,
-              "startMs": 14865,
-              "endMs": 15390
-            },
-            {
-              "field": "text",
-              "from": 221,
-              "to": 222,
-              "startMs": 15465,
-              "endMs": 15515
-            },
-            {
-              "field": "text",
-              "from": 223,
-              "to": 228,
-              "startMs": 15615,
-              "endMs": 15990
-            },
-            {
-              "field": "text",
-              "from": 229,
-              "to": 232,
-              "startMs": 16040,
-              "endMs": 16165
-            },
-            {
-              "field": "text",
-              "from": 233,
-              "to": 235,
-              "startMs": 16190,
-              "endMs": 16265
-            },
-            {
-              "field": "text",
-              "from": 236,
-              "to": 247,
-              "startMs": 16290,
-              "endMs": 17140
-            },
-            {
-              "field": "text",
-              "from": 248,
-              "to": 250,
-              "startMs": 17190,
-              "endMs": 17290
-            },
-            {
-              "field": "text",
-              "from": 251,
-              "to": 254,
-              "startMs": 17315,
-              "endMs": 17565
-            },
-            {
-              "field": "text",
-              "from": 255,
-              "to": 261,
-              "startMs": 17615,
-              "endMs": 17965
-            },
-            {
-              "field": "text",
-              "from": 263,
-              "to": 268,
-              "startMs": 18015,
-              "endMs": 18290
-            },
-            {
-              "field": "text",
-              "from": 269,
-              "to": 270,
-              "startMs": 18340,
-              "endMs": 18815
-            }
-          ],
-          "normalizedScript": "Comece com uma transferência confirmada e outra cancelada em SQLite sobre a tabela conta corrente Nível um\nDepois use uma simulação local em Python para praticar encapsulamento injeção de dependências e DTOs Nível dois e feche com um diagnóstico de a pê i Spring Nível três"
-        },
-        "dora": {
-          "src": "dora/pratica-progressiva__0.mp3",
-          "durationMs": 18400,
-          "bytes": 147840,
-          "sampleRate": 24000,
-          "words": [
-            {
-              "field": "text",
-              "from": 0,
-              "to": 6,
-              "startMs": 310,
-              "endMs": 785
-            },
-            {
-              "field": "text",
-              "from": 7,
-              "to": 10,
-              "startMs": 835,
-              "endMs": 910
-            },
-            {
-              "field": "text",
-              "from": 11,
-              "to": 14,
-              "startMs": 935,
-              "endMs": 1085
-            },
-            {
-              "field": "text",
-              "from": 15,
-              "to": 28,
-              "startMs": 1135,
-              "endMs": 1860
-            },
-            {
-              "field": "text",
-              "from": 29,
-              "to": 39,
-              "startMs": 1910,
-              "endMs": 2810
-            },
-            {
-              "field": "text",
-              "from": 40,
-              "to": 41,
-              "startMs": 2910,
-              "endMs": 2960
-            },
-            {
-              "field": "text",
-              "from": 42,
-              "to": 47,
-              "startMs": 3010,
-              "endMs": 3260
-            },
-            {
-              "field": "text",
-              "from": 48,
-              "to": 57,
-              "startMs": 3310,
-              "endMs": 4235
-            },
-            {
-              "field": "text",
-              "from": 58,
-              "to": 60,
-              "startMs": 4310,
-              "endMs": 4410
-            },
-            {
-              "field": "text",
-              "from": 61,
-              "to": 67,
-              "startMs": 4435,
-              "endMs": 5210
-            },
-            {
-              "field": "text",
-              "from": 68,
-              "to": 73,
-              "startMs": 5260,
-              "endMs": 5460
-            },
-            {
-              "field": "text",
-              "from": 74,
-              "to": 75,
-              "startMs": 5485,
-              "endMs": 5510
-            },
-            {
-              "field": "text",
-              "from": 76,
-              "to": 82,
-              "startMs": 5535,
-              "endMs": 5910
-            },
-            {
-              "field": "text",
-              "from": 83,
-              "to": 97,
-              "startMs": 5960,
-              "endMs": 6735
-            },
-            {
-              "field": "text",
-              "from": 99,
-              "to": 104,
-              "startMs": 6785,
-              "endMs": 7085
-            },
-            {
-              "field": "text",
-              "from": 105,
-              "to": 106,
-              "startMs": 7135,
-              "endMs": 7360
-            },
-            {
-              "field": "text",
-              "from": 109,
-              "to": 115,
-              "startMs": 7915,
-              "endMs": 8290
-            },
-            {
-              "field": "text",
-              "from": 116,
-              "to": 119,
-              "startMs": 8315,
-              "endMs": 8465
-            },
-            {
-              "field": "text",
-              "from": 120,
-              "to": 123,
-              "startMs": 8490,
-              "endMs": 8640
-            },
-            {
-              "field": "text",
-              "from": 124,
-              "to": 133,
-              "startMs": 8690,
-              "endMs": 9215
-            },
-            {
-              "field": "text",
-              "from": 134,
-              "to": 139,
-              "startMs": 9240,
-              "endMs": 9640
-            },
-            {
-              "field": "text",
-              "from": 140,
-              "to": 142,
-              "startMs": 9665,
-              "endMs": 9790
-            },
-            {
-              "field": "text",
-              "from": 143,
-              "to": 149,
-              "startMs": 9840,
-              "endMs": 10240
-            },
-            {
-              "field": "text",
-              "from": 150,
-              "to": 154,
-              "startMs": 10290,
-              "endMs": 10415
-            },
-            {
-              "field": "text",
-              "from": 155,
-              "to": 163,
-              "startMs": 10440,
-              "endMs": 10890
-            },
-            {
-              "field": "text",
-              "from": 164,
-              "to": 178,
-              "startMs": 10915,
-              "endMs": 12140
-            },
-            {
-              "field": "text",
-              "from": 180,
-              "to": 187,
-              "startMs": 12265,
-              "endMs": 12740
-            },
-            {
-              "field": "text",
-              "from": 188,
-              "to": 190,
-              "startMs": 12765,
-              "endMs": 12840
-            },
-            {
-              "field": "text",
-              "from": 191,
-              "to": 203,
-              "startMs": 12890,
-              "endMs": 13690
-            },
-            {
-              "field": "text",
-              "from": 204,
-              "to": 205,
-              "startMs": 13740,
-              "endMs": 13765
-            },
-            {
-              "field": "text",
-              "from": 206,
-              "to": 210,
-              "startMs": 13815,
-              "endMs": 14090
-            },
-            {
-              "field": "text",
-              "from": 212,
-              "to": 217,
-              "startMs": 14140,
-              "endMs": 14415
-            },
-            {
-              "field": "text",
-              "from": 218,
-              "to": 219,
-              "startMs": 14465,
-              "endMs": 15015
-            },
-            {
-              "field": "text",
-              "from": 221,
-              "to": 222,
-              "startMs": 15090,
-              "endMs": 15140
-            },
-            {
-              "field": "text",
-              "from": 223,
-              "to": 228,
-              "startMs": 15215,
-              "endMs": 15590
-            },
-            {
-              "field": "text",
-              "from": 229,
-              "to": 232,
-              "startMs": 15640,
-              "endMs": 15740
-            },
-            {
-              "field": "text",
-              "from": 233,
-              "to": 235,
-              "startMs": 15765,
-              "endMs": 15840
-            },
-            {
-              "field": "text",
-              "from": 236,
-              "to": 247,
-              "startMs": 15865,
-              "endMs": 16640
-            },
-            {
-              "field": "text",
-              "from": 248,
-              "to": 250,
-              "startMs": 16690,
-              "endMs": 16765
-            },
-            {
-              "field": "text",
-              "from": 251,
-              "to": 254,
-              "startMs": 16790,
-              "endMs": 17040
-            },
-            {
-              "field": "text",
-              "from": 255,
-              "to": 261,
-              "startMs": 17065,
+              "from": 213,
+              "to": 224,
+              "startMs": 16715,
               "endMs": 17340
             },
             {
               "field": "text",
-              "from": 263,
-              "to": 268,
-              "startMs": 17390,
-              "endMs": 17665
+              "from": 225,
+              "to": 226,
+              "startMs": 17365,
+              "endMs": 17390
             },
             {
               "field": "text",
-              "from": 269,
+              "from": 227,
+              "to": 241,
+              "startMs": 17440,
+              "endMs": 18215
+            },
+            {
+              "field": "text",
+              "from": 243,
+              "to": 245,
+              "startMs": 18240,
+              "endMs": 18290
+            },
+            {
+              "field": "text",
+              "from": 246,
+              "to": 251,
+              "startMs": 18340,
+              "endMs": 18640
+            },
+            {
+              "field": "text",
+              "from": 252,
+              "to": 253,
+              "startMs": 18690,
+              "endMs": 18765
+            },
+            {
+              "field": "text",
+              "from": 254,
+              "to": 255,
+              "startMs": 18790,
+              "endMs": 18815
+            },
+            {
+              "field": "text",
+              "from": 256,
               "to": 270,
-              "startMs": 17715,
-              "endMs": 18190
+              "startMs": 18840,
+              "endMs": 19640
+            },
+            {
+              "field": "text",
+              "from": 271,
+              "to": 273,
+              "startMs": 19665,
+              "endMs": 19765
+            },
+            {
+              "field": "text",
+              "from": 274,
+              "to": 279,
+              "startMs": 19815,
+              "endMs": 20090
+            },
+            {
+              "field": "text",
+              "from": 280,
+              "to": 281,
+              "startMs": 20140,
+              "endMs": 20490
+            },
+            {
+              "field": "text",
+              "from": 282,
+              "to": 285,
+              "startMs": 20565,
+              "endMs": 21315
+            },
+            {
+              "field": "text",
+              "from": 286,
+              "to": 289,
+              "startMs": 21365,
+              "endMs": 21565
+            },
+            {
+              "field": "text",
+              "from": 290,
+              "to": 295,
+              "startMs": 21590,
+              "endMs": 21890
+            },
+            {
+              "field": "text",
+              "from": 296,
+              "to": 301,
+              "startMs": 21940,
+              "endMs": 22215
+            },
+            {
+              "field": "text",
+              "from": 302,
+              "to": 311,
+              "startMs": 22265,
+              "endMs": 22840
+            },
+            {
+              "field": "text",
+              "from": 312,
+              "to": 314,
+              "startMs": 22890,
+              "endMs": 22940
+            },
+            {
+              "field": "text",
+              "from": 315,
+              "to": 320,
+              "startMs": 22965,
+              "endMs": 23215
+            },
+            {
+              "field": "text",
+              "from": 321,
+              "to": 322,
+              "startMs": 23265,
+              "endMs": 23740
+            },
+            {
+              "field": "text",
+              "from": 324,
+              "to": 328,
+              "startMs": 24295,
+              "endMs": 24595
+            },
+            {
+              "field": "text",
+              "from": 329,
+              "to": 337,
+              "startMs": 24645,
+              "endMs": 25120
+            },
+            {
+              "field": "text",
+              "from": 338,
+              "to": 340,
+              "startMs": 25170,
+              "endMs": 25245
+            },
+            {
+              "field": "text",
+              "from": 341,
+              "to": 350,
+              "startMs": 25270,
+              "endMs": 25870
+            },
+            {
+              "field": "text",
+              "from": 351,
+              "to": 355,
+              "startMs": 25920,
+              "endMs": 26370
+            },
+            {
+              "field": "text",
+              "from": 356,
+              "to": 359,
+              "startMs": 26445,
+              "endMs": 26520
+            },
+            {
+              "field": "text",
+              "from": 360,
+              "to": 372,
+              "startMs": 26570,
+              "endMs": 27245
+            },
+            {
+              "field": "text",
+              "from": 373,
+              "to": 374,
+              "startMs": 27270,
+              "endMs": 27320
+            },
+            {
+              "field": "text",
+              "from": 375,
+              "to": 379,
+              "startMs": 27370,
+              "endMs": 27620
+            },
+            {
+              "field": "text",
+              "from": 380,
+              "to": 385,
+              "startMs": 27670,
+              "endMs": 28145
             }
           ],
-          "normalizedScript": "Comece com uma transferência confirmada e outra cancelada em SQLite sobre a tabela conta corrente Nível um\nDepois use uma simulação local em Python para praticar encapsulamento injeção de dependências e DTOs Nível dois e feche com um diagnóstico de a pê i Spring Nível três"
+          "normalizedScript": "Como o navegador executa SQLite e Python localmente sem j v m no cliente os laboratórios abaixo reproduzem exatamente as mesmas invariantes da aula em Java Spring transação atômica b e g i n t r a n s a c t i o n\nc o m m i t equivalente a Transactional no Nível um e encapsulamento de saldo mais d t o sem expor dados sensíveis no Nível dois\nVeja primeiro as anotações Java que correspondem a cada regra"
         }
       }
     },
     {
       "id": "pratica-progressiva:1",
+      "sectionId": "pratica-progressiva",
+      "kind": "anatomy",
+      "label": "Anatomia: Anatomia das garantias Java/Spring traduzidas para os laboratórios locais",
+      "textHash": "48e73abcb6bfb2e36c7df37416fcf0319147bab3d3bcba1755a09cd4b6244967",
+      "clipKey": "e5948a2683313e931f714291",
+      "audio": {
+        "santa": {
+          "src": "santa/pratica-progressiva__1.mp3",
+          "durationMs": 42000,
+          "bytes": 336576,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "caption",
+              "from": 0,
+              "to": 8,
+              "startMs": 285,
+              "endMs": 885
+            },
+            {
+              "field": "caption",
+              "from": 9,
+              "to": 12,
+              "startMs": 910,
+              "endMs": 1035
+            },
+            {
+              "field": "caption",
+              "from": 13,
+              "to": 22,
+              "startMs": 1060,
+              "endMs": 1910
+            },
+            {
+              "field": "caption",
+              "from": 23,
+              "to": 34,
+              "startMs": 2010,
+              "endMs": 2660
+            },
+            {
+              "field": "caption",
+              "from": 35,
+              "to": 45,
+              "startMs": 2710,
+              "endMs": 3385
+            },
+            {
+              "field": "caption",
+              "from": 46,
+              "to": 50,
+              "startMs": 3435,
+              "endMs": 3560
+            },
+            {
+              "field": "caption",
+              "from": 51,
+              "to": 53,
+              "startMs": 3585,
+              "endMs": 3635
+            },
+            {
+              "field": "caption",
+              "from": 54,
+              "to": 66,
+              "startMs": 3660,
+              "endMs": 4285
+            },
+            {
+              "field": "caption",
+              "from": 67,
+              "to": 73,
+              "startMs": 4335,
+              "endMs": 5035
+            },
+            {
+              "field": "part:0:label",
+              "from": 0,
+              "to": 5,
+              "startMs": 5685,
+              "endMs": 5960
+            },
+            {
+              "field": "part:0:label",
+              "from": 6,
+              "to": 10,
+              "startMs": 5985,
+              "endMs": 6660
+            },
+            {
+              "field": "part:0:label",
+              "from": 11,
+              "to": 12,
+              "startMs": 6710,
+              "endMs": 6960
+            },
+            {
+              "field": "part:0:label",
+              "from": 13,
+              "to": 19,
+              "startMs": 7010,
+              "endMs": 7435
+            },
+            {
+              "field": "part:0:label",
+              "from": 20,
+              "to": 23,
+              "startMs": 7510,
+              "endMs": 8210
+            },
+            {
+              "field": "part:0:label",
+              "from": 24,
+              "to": 25,
+              "startMs": 8260,
+              "endMs": 8510
+            },
+            {
+              "field": "part:0:label",
+              "from": 26,
+              "to": 36,
+              "startMs": 8585,
+              "endMs": 9385
+            },
+            {
+              "field": "part:0:note",
+              "from": 0,
+              "to": 10,
+              "startMs": 9920,
+              "endMs": 10395
+            },
+            {
+              "field": "part:0:note",
+              "from": 11,
+              "to": 17,
+              "startMs": 10445,
+              "endMs": 10945
+            },
+            {
+              "field": "part:0:note",
+              "from": 18,
+              "to": 19,
+              "startMs": 10995,
+              "endMs": 11020
+            },
+            {
+              "field": "part:0:note",
+              "from": 20,
+              "to": 27,
+              "startMs": 11070,
+              "endMs": 11420
+            },
+            {
+              "field": "part:0:note",
+              "from": 28,
+              "to": 30,
+              "startMs": 11445,
+              "endMs": 11520
+            },
+            {
+              "field": "part:0:note",
+              "from": 31,
+              "to": 34,
+              "startMs": 11570,
+              "endMs": 12195
+            },
+            {
+              "field": "part:0:note",
+              "from": 35,
+              "to": 38,
+              "startMs": 12270,
+              "endMs": 12520
+            },
+            {
+              "field": "part:0:note",
+              "from": 39,
+              "to": 49,
+              "startMs": 12595,
+              "endMs": 13470
+            },
+            {
+              "field": "part:0:note",
+              "from": 51,
+              "to": 52,
+              "startMs": 13645,
+              "endMs": 13670
+            },
+            {
+              "field": "part:0:note",
+              "from": 53,
+              "to": 61,
+              "startMs": 13720,
+              "endMs": 14170
+            },
+            {
+              "field": "part:0:note",
+              "from": 62,
+              "to": 65,
+              "startMs": 14195,
+              "endMs": 14395
+            },
+            {
+              "field": "part:0:note",
+              "from": 66,
+              "to": 76,
+              "startMs": 14445,
+              "endMs": 15095
+            },
+            {
+              "field": "part:0:note",
+              "from": 77,
+              "to": 82,
+              "startMs": 15120,
+              "endMs": 15570
+            },
+            {
+              "field": "part:0:note",
+              "from": 83,
+              "to": 85,
+              "startMs": 15620,
+              "endMs": 15745
+            },
+            {
+              "field": "part:0:note",
+              "from": 86,
+              "to": 89,
+              "startMs": 15795,
+              "endMs": 16020
+            },
+            {
+              "field": "part:0:note",
+              "from": 90,
+              "to": 92,
+              "startMs": 16045,
+              "endMs": 16170
+            },
+            {
+              "field": "part:0:note",
+              "from": 93,
+              "to": 99,
+              "startMs": 16220,
+              "endMs": 16545
+            },
+            {
+              "field": "part:0:note",
+              "from": 100,
+              "to": 103,
+              "startMs": 16595,
+              "endMs": 16770
+            },
+            {
+              "field": "part:0:note",
+              "from": 104,
+              "to": 108,
+              "startMs": 16820,
+              "endMs": 17045
+            },
+            {
+              "field": "part:0:note",
+              "from": 109,
+              "to": 111,
+              "startMs": 17095,
+              "endMs": 17195
+            },
+            {
+              "field": "part:0:note",
+              "from": 112,
+              "to": 126,
+              "startMs": 17220,
+              "endMs": 18220
+            },
+            {
+              "field": "part:1:label",
+              "from": 0,
+              "to": 11,
+              "startMs": 18870,
+              "endMs": 19595
+            },
+            {
+              "field": "part:1:label",
+              "from": 13,
+              "to": 27,
+              "startMs": 19645,
+              "endMs": 20445
+            },
+            {
+              "field": "part:1:label",
+              "from": 30,
+              "to": 35,
+              "startMs": 20495,
+              "endMs": 21245
+            },
+            {
+              "field": "part:1:label",
+              "from": 36,
+              "to": 47,
+              "startMs": 21320,
+              "endMs": 23220
+            },
+            {
+              "field": "part:1:note",
+              "from": 0,
+              "to": 7,
+              "startMs": 23805,
+              "endMs": 24230
+            },
+            {
+              "field": "part:1:note",
+              "from": 8,
+              "to": 11,
+              "startMs": 24280,
+              "endMs": 24355
+            },
+            {
+              "field": "part:1:note",
+              "from": 12,
+              "to": 18,
+              "startMs": 24430,
+              "endMs": 24830
+            },
+            {
+              "field": "part:1:note",
+              "from": 19,
+              "to": 20,
+              "startMs": 24880,
+              "endMs": 24930
+            },
+            {
+              "field": "part:1:note",
+              "from": 21,
+              "to": 28,
+              "startMs": 24980,
+              "endMs": 25505
+            },
+            {
+              "field": "part:1:note",
+              "from": 29,
+              "to": 35,
+              "startMs": 25580,
+              "endMs": 25980
+            },
+            {
+              "field": "part:1:note",
+              "from": 36,
+              "to": 42,
+              "startMs": 26055,
+              "endMs": 26505
+            },
+            {
+              "field": "part:1:note",
+              "from": 43,
+              "to": 45,
+              "startMs": 26555,
+              "endMs": 26630
+            },
+            {
+              "field": "part:1:note",
+              "from": 46,
+              "to": 55,
+              "startMs": 26680,
+              "endMs": 27305
+            },
+            {
+              "field": "part:1:note",
+              "from": 56,
+              "to": 62,
+              "startMs": 27380,
+              "endMs": 28080
+            },
+            {
+              "field": "part:1:note",
+              "from": 64,
+              "to": 72,
+              "startMs": 28180,
+              "endMs": 28655
+            },
+            {
+              "field": "part:1:note",
+              "from": 73,
+              "to": 74,
+              "startMs": 28680,
+              "endMs": 28755
+            },
+            {
+              "field": "part:1:note",
+              "from": 75,
+              "to": 84,
+              "startMs": 28805,
+              "endMs": 29430
+            },
+            {
+              "field": "part:1:note",
+              "from": 85,
+              "to": 88,
+              "startMs": 29480,
+              "endMs": 30130
+            },
+            {
+              "field": "part:1:note",
+              "from": 89,
+              "to": 91,
+              "startMs": 30155,
+              "endMs": 30205
+            },
+            {
+              "field": "part:1:note",
+              "from": 92,
+              "to": 103,
+              "startMs": 30255,
+              "endMs": 30830
+            },
+            {
+              "field": "part:1:note",
+              "from": 104,
+              "to": 110,
+              "startMs": 30855,
+              "endMs": 31455
+            },
+            {
+              "field": "part:2:label",
+              "from": 0,
+              "to": 10,
+              "startMs": 32105,
+              "endMs": 32730
+            },
+            {
+              "field": "part:2:label",
+              "from": 11,
+              "to": 22,
+              "startMs": 32755,
+              "endMs": 33555
+            },
+            {
+              "field": "part:2:label",
+              "from": 23,
+              "to": 25,
+              "startMs": 33605,
+              "endMs": 33680
+            },
+            {
+              "field": "part:2:label",
+              "from": 26,
+              "to": 34,
+              "startMs": 33705,
+              "endMs": 34580
+            },
+            {
+              "field": "part:2:note",
+              "from": 0,
+              "to": 4,
+              "startMs": 35140,
+              "endMs": 35365
+            },
+            {
+              "field": "part:2:note",
+              "from": 5,
+              "to": 11,
+              "startMs": 35415,
+              "endMs": 35765
+            },
+            {
+              "field": "part:2:note",
+              "from": 12,
+              "to": 17,
+              "startMs": 35840,
+              "endMs": 36140
+            },
+            {
+              "field": "part:2:note",
+              "from": 18,
+              "to": 19,
+              "startMs": 36190,
+              "endMs": 36465
+            },
+            {
+              "field": "part:2:note",
+              "from": 20,
+              "to": 34,
+              "startMs": 36515,
+              "endMs": 37465
+            },
+            {
+              "field": "part:2:note",
+              "from": 38,
+              "to": 43,
+              "startMs": 37515,
+              "endMs": 38015
+            },
+            {
+              "field": "part:2:note",
+              "from": 44,
+              "to": 45,
+              "startMs": 38090,
+              "endMs": 38115
+            },
+            {
+              "field": "part:2:note",
+              "from": 46,
+              "to": 47,
+              "startMs": 38165,
+              "endMs": 38190
+            },
+            {
+              "field": "part:2:note",
+              "from": 48,
+              "to": 54,
+              "startMs": 38240,
+              "endMs": 38615
+            },
+            {
+              "field": "part:2:note",
+              "from": 55,
+              "to": 57,
+              "startMs": 38640,
+              "endMs": 38740
+            },
+            {
+              "field": "part:2:note",
+              "from": 58,
+              "to": 65,
+              "startMs": 38790,
+              "endMs": 39090
+            },
+            {
+              "field": "part:2:note",
+              "from": 66,
+              "to": 74,
+              "startMs": 39115,
+              "endMs": 40090
+            },
+            {
+              "field": "part:2:note",
+              "from": 76,
+              "to": 81,
+              "startMs": 40190,
+              "endMs": 40390
+            },
+            {
+              "field": "part:2:note",
+              "from": 82,
+              "to": 84,
+              "startMs": 40415,
+              "endMs": 40490
+            },
+            {
+              "field": "part:2:note",
+              "from": 85,
+              "to": 91,
+              "startMs": 40540,
+              "endMs": 40865
+            },
+            {
+              "field": "part:2:note",
+              "from": 92,
+              "to": 97,
+              "startMs": 40940,
+              "endMs": 41190
+            },
+            {
+              "field": "part:2:note",
+              "from": 98,
+              "to": 105,
+              "startMs": 41215,
+              "endMs": 41815
+            }
+          ],
+          "normalizedScript": "Anatomia das garantias Java Spring traduzidas para os laboratórios locais\nBorda agá tê tê pê mais Record d t o mais Big Decimal\nController recebe e devolve um d t o sem senha hash e dinheiro usa Big Decimal exato em vez de double com erro de arredondamento\nAtomicidade Transactional b e g i n t r a n s a c t i o n\nGarante que débito e crédito falhem juntos ou confirmem juntos equivale à transação s q l do laboratório abaixo\nInvariante encapsulada na entidade\nQuem valida saldo mais limite Especial valor é o método da própria entidade nunca um setter solto externo"
+        },
+        "dora": {
+          "src": "dora/pratica-progressiva__1.mp3",
+          "durationMs": 40525,
+          "bytes": 324864,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "caption",
+              "from": 0,
+              "to": 8,
+              "startMs": 285,
+              "endMs": 860
+            },
+            {
+              "field": "caption",
+              "from": 9,
+              "to": 12,
+              "startMs": 885,
+              "endMs": 1010
+            },
+            {
+              "field": "caption",
+              "from": 13,
+              "to": 22,
+              "startMs": 1035,
+              "endMs": 1835
+            },
+            {
+              "field": "caption",
+              "from": 23,
+              "to": 34,
+              "startMs": 1935,
+              "endMs": 2585
+            },
+            {
+              "field": "caption",
+              "from": 35,
+              "to": 45,
+              "startMs": 2635,
+              "endMs": 3260
+            },
+            {
+              "field": "caption",
+              "from": 46,
+              "to": 50,
+              "startMs": 3310,
+              "endMs": 3435
+            },
+            {
+              "field": "caption",
+              "from": 51,
+              "to": 53,
+              "startMs": 3460,
+              "endMs": 3510
+            },
+            {
+              "field": "caption",
+              "from": 54,
+              "to": 66,
+              "startMs": 3535,
+              "endMs": 4135
+            },
+            {
+              "field": "caption",
+              "from": 67,
+              "to": 73,
+              "startMs": 4185,
+              "endMs": 4860
+            },
+            {
+              "field": "part:0:label",
+              "from": 0,
+              "to": 5,
+              "startMs": 5485,
+              "endMs": 5760
+            },
+            {
+              "field": "part:0:label",
+              "from": 6,
+              "to": 10,
+              "startMs": 5785,
+              "endMs": 6460
+            },
+            {
+              "field": "part:0:label",
+              "from": 11,
+              "to": 12,
+              "startMs": 6510,
+              "endMs": 6760
+            },
+            {
+              "field": "part:0:label",
+              "from": 13,
+              "to": 19,
+              "startMs": 6810,
+              "endMs": 7235
+            },
+            {
+              "field": "part:0:label",
+              "from": 20,
+              "to": 23,
+              "startMs": 7285,
+              "endMs": 7860
+            },
+            {
+              "field": "part:0:label",
+              "from": 24,
+              "to": 25,
+              "startMs": 7910,
+              "endMs": 8135
+            },
+            {
+              "field": "part:0:label",
+              "from": 26,
+              "to": 36,
+              "startMs": 8185,
+              "endMs": 8960
+            },
+            {
+              "field": "part:0:note",
+              "from": 0,
+              "to": 10,
+              "startMs": 9545,
+              "endMs": 10020
+            },
+            {
+              "field": "part:0:note",
+              "from": 11,
+              "to": 17,
+              "startMs": 10070,
+              "endMs": 10570
+            },
+            {
+              "field": "part:0:note",
+              "from": 18,
+              "to": 19,
+              "startMs": 10620,
+              "endMs": 10645
+            },
+            {
+              "field": "part:0:note",
+              "from": 20,
+              "to": 27,
+              "startMs": 10695,
+              "endMs": 11045
+            },
+            {
+              "field": "part:0:note",
+              "from": 28,
+              "to": 30,
+              "startMs": 11070,
+              "endMs": 11145
+            },
+            {
+              "field": "part:0:note",
+              "from": 31,
+              "to": 34,
+              "startMs": 11170,
+              "endMs": 11795
+            },
+            {
+              "field": "part:0:note",
+              "from": 35,
+              "to": 38,
+              "startMs": 11845,
+              "endMs": 12095
+            },
+            {
+              "field": "part:0:note",
+              "from": 39,
+              "to": 49,
+              "startMs": 12145,
+              "endMs": 13045
+            },
+            {
+              "field": "part:0:note",
+              "from": 51,
+              "to": 52,
+              "startMs": 13245,
+              "endMs": 13295
+            },
+            {
+              "field": "part:0:note",
+              "from": 53,
+              "to": 61,
+              "startMs": 13345,
+              "endMs": 13745
+            },
+            {
+              "field": "part:0:note",
+              "from": 62,
+              "to": 65,
+              "startMs": 13770,
+              "endMs": 13945
+            },
+            {
+              "field": "part:0:note",
+              "from": 66,
+              "to": 76,
+              "startMs": 13995,
+              "endMs": 14620
+            },
+            {
+              "field": "part:0:note",
+              "from": 77,
+              "to": 82,
+              "startMs": 14670,
+              "endMs": 15120
+            },
+            {
+              "field": "part:0:note",
+              "from": 83,
+              "to": 85,
+              "startMs": 15170,
+              "endMs": 15295
+            },
+            {
+              "field": "part:0:note",
+              "from": 86,
+              "to": 89,
+              "startMs": 15345,
+              "endMs": 15520
+            },
+            {
+              "field": "part:0:note",
+              "from": 90,
+              "to": 92,
+              "startMs": 15545,
+              "endMs": 15670
+            },
+            {
+              "field": "part:0:note",
+              "from": 93,
+              "to": 99,
+              "startMs": 15720,
+              "endMs": 16045
+            },
+            {
+              "field": "part:0:note",
+              "from": 100,
+              "to": 103,
+              "startMs": 16095,
+              "endMs": 16245
+            },
+            {
+              "field": "part:0:note",
+              "from": 104,
+              "to": 108,
+              "startMs": 16295,
+              "endMs": 16520
+            },
+            {
+              "field": "part:0:note",
+              "from": 109,
+              "to": 111,
+              "startMs": 16545,
+              "endMs": 16620
+            },
+            {
+              "field": "part:0:note",
+              "from": 112,
+              "to": 126,
+              "startMs": 16645,
+              "endMs": 17495
+            },
+            {
+              "field": "part:1:label",
+              "from": 0,
+              "to": 11,
+              "startMs": 18145,
+              "endMs": 18870
+            },
+            {
+              "field": "part:1:label",
+              "from": 13,
+              "to": 27,
+              "startMs": 18920,
+              "endMs": 19670
+            },
+            {
+              "field": "part:1:label",
+              "from": 30,
+              "to": 35,
+              "startMs": 19720,
+              "endMs": 20520
+            },
+            {
+              "field": "part:1:label",
+              "from": 36,
+              "to": 47,
+              "startMs": 20570,
+              "endMs": 22420
+            },
+            {
+              "field": "part:1:note",
+              "from": 0,
+              "to": 7,
+              "startMs": 23005,
+              "endMs": 23405
+            },
+            {
+              "field": "part:1:note",
+              "from": 8,
+              "to": 11,
+              "startMs": 23455,
+              "endMs": 23505
+            },
+            {
+              "field": "part:1:note",
+              "from": 12,
+              "to": 18,
+              "startMs": 23580,
+              "endMs": 23955
+            },
+            {
+              "field": "part:1:note",
+              "from": 19,
+              "to": 20,
+              "startMs": 24005,
+              "endMs": 24030
+            },
+            {
+              "field": "part:1:note",
+              "from": 21,
+              "to": 28,
+              "startMs": 24080,
+              "endMs": 24580
+            },
+            {
+              "field": "part:1:note",
+              "from": 29,
+              "to": 35,
+              "startMs": 24655,
+              "endMs": 25005
+            },
+            {
+              "field": "part:1:note",
+              "from": 36,
+              "to": 42,
+              "startMs": 25080,
+              "endMs": 25505
+            },
+            {
+              "field": "part:1:note",
+              "from": 43,
+              "to": 45,
+              "startMs": 25555,
+              "endMs": 25630
+            },
+            {
+              "field": "part:1:note",
+              "from": 46,
+              "to": 55,
+              "startMs": 25655,
+              "endMs": 26180
+            },
+            {
+              "field": "part:1:note",
+              "from": 56,
+              "to": 62,
+              "startMs": 26230,
+              "endMs": 26955
+            },
+            {
+              "field": "part:1:note",
+              "from": 64,
+              "to": 72,
+              "startMs": 27080,
+              "endMs": 27555
+            },
+            {
+              "field": "part:1:note",
+              "from": 73,
+              "to": 74,
+              "startMs": 27580,
+              "endMs": 27655
+            },
+            {
+              "field": "part:1:note",
+              "from": 75,
+              "to": 84,
+              "startMs": 27680,
+              "endMs": 28305
+            },
+            {
+              "field": "part:1:note",
+              "from": 85,
+              "to": 88,
+              "startMs": 28355,
+              "endMs": 28980
+            },
+            {
+              "field": "part:1:note",
+              "from": 89,
+              "to": 91,
+              "startMs": 29005,
+              "endMs": 29055
+            },
+            {
+              "field": "part:1:note",
+              "from": 92,
+              "to": 103,
+              "startMs": 29080,
+              "endMs": 29605
+            },
+            {
+              "field": "part:1:note",
+              "from": 104,
+              "to": 110,
+              "startMs": 29630,
+              "endMs": 30230
+            },
+            {
+              "field": "part:2:label",
+              "from": 0,
+              "to": 10,
+              "startMs": 30880,
+              "endMs": 31530
+            },
+            {
+              "field": "part:2:label",
+              "from": 11,
+              "to": 22,
+              "startMs": 31555,
+              "endMs": 32330
+            },
+            {
+              "field": "part:2:label",
+              "from": 23,
+              "to": 25,
+              "startMs": 32355,
+              "endMs": 32430
+            },
+            {
+              "field": "part:2:label",
+              "from": 26,
+              "to": 34,
+              "startMs": 32455,
+              "endMs": 33255
+            },
+            {
+              "field": "part:2:note",
+              "from": 0,
+              "to": 4,
+              "startMs": 33815,
+              "endMs": 34040
+            },
+            {
+              "field": "part:2:note",
+              "from": 5,
+              "to": 11,
+              "startMs": 34090,
+              "endMs": 34440
+            },
+            {
+              "field": "part:2:note",
+              "from": 12,
+              "to": 17,
+              "startMs": 34515,
+              "endMs": 34815
+            },
+            {
+              "field": "part:2:note",
+              "from": 18,
+              "to": 19,
+              "startMs": 34865,
+              "endMs": 35115
+            },
+            {
+              "field": "part:2:note",
+              "from": 20,
+              "to": 34,
+              "startMs": 35165,
+              "endMs": 35965
+            },
+            {
+              "field": "part:2:note",
+              "from": 38,
+              "to": 43,
+              "startMs": 36015,
+              "endMs": 36515
+            },
+            {
+              "field": "part:2:note",
+              "from": 44,
+              "to": 45,
+              "startMs": 36615,
+              "endMs": 36640
+            },
+            {
+              "field": "part:2:note",
+              "from": 46,
+              "to": 47,
+              "startMs": 36665,
+              "endMs": 36690
+            },
+            {
+              "field": "part:2:note",
+              "from": 48,
+              "to": 54,
+              "startMs": 36740,
+              "endMs": 37115
+            },
+            {
+              "field": "part:2:note",
+              "from": 55,
+              "to": 57,
+              "startMs": 37140,
+              "endMs": 37240
+            },
+            {
+              "field": "part:2:note",
+              "from": 58,
+              "to": 65,
+              "startMs": 37290,
+              "endMs": 37590
+            },
+            {
+              "field": "part:2:note",
+              "from": 66,
+              "to": 74,
+              "startMs": 37615,
+              "endMs": 38615
+            },
+            {
+              "field": "part:2:note",
+              "from": 76,
+              "to": 81,
+              "startMs": 38740,
+              "endMs": 38940
+            },
+            {
+              "field": "part:2:note",
+              "from": 82,
+              "to": 84,
+              "startMs": 38965,
+              "endMs": 39040
+            },
+            {
+              "field": "part:2:note",
+              "from": 85,
+              "to": 91,
+              "startMs": 39090,
+              "endMs": 39415
+            },
+            {
+              "field": "part:2:note",
+              "from": 92,
+              "to": 97,
+              "startMs": 39465,
+              "endMs": 39715
+            },
+            {
+              "field": "part:2:note",
+              "from": 98,
+              "to": 105,
+              "startMs": 39740,
+              "endMs": 40340
+            }
+          ],
+          "normalizedScript": "Anatomia das garantias Java Spring traduzidas para os laboratórios locais\nBorda agá tê tê pê mais Record d t o mais Big Decimal\nController recebe e devolve um d t o sem senha hash e dinheiro usa Big Decimal exato em vez de double com erro de arredondamento\nAtomicidade Transactional b e g i n t r a n s a c t i o n\nGarante que débito e crédito falhem juntos ou confirmem juntos equivale à transação s q l do laboratório abaixo\nInvariante encapsulada na entidade\nQuem valida saldo mais limite Especial valor é o método da própria entidade nunca um setter solto externo"
+        }
+      },
+      "interactiveKind": "anatomy"
+    },
+    {
+      "id": "pratica-progressiva:2",
+      "sectionId": "pratica-progressiva",
+      "kind": "reveal",
+      "label": "Pergunta para refletir (resposta oculta)",
+      "textHash": "ba2e8fc6f14feef57ed14cfa5b9e326474f42a77efad1f4d3676c9177a96a533",
+      "clipKey": "055b940d97df8b1d1114a9ff",
+      "audio": {
+        "santa": {
+          "src": "santa/pratica-progressiva__2.mp3",
+          "durationMs": 14795,
+          "bytes": 119040,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "question",
+              "from": 0,
+              "to": 8,
+              "startMs": 285,
+              "endMs": 760
+            },
+            {
+              "field": "question",
+              "from": 9,
+              "to": 14,
+              "startMs": 810,
+              "endMs": 1110
+            },
+            {
+              "field": "question",
+              "from": 15,
+              "to": 17,
+              "startMs": 1135,
+              "endMs": 1185
+            },
+            {
+              "field": "question",
+              "from": 18,
+              "to": 24,
+              "startMs": 1210,
+              "endMs": 1985
+            },
+            {
+              "field": "question",
+              "from": 25,
+              "to": 26,
+              "startMs": 2035,
+              "endMs": 2085
+            },
+            {
+              "field": "question",
+              "from": 27,
+              "to": 33,
+              "startMs": 2160,
+              "endMs": 2910
+            },
+            {
+              "field": "question",
+              "from": 35,
+              "to": 37,
+              "startMs": 3010,
+              "endMs": 3060
+            },
+            {
+              "field": "question",
+              "from": 38,
+              "to": 41,
+              "startMs": 3085,
+              "endMs": 3235
+            },
+            {
+              "field": "question",
+              "from": 42,
+              "to": 55,
+              "startMs": 3260,
+              "endMs": 3985
+            },
+            {
+              "field": "question",
+              "from": 56,
+              "to": 62,
+              "startMs": 4035,
+              "endMs": 4460
+            },
+            {
+              "field": "question",
+              "from": 63,
+              "to": 70,
+              "startMs": 4485,
+              "endMs": 4910
+            },
+            {
+              "field": "question",
+              "from": 71,
+              "to": 76,
+              "startMs": 4960,
+              "endMs": 6610
+            },
+            {
+              "field": "question",
+              "from": 77,
+              "to": 79,
+              "startMs": 6635,
+              "endMs": 6710
+            },
+            {
+              "field": "question",
+              "from": 80,
+              "to": 83,
+              "startMs": 6735,
+              "endMs": 6885
+            },
+            {
+              "field": "question",
+              "from": 84,
+              "to": 89,
+              "startMs": 6935,
+              "endMs": 7260
+            },
+            {
+              "field": "question",
+              "from": 90,
+              "to": 93,
+              "startMs": 7310,
+              "endMs": 7460
+            },
+            {
+              "field": "question",
+              "from": 94,
+              "to": 99,
+              "startMs": 7535,
+              "endMs": 7810
+            },
+            {
+              "field": "question",
+              "from": 100,
+              "to": 105,
+              "startMs": 7860,
+              "endMs": 8760
+            },
+            {
+              "field": "question",
+              "from": 106,
+              "to": 107,
+              "startMs": 8810,
+              "endMs": 8835
+            },
+            {
+              "field": "question",
+              "from": 108,
+              "to": 114,
+              "startMs": 8885,
+              "endMs": 9235
+            },
+            {
+              "field": "question",
+              "from": 115,
+              "to": 123,
+              "startMs": 9260,
+              "endMs": 9835
+            },
+            {
+              "field": "question",
+              "from": 124,
+              "to": 129,
+              "startMs": 9885,
+              "endMs": 10735
+            },
+            {
+              "field": "question",
+              "from": 131,
+              "to": 132,
+              "startMs": 10860,
+              "endMs": 10910
+            },
+            {
+              "field": "question",
+              "from": 133,
+              "to": 136,
+              "startMs": 10960,
+              "endMs": 11035
+            },
+            {
+              "field": "question",
+              "from": 137,
+              "to": 144,
+              "startMs": 11085,
+              "endMs": 11535
+            },
+            {
+              "field": "question",
+              "from": 145,
+              "to": 146,
+              "startMs": 11560,
+              "endMs": 11585
+            },
+            {
+              "field": "question",
+              "from": 147,
+              "to": 152,
+              "startMs": 11635,
+              "endMs": 11910
+            },
+            {
+              "field": "question",
+              "from": 153,
+              "to": 158,
+              "startMs": 11960,
+              "endMs": 12410
+            },
+            {
+              "field": "question",
+              "from": 159,
+              "to": 161,
+              "startMs": 12460,
+              "endMs": 12535
+            },
+            {
+              "field": "question",
+              "from": 162,
+              "to": 168,
+              "startMs": 12585,
+              "endMs": 12885
+            },
+            {
+              "field": "question",
+              "from": 169,
+              "to": 177,
+              "startMs": 12910,
+              "endMs": 13435
+            },
+            {
+              "field": "question",
+              "from": 178,
+              "to": 180,
+              "startMs": 13460,
+              "endMs": 13535
+            },
+            {
+              "field": "question",
+              "from": 181,
+              "to": 183,
+              "startMs": 13560,
+              "endMs": 13735
+            },
+            {
+              "field": "question",
+              "from": 184,
+              "to": 186,
+              "startMs": 13760,
+              "endMs": 13810
+            },
+            {
+              "field": "question",
+              "from": 187,
+              "to": 196,
+              "startMs": 13835,
+              "endMs": 14610
+            }
+          ],
+          "normalizedScript": "Previsão antes do SQLite e Python se uma transferência tentar debitar 350 0 de uma conta com saldo 200 0 e limite especial 100 0 o que protege a regra mesmo se alguém esquecer um if na interface"
+        },
+        "dora": {
+          "src": "dora/pratica-progressiva__2.mp3",
+          "durationMs": 14595,
+          "bytes": 117504,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "question",
+              "from": 0,
+              "to": 8,
+              "startMs": 310,
+              "endMs": 785
+            },
+            {
+              "field": "question",
+              "from": 9,
+              "to": 14,
+              "startMs": 835,
+              "endMs": 1135
+            },
+            {
+              "field": "question",
+              "from": 15,
+              "to": 17,
+              "startMs": 1160,
+              "endMs": 1210
+            },
+            {
+              "field": "question",
+              "from": 18,
+              "to": 24,
+              "startMs": 1235,
+              "endMs": 1985
+            },
+            {
+              "field": "question",
+              "from": 25,
+              "to": 26,
+              "startMs": 2010,
+              "endMs": 2035
+            },
+            {
+              "field": "question",
+              "from": 27,
+              "to": 33,
+              "startMs": 2085,
+              "endMs": 2885
+            },
+            {
+              "field": "question",
+              "from": 35,
+              "to": 37,
+              "startMs": 3035,
+              "endMs": 3085
+            },
+            {
+              "field": "question",
+              "from": 38,
+              "to": 41,
+              "startMs": 3110,
+              "endMs": 3260
+            },
+            {
+              "field": "question",
+              "from": 42,
+              "to": 55,
+              "startMs": 3285,
+              "endMs": 4010
+            },
+            {
+              "field": "question",
+              "from": 56,
+              "to": 62,
+              "startMs": 4060,
+              "endMs": 4485
+            },
+            {
+              "field": "question",
+              "from": 63,
+              "to": 70,
+              "startMs": 4510,
+              "endMs": 4910
+            },
+            {
+              "field": "question",
+              "from": 71,
+              "to": 76,
+              "startMs": 4960,
+              "endMs": 6585
+            },
+            {
+              "field": "question",
+              "from": 77,
+              "to": 79,
+              "startMs": 6610,
+              "endMs": 6685
+            },
+            {
+              "field": "question",
+              "from": 80,
+              "to": 83,
+              "startMs": 6710,
+              "endMs": 6860
+            },
+            {
+              "field": "question",
+              "from": 84,
+              "to": 89,
+              "startMs": 6910,
+              "endMs": 7185
+            },
+            {
+              "field": "question",
+              "from": 90,
+              "to": 93,
+              "startMs": 7235,
+              "endMs": 7385
+            },
+            {
+              "field": "question",
+              "from": 94,
+              "to": 99,
+              "startMs": 7435,
+              "endMs": 7710
+            },
+            {
+              "field": "question",
+              "from": 100,
+              "to": 105,
+              "startMs": 7760,
+              "endMs": 8735
+            },
+            {
+              "field": "question",
+              "from": 106,
+              "to": 107,
+              "startMs": 8810,
+              "endMs": 8835
+            },
+            {
+              "field": "question",
+              "from": 108,
+              "to": 114,
+              "startMs": 8885,
+              "endMs": 9235
+            },
+            {
+              "field": "question",
+              "from": 115,
+              "to": 123,
+              "startMs": 9260,
+              "endMs": 9810
+            },
+            {
+              "field": "question",
+              "from": 124,
+              "to": 129,
+              "startMs": 9860,
+              "endMs": 10685
+            },
+            {
+              "field": "question",
+              "from": 131,
+              "to": 132,
+              "startMs": 10810,
+              "endMs": 10860
+            },
+            {
+              "field": "question",
+              "from": 133,
+              "to": 136,
+              "startMs": 10910,
+              "endMs": 10985
+            },
+            {
+              "field": "question",
+              "from": 137,
+              "to": 144,
+              "startMs": 11035,
+              "endMs": 11460
+            },
+            {
+              "field": "question",
+              "from": 145,
+              "to": 146,
+              "startMs": 11485,
+              "endMs": 11510
+            },
+            {
+              "field": "question",
+              "from": 147,
+              "to": 152,
+              "startMs": 11560,
+              "endMs": 11835
+            },
+            {
+              "field": "question",
+              "from": 153,
+              "to": 158,
+              "startMs": 11885,
+              "endMs": 12285
+            },
+            {
+              "field": "question",
+              "from": 159,
+              "to": 161,
+              "startMs": 12335,
+              "endMs": 12410
+            },
+            {
+              "field": "question",
+              "from": 162,
+              "to": 168,
+              "startMs": 12460,
+              "endMs": 12760
+            },
+            {
+              "field": "question",
+              "from": 169,
+              "to": 177,
+              "startMs": 12785,
+              "endMs": 13260
+            },
+            {
+              "field": "question",
+              "from": 178,
+              "to": 180,
+              "startMs": 13285,
+              "endMs": 13360
+            },
+            {
+              "field": "question",
+              "from": 181,
+              "to": 183,
+              "startMs": 13385,
+              "endMs": 13535
+            },
+            {
+              "field": "question",
+              "from": 184,
+              "to": 186,
+              "startMs": 13560,
+              "endMs": 13610
+            },
+            {
+              "field": "question",
+              "from": 187,
+              "to": 196,
+              "startMs": 13635,
+              "endMs": 14410
+            }
+          ],
+          "normalizedScript": "Previsão antes do SQLite e Python se uma transferência tentar debitar 350 0 de uma conta com saldo 200 0 e limite especial 100 0 o que protege a regra mesmo se alguém esquecer um if na interface"
+        }
+      },
+      "pauseAfter": true
+    },
+    {
+      "id": "pratica-progressiva:2:answer",
+      "sectionId": "pratica-progressiva",
+      "kind": "revealed-answer",
+      "label": "Resposta revelada",
+      "textHash": "77eb8a37eb5fdbeb4b5c341a4181eb882891b883d87d265530a70801f1db106c",
+      "clipKey": "d445f503a905e4aac7683217",
+      "audio": {
+        "santa": {
+          "src": "santa/pratica-progressiva__2__answer.mp3",
+          "durationMs": 10470,
+          "bytes": 84480,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "answer",
+              "from": 0,
+              "to": 2,
+              "startMs": 310,
+              "endMs": 410
+            },
+            {
+              "field": "answer",
+              "from": 3,
+              "to": 9,
+              "startMs": 460,
+              "endMs": 785
+            },
+            {
+              "field": "answer",
+              "from": 10,
+              "to": 12,
+              "startMs": 810,
+              "endMs": 910
+            },
+            {
+              "field": "answer",
+              "from": 13,
+              "to": 20,
+              "startMs": 960,
+              "endMs": 1485
+            },
+            {
+              "field": "answer",
+              "from": 22,
+              "to": 23,
+              "startMs": 1585,
+              "endMs": 1635
+            },
+            {
+              "field": "answer",
+              "from": 24,
+              "to": 30,
+              "startMs": 1685,
+              "endMs": 2035
+            },
+            {
+              "field": "answer",
+              "from": 31,
+              "to": 38,
+              "startMs": 2085,
+              "endMs": 2485
+            },
+            {
+              "field": "answer",
+              "from": 39,
+              "to": 47,
+              "startMs": 2535,
+              "endMs": 3360
+            },
+            {
+              "field": "answer",
+              "from": 49,
+              "to": 51,
+              "startMs": 3460,
+              "endMs": 3560
+            },
+            {
+              "field": "answer",
+              "from": 52,
+              "to": 57,
+              "startMs": 3610,
+              "endMs": 3835
+            },
+            {
+              "field": "answer",
+              "from": 58,
+              "to": 64,
+              "startMs": 3860,
+              "endMs": 4785
+            },
+            {
+              "field": "answer",
+              "from": 66,
+              "to": 67,
+              "startMs": 4885,
+              "endMs": 4910
+            },
+            {
+              "field": "answer",
+              "from": 68,
+              "to": 77,
+              "startMs": 4935,
+              "endMs": 5435
+            },
+            {
+              "field": "answer",
+              "from": 78,
+              "to": 83,
+              "startMs": 5485,
+              "endMs": 6285
+            },
+            {
+              "field": "answer",
+              "from": 85,
+              "to": 90,
+              "startMs": 6360,
+              "endMs": 6635
+            },
+            {
+              "field": "answer",
+              "from": 94,
+              "to": 110,
+              "startMs": 6685,
+              "endMs": 7785
+            },
+            {
+              "field": "answer",
+              "from": 112,
+              "to": 118,
+              "startMs": 7835,
+              "endMs": 8310
+            },
+            {
+              "field": "answer",
+              "from": 119,
+              "to": 120,
+              "startMs": 8335,
+              "endMs": 8360
+            },
+            {
+              "field": "answer",
+              "from": 121,
+              "to": 129,
+              "startMs": 8385,
+              "endMs": 8960
+            },
+            {
+              "field": "answer",
+              "from": 130,
+              "to": 131,
+              "startMs": 9010,
+              "endMs": 9035
+            },
+            {
+              "field": "answer",
+              "from": 132,
+              "to": 138,
+              "startMs": 9085,
+              "endMs": 9585
+            },
+            {
+              "field": "answer",
+              "from": 139,
+              "to": 140,
+              "startMs": 9610,
+              "endMs": 9635
+            },
+            {
+              "field": "answer",
+              "from": 141,
+              "to": 149,
+              "startMs": 9660,
+              "endMs": 10310
+            }
+          ],
+          "normalizedScript": "Na camada de domínio o método debitar bloqueia no banco SQLite a restrição c h e c k saldo -limite especial impede a gravação e desfaz a operação"
+        },
+        "dora": {
+          "src": "dora/pratica-progressiva__2__answer.mp3",
+          "durationMs": 10345,
+          "bytes": 83520,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "answer",
+              "from": 0,
+              "to": 2,
+              "startMs": 310,
+              "endMs": 410
+            },
+            {
+              "field": "answer",
+              "from": 3,
+              "to": 9,
+              "startMs": 460,
+              "endMs": 810
+            },
+            {
+              "field": "answer",
+              "from": 10,
+              "to": 12,
+              "startMs": 835,
+              "endMs": 910
+            },
+            {
+              "field": "answer",
+              "from": 13,
+              "to": 20,
+              "startMs": 960,
+              "endMs": 1460
+            },
+            {
+              "field": "answer",
+              "from": 22,
+              "to": 23,
+              "startMs": 1560,
+              "endMs": 1610
+            },
+            {
+              "field": "answer",
+              "from": 24,
+              "to": 30,
+              "startMs": 1660,
+              "endMs": 1985
+            },
+            {
+              "field": "answer",
+              "from": 31,
+              "to": 38,
+              "startMs": 2035,
+              "endMs": 2435
+            },
+            {
+              "field": "answer",
+              "from": 39,
+              "to": 47,
+              "startMs": 2485,
+              "endMs": 3435
+            },
+            {
+              "field": "answer",
+              "from": 49,
+              "to": 51,
+              "startMs": 3560,
+              "endMs": 3660
+            },
+            {
+              "field": "answer",
+              "from": 52,
+              "to": 57,
+              "startMs": 3710,
+              "endMs": 3935
+            },
+            {
+              "field": "answer",
+              "from": 58,
+              "to": 64,
+              "startMs": 3960,
+              "endMs": 4860
+            },
+            {
+              "field": "answer",
+              "from": 66,
+              "to": 67,
+              "startMs": 4960,
+              "endMs": 4985
+            },
+            {
+              "field": "answer",
+              "from": 68,
+              "to": 77,
+              "startMs": 5010,
+              "endMs": 5510
+            },
+            {
+              "field": "answer",
+              "from": 78,
+              "to": 83,
+              "startMs": 5560,
+              "endMs": 6335
+            },
+            {
+              "field": "answer",
+              "from": 85,
+              "to": 90,
+              "startMs": 6385,
+              "endMs": 6660
+            },
+            {
+              "field": "answer",
+              "from": 94,
+              "to": 110,
+              "startMs": 6710,
+              "endMs": 7760
+            },
+            {
+              "field": "answer",
+              "from": 112,
+              "to": 118,
+              "startMs": 7810,
+              "endMs": 8235
+            },
+            {
+              "field": "answer",
+              "from": 119,
+              "to": 120,
+              "startMs": 8260,
+              "endMs": 8285
+            },
+            {
+              "field": "answer",
+              "from": 121,
+              "to": 129,
+              "startMs": 8310,
+              "endMs": 8885
+            },
+            {
+              "field": "answer",
+              "from": 130,
+              "to": 131,
+              "startMs": 8935,
+              "endMs": 8960
+            },
+            {
+              "field": "answer",
+              "from": 132,
+              "to": 138,
+              "startMs": 8985,
+              "endMs": 9435
+            },
+            {
+              "field": "answer",
+              "from": 139,
+              "to": 140,
+              "startMs": 9460,
+              "endMs": 9485
+            },
+            {
+              "field": "answer",
+              "from": 141,
+              "to": 149,
+              "startMs": 9510,
+              "endMs": 10185
+            }
+          ],
+          "normalizedScript": "Na camada de domínio o método debitar bloqueia no banco SQLite a restrição c h e c k saldo -limite especial impede a gravação e desfaz a operação"
+        }
+      }
+    },
+    {
+      "id": "pratica-progressiva:3",
       "sectionId": "pratica-progressiva",
       "kind": "playground",
       "label": "Laboratório: Nível 1 — Persistência real: transferência atômica entre contas no SQLite",
@@ -12072,9 +14286,9 @@
       "clipKey": "14b30f50aacdbd0cd3dd6705",
       "audio": {
         "santa": {
-          "src": "santa/pratica-progressiva__1.mp3",
-          "durationMs": 32240,
-          "bytes": 258624,
+          "src": "santa/pratica-progressiva__3.mp3",
+          "durationMs": 32265,
+          "bytes": 258816,
           "sampleRate": 24000,
           "words": [
             {
@@ -12355,132 +14569,132 @@
               "from": 199,
               "to": 210,
               "startMs": 20375,
-              "endMs": 22300
+              "endMs": 22325
             },
             {
               "field": "task",
               "from": 215,
               "to": 221,
-              "startMs": 22805,
-              "endMs": 23905
+              "startMs": 22830,
+              "endMs": 23930
             },
             {
               "field": "task",
               "from": 223,
               "to": 224,
-              "startMs": 24080,
-              "endMs": 24105
+              "startMs": 24105,
+              "endMs": 24130
             },
             {
               "field": "task",
               "from": 225,
               "to": 233,
-              "startMs": 24155,
-              "endMs": 24630
+              "startMs": 24180,
+              "endMs": 24655
             },
             {
               "field": "task",
               "from": 234,
               "to": 237,
-              "startMs": 24680,
-              "endMs": 24805
+              "startMs": 24705,
+              "endMs": 24830
             },
             {
               "field": "task",
               "from": 238,
               "to": 244,
-              "startMs": 24855,
-              "endMs": 25805
+              "startMs": 24880,
+              "endMs": 25830
             },
             {
               "field": "task",
               "from": 245,
               "to": 251,
-              "startMs": 25830,
-              "endMs": 26405
+              "startMs": 25855,
+              "endMs": 26430
             },
             {
               "field": "task",
               "from": 253,
               "to": 258,
-              "startMs": 26530,
-              "endMs": 26830
+              "startMs": 26555,
+              "endMs": 26855
             },
             {
               "field": "task",
               "from": 259,
               "to": 263,
-              "startMs": 26880,
-              "endMs": 27380
+              "startMs": 26905,
+              "endMs": 27405
             },
             {
               "field": "task",
               "from": 264,
               "to": 278,
-              "startMs": 27430,
-              "endMs": 28280
+              "startMs": 27455,
+              "endMs": 28305
             },
             {
               "field": "task",
               "from": 279,
               "to": 284,
-              "startMs": 28305,
-              "endMs": 29130
+              "startMs": 28330,
+              "endMs": 29155
             },
             {
               "field": "task",
               "from": 285,
               "to": 287,
-              "startMs": 29180,
-              "endMs": 29780
+              "startMs": 29205,
+              "endMs": 29805
             },
             {
               "field": "task",
               "from": 288,
               "to": 294,
-              "startMs": 29805,
-              "endMs": 30380
+              "startMs": 29830,
+              "endMs": 30405
             },
             {
               "field": "task",
               "from": 296,
               "to": 300,
-              "startMs": 30480,
-              "endMs": 30605
+              "startMs": 30505,
+              "endMs": 30630
             },
             {
               "field": "task",
               "from": 301,
               "to": 309,
-              "startMs": 30630,
-              "endMs": 31080
+              "startMs": 30655,
+              "endMs": 31105
             },
             {
               "field": "task",
               "from": 310,
               "to": 311,
-              "startMs": 31105,
-              "endMs": 31130
+              "startMs": 31130,
+              "endMs": 31155
             },
             {
               "field": "task",
               "from": 312,
               "to": 318,
-              "startMs": 31155,
-              "endMs": 31530
+              "startMs": 31180,
+              "endMs": 31555
             },
             {
               "field": "task",
               "from": 319,
               "to": 324,
-              "startMs": 31580,
-              "endMs": 32055
+              "startMs": 31605,
+              "endMs": 32080
             }
           ],
           "normalizedScript": "Nível um Persistência real transferência atômica entre contas no SQLite\nO banco abaixo tem conta corrente com uma regra c h e c k saldo -limite especial invariante no banco\nExecute uma transferência de 250 0 da conta C 01 para C 02 usando u p d a t e dentro de b e g i n t r a n s a c t i o n\nc o m m i t e finalize com s e l e c t numero saldo f r o m conta corrente o r d e r b y numero para conferir o estado final"
         },
         "dora": {
-          "src": "dora/pratica-progressiva__1.mp3",
+          "src": "dora/pratica-progressiva__3.mp3",
           "durationMs": 31715,
           "bytes": 254400,
           "sampleRate": 24000,
@@ -12891,7 +15105,7 @@
       "pauseAfter": true
     },
     {
-      "id": "pratica-progressiva:2",
+      "id": "pratica-progressiva:4",
       "sectionId": "pratica-progressiva",
       "kind": "playground",
       "label": "Laboratório: Nível 1 — Desfaça o débito quando a conta de destino não existe",
@@ -12899,9 +15113,9 @@
       "clipKey": "0a2540bf57fe539d431b4db5",
       "audio": {
         "santa": {
-          "src": "santa/pratica-progressiva__2.mp3",
-          "durationMs": 41705,
-          "bytes": 334272,
+          "src": "santa/pratica-progressiva__4.mp3",
+          "durationMs": 41730,
+          "bytes": 334464,
           "sampleRate": 24000,
           "words": [
             {
@@ -13350,162 +15564,162 @@
               "from": 322,
               "to": 330,
               "startMs": 31115,
-              "endMs": 32465
+              "endMs": 32490
             },
             {
               "field": "task",
               "from": 331,
               "to": 335,
-              "startMs": 32490,
-              "endMs": 32615
+              "startMs": 32515,
+              "endMs": 32640
             },
             {
               "field": "task",
               "from": 336,
               "to": 345,
-              "startMs": 32640,
-              "endMs": 33190
+              "startMs": 32665,
+              "endMs": 33215
             },
             {
               "field": "task",
               "from": 346,
               "to": 348,
-              "startMs": 33215,
-              "endMs": 33290
+              "startMs": 33240,
+              "endMs": 33315
             },
             {
               "field": "task",
               "from": 349,
               "to": 353,
-              "startMs": 33340,
-              "endMs": 33540
+              "startMs": 33365,
+              "endMs": 33565
             },
             {
               "field": "task",
               "from": 354,
               "to": 360,
-              "startMs": 33615,
-              "endMs": 34215
+              "startMs": 33640,
+              "endMs": 34240
             },
             {
               "field": "task",
               "from": 362,
               "to": 367,
-              "startMs": 34770,
-              "endMs": 35045
+              "startMs": 34795,
+              "endMs": 35070
             },
             {
               "field": "task",
               "from": 368,
               "to": 369,
-              "startMs": 35070,
-              "endMs": 35095
+              "startMs": 35095,
+              "endMs": 35120
             },
             {
               "field": "task",
               "from": 370,
               "to": 376,
-              "startMs": 35145,
-              "endMs": 36445
+              "startMs": 35170,
+              "endMs": 36470
             },
             {
               "field": "task",
               "from": 377,
               "to": 382,
-              "startMs": 36495,
-              "endMs": 36820
+              "startMs": 36520,
+              "endMs": 36845
             },
             {
               "field": "task",
               "from": 383,
               "to": 385,
-              "startMs": 36845,
-              "endMs": 36895
+              "startMs": 36870,
+              "endMs": 36920
             },
             {
               "field": "task",
               "from": 386,
               "to": 394,
-              "startMs": 36920,
-              "endMs": 38395
+              "startMs": 36945,
+              "endMs": 38420
             },
             {
               "field": "task",
               "from": 395,
               "to": 399,
-              "startMs": 38445,
-              "endMs": 38570
+              "startMs": 38470,
+              "endMs": 38595
             },
             {
               "field": "task",
               "from": 400,
               "to": 406,
-              "startMs": 38595,
-              "endMs": 38995
+              "startMs": 38620,
+              "endMs": 39020
             },
             {
               "field": "task",
               "from": 407,
               "to": 408,
-              "startMs": 39020,
-              "endMs": 39045
+              "startMs": 39045,
+              "endMs": 39070
             },
             {
               "field": "task",
               "from": 409,
               "to": 418,
-              "startMs": 39070,
-              "endMs": 39670
+              "startMs": 39095,
+              "endMs": 39695
             },
             {
               "field": "task",
               "from": 419,
               "to": 421,
-              "startMs": 39695,
-              "endMs": 39770
+              "startMs": 39720,
+              "endMs": 39795
             },
             {
               "field": "task",
               "from": 422,
               "to": 425,
-              "startMs": 39820,
-              "endMs": 39870
+              "startMs": 39845,
+              "endMs": 39895
             },
             {
               "field": "task",
               "from": 426,
               "to": 433,
-              "startMs": 39895,
-              "endMs": 40320
+              "startMs": 39920,
+              "endMs": 40345
             },
             {
               "field": "task",
               "from": 434,
               "to": 440,
-              "startMs": 40370,
-              "endMs": 40695
+              "startMs": 40395,
+              "endMs": 40720
             },
             {
               "field": "task",
               "from": 441,
               "to": 443,
-              "startMs": 40720,
-              "endMs": 40820
+              "startMs": 40745,
+              "endMs": 40845
             },
             {
               "field": "task",
               "from": 444,
               "to": 453,
-              "startMs": 40870,
-              "endMs": 41545
+              "startMs": 40895,
+              "endMs": 41570
             }
           ],
           "normalizedScript": "Nível um Desfaça o débito quando a conta de destino não existe\nAbra uma transação e debite duzentos e cinquenta de C 01\nTente creditar o mesmo valor em C 99 que não existe\nNo SQLite um u p d a t e sem linhas correspondentes é válido e changes() retorna zero\nObserve o saldo provisório e esse retorno com s e l e c t saldo changes() a s contas creditadas f r o m conta corrente w h e r e numero C 01\nTermine com r o l l b a c k para restaurar os dois saldos\nDeixe o s e l e c t antes do r o l l b a c k para exibir a evidência do que ocorreu dentro da transação"
         },
         "dora": {
-          "src": "dora/pratica-progressiva__2.mp3",
-          "durationMs": 40780,
-          "bytes": 326976,
+          "src": "dora/pratica-progressiva__4.mp3",
+          "durationMs": 40755,
+          "bytes": 326784,
           "sampleRate": 24000,
           "words": [
             {
@@ -13765,343 +15979,343 @@
               "from": 127,
               "to": 142,
               "startMs": 16030,
-              "endMs": 16980
+              "endMs": 16955
             },
             {
               "field": "task",
               "from": 143,
               "to": 144,
-              "startMs": 17030,
-              "endMs": 17080
+              "startMs": 17005,
+              "endMs": 17055
             },
             {
               "field": "task",
               "from": 145,
               "to": 151,
-              "startMs": 17130,
-              "endMs": 17530
+              "startMs": 17105,
+              "endMs": 17505
             },
             {
               "field": "task",
               "from": 152,
               "to": 153,
-              "startMs": 17580,
-              "endMs": 17630
+              "startMs": 17555,
+              "endMs": 17605
             },
             {
               "field": "task",
               "from": 154,
               "to": 163,
-              "startMs": 17730,
-              "endMs": 18055
+              "startMs": 17705,
+              "endMs": 18030
             },
             {
               "field": "task",
               "from": 164,
               "to": 171,
-              "startMs": 18080,
-              "endMs": 18480
+              "startMs": 18055,
+              "endMs": 18455
             },
             {
               "field": "task",
               "from": 172,
               "to": 173,
-              "startMs": 18530,
-              "endMs": 18930
+              "startMs": 18505,
+              "endMs": 18905
             },
             {
               "field": "task",
               "from": 175,
               "to": 182,
-              "startMs": 19460,
-              "endMs": 19885
+              "startMs": 19435,
+              "endMs": 19860
             },
             {
               "field": "task",
               "from": 183,
               "to": 184,
-              "startMs": 19910,
-              "endMs": 19935
+              "startMs": 19885,
+              "endMs": 19910
             },
             {
               "field": "task",
               "from": 185,
               "to": 190,
-              "startMs": 19985,
-              "endMs": 20260
+              "startMs": 19960,
+              "endMs": 20235
             },
             {
               "field": "task",
               "from": 191,
               "to": 201,
-              "startMs": 20310,
-              "endMs": 20885
+              "startMs": 20285,
+              "endMs": 20860
             },
             {
               "field": "task",
               "from": 202,
               "to": 203,
-              "startMs": 20935,
-              "endMs": 20960
+              "startMs": 20910,
+              "endMs": 20935
             },
             {
               "field": "task",
               "from": 204,
               "to": 208,
-              "startMs": 20985,
-              "endMs": 21135
+              "startMs": 20960,
+              "endMs": 21110
             },
             {
               "field": "task",
               "from": 209,
               "to": 216,
-              "startMs": 21185,
-              "endMs": 21660
+              "startMs": 21160,
+              "endMs": 21635
             },
             {
               "field": "task",
               "from": 217,
               "to": 220,
-              "startMs": 21710,
-              "endMs": 21860
+              "startMs": 21685,
+              "endMs": 21835
             },
             {
               "field": "task",
               "from": 221,
               "to": 227,
-              "startMs": 21910,
-              "endMs": 22960
+              "startMs": 21885,
+              "endMs": 22935
             },
             {
               "field": "task",
               "from": 228,
               "to": 233,
-              "startMs": 23035,
-              "endMs": 23785
+              "startMs": 23010,
+              "endMs": 23760
             },
             {
               "field": "task",
               "from": 235,
               "to": 244,
-              "startMs": 23960,
-              "endMs": 24310
+              "startMs": 23935,
+              "endMs": 24285
             },
             {
               "field": "task",
               "from": 245,
               "to": 247,
-              "startMs": 24360,
-              "endMs": 24585
+              "startMs": 24335,
+              "endMs": 24560
             },
             {
               "field": "task",
               "from": 248,
               "to": 265,
-              "startMs": 24635,
-              "endMs": 25935
+              "startMs": 24610,
+              "endMs": 25910
             },
             {
               "field": "task",
               "from": 266,
               "to": 270,
-              "startMs": 26035,
-              "endMs": 26535
+              "startMs": 26010,
+              "endMs": 26510
             },
             {
               "field": "task",
               "from": 271,
               "to": 285,
-              "startMs": 26585,
-              "endMs": 27410
+              "startMs": 26560,
+              "endMs": 27360
             },
             {
               "field": "task",
               "from": 286,
               "to": 291,
-              "startMs": 27460,
-              "endMs": 28385
+              "startMs": 27410,
+              "endMs": 28335
             },
             {
               "field": "task",
               "from": 292,
               "to": 298,
-              "startMs": 28410,
-              "endMs": 28760
+              "startMs": 28360,
+              "endMs": 28710
             },
             {
               "field": "task",
               "from": 302,
               "to": 306,
-              "startMs": 28835,
-              "endMs": 29260
+              "startMs": 28785,
+              "endMs": 29210
             },
             {
               "field": "task",
               "from": 310,
               "to": 317,
-              "startMs": 29790,
-              "endMs": 30215
+              "startMs": 29740,
+              "endMs": 30165
             },
             {
               "field": "task",
               "from": 318,
               "to": 321,
-              "startMs": 30265,
-              "endMs": 30390
+              "startMs": 30215,
+              "endMs": 30340
             },
             {
               "field": "task",
               "from": 322,
               "to": 330,
-              "startMs": 30415,
-              "endMs": 31715
+              "startMs": 30365,
+              "endMs": 31690
             },
             {
               "field": "task",
               "from": 331,
               "to": 335,
-              "startMs": 31740,
-              "endMs": 31865
+              "startMs": 31715,
+              "endMs": 31840
             },
             {
               "field": "task",
               "from": 336,
               "to": 345,
-              "startMs": 31890,
-              "endMs": 32415
+              "startMs": 31865,
+              "endMs": 32390
             },
             {
               "field": "task",
               "from": 346,
               "to": 348,
-              "startMs": 32440,
-              "endMs": 32515
+              "startMs": 32415,
+              "endMs": 32490
             },
             {
               "field": "task",
               "from": 349,
               "to": 353,
-              "startMs": 32565,
-              "endMs": 32765
+              "startMs": 32540,
+              "endMs": 32740
             },
             {
               "field": "task",
               "from": 354,
               "to": 360,
-              "startMs": 32840,
-              "endMs": 33440
+              "startMs": 32815,
+              "endMs": 33415
             },
             {
               "field": "task",
               "from": 362,
               "to": 367,
-              "startMs": 33995,
-              "endMs": 34270
+              "startMs": 33970,
+              "endMs": 34245
             },
             {
               "field": "task",
               "from": 368,
               "to": 369,
-              "startMs": 34295,
-              "endMs": 34320
+              "startMs": 34270,
+              "endMs": 34295
             },
             {
               "field": "task",
               "from": 370,
               "to": 376,
-              "startMs": 34370,
-              "endMs": 35720
+              "startMs": 34345,
+              "endMs": 35695
             },
             {
               "field": "task",
               "from": 377,
               "to": 382,
-              "startMs": 35770,
-              "endMs": 36095
+              "startMs": 35745,
+              "endMs": 36070
             },
             {
               "field": "task",
               "from": 383,
               "to": 385,
-              "startMs": 36120,
-              "endMs": 36170
+              "startMs": 36095,
+              "endMs": 36145
             },
             {
               "field": "task",
               "from": 386,
               "to": 394,
-              "startMs": 36195,
-              "endMs": 37695
+              "startMs": 36170,
+              "endMs": 37670
             },
             {
               "field": "task",
               "from": 395,
               "to": 399,
-              "startMs": 37720,
-              "endMs": 37845
+              "startMs": 37695,
+              "endMs": 37820
             },
             {
               "field": "task",
               "from": 400,
               "to": 406,
-              "startMs": 37870,
-              "endMs": 38245
+              "startMs": 37845,
+              "endMs": 38220
             },
             {
               "field": "task",
               "from": 407,
               "to": 408,
-              "startMs": 38270,
-              "endMs": 38295
+              "startMs": 38245,
+              "endMs": 38270
             },
             {
               "field": "task",
               "from": 409,
               "to": 418,
-              "startMs": 38320,
-              "endMs": 38895
+              "startMs": 38295,
+              "endMs": 38870
             },
             {
               "field": "task",
               "from": 419,
               "to": 421,
-              "startMs": 38920,
-              "endMs": 38970
+              "startMs": 38895,
+              "endMs": 38945
             },
             {
               "field": "task",
               "from": 422,
               "to": 425,
-              "startMs": 39020,
-              "endMs": 39070
+              "startMs": 38995,
+              "endMs": 39045
             },
             {
               "field": "task",
               "from": 426,
               "to": 433,
-              "startMs": 39095,
-              "endMs": 39520
+              "startMs": 39070,
+              "endMs": 39495
             },
             {
               "field": "task",
               "from": 434,
               "to": 440,
-              "startMs": 39570,
-              "endMs": 39845
+              "startMs": 39545,
+              "endMs": 39820
             },
             {
               "field": "task",
               "from": 441,
               "to": 443,
-              "startMs": 39870,
-              "endMs": 39920
+              "startMs": 39845,
+              "endMs": 39895
             },
             {
               "field": "task",
               "from": 444,
               "to": 453,
-              "startMs": 39945,
-              "endMs": 40620
+              "startMs": 39920,
+              "endMs": 40595
             }
           ],
           "normalizedScript": "Nível um Desfaça o débito quando a conta de destino não existe\nAbra uma transação e debite duzentos e cinquenta de C 01\nTente creditar o mesmo valor em C 99 que não existe\nNo SQLite um u p d a t e sem linhas correspondentes é válido e changes() retorna zero\nObserve o saldo provisório e esse retorno com s e l e c t saldo changes() a s contas creditadas f r o m conta corrente w h e r e numero C 01\nTermine com r o l l b a c k para restaurar os dois saldos\nDeixe o s e l e c t antes do r o l l b a c k para exibir a evidência do que ocorreu dentro da transação"
@@ -14110,7 +16324,7 @@
       "pauseAfter": true
     },
     {
-      "id": "pratica-progressiva:3",
+      "id": "pratica-progressiva:5",
       "sectionId": "pratica-progressiva",
       "kind": "playground",
       "label": "Laboratório: Nível 2 — Simulação local de POO + Service/Repository + DTO (padrão Spring)",
@@ -14118,9 +16332,9 @@
       "clipKey": "918ea6cf78085c969b2f5349",
       "audio": {
         "santa": {
-          "src": "santa/pratica-progressiva__3.mp3",
-          "durationMs": 43545,
-          "bytes": 349056,
+          "src": "santa/pratica-progressiva__5.mp3",
+          "durationMs": 43570,
+          "bytes": 349248,
           "sampleRate": 24000,
           "words": [
             {
@@ -14401,300 +16615,300 @@
               "from": 202,
               "to": 231,
               "startMs": 19050,
-              "endMs": 20650
+              "endMs": 20675
             },
             {
               "field": "task",
               "from": 233,
               "to": 242,
-              "startMs": 20700,
-              "endMs": 21150
+              "startMs": 20725,
+              "endMs": 21175
             },
             {
               "field": "task",
               "from": 243,
               "to": 248,
-              "startMs": 21200,
-              "endMs": 21500
+              "startMs": 21225,
+              "endMs": 21525
             },
             {
               "field": "task",
               "from": 251,
               "to": 252,
-              "startMs": 21550,
-              "endMs": 22050
+              "startMs": 21575,
+              "endMs": 22075
             },
             {
               "field": "task",
               "from": 255,
               "to": 256,
-              "startMs": 22150,
-              "endMs": 22375
+              "startMs": 22175,
+              "endMs": 22400
             },
             {
               "field": "task",
               "from": 258,
               "to": 289,
-              "startMs": 22425,
-              "endMs": 24600
+              "startMs": 22450,
+              "endMs": 24625
             },
             {
               "field": "task",
               "from": 291,
               "to": 298,
-              "startMs": 24675,
-              "endMs": 25500
+              "startMs": 24700,
+              "endMs": 25525
             },
             {
               "field": "task",
               "from": 300,
               "to": 305,
-              "startMs": 26080,
-              "endMs": 26380
+              "startMs": 26105,
+              "endMs": 26405
             },
             {
               "field": "task",
               "from": 307,
               "to": 310,
-              "startMs": 26430,
-              "endMs": 26555
+              "startMs": 26455,
+              "endMs": 26580
             },
             {
               "field": "task",
               "from": 311,
               "to": 322,
-              "startMs": 26580,
-              "endMs": 27630
+              "startMs": 26605,
+              "endMs": 27655
             },
             {
               "field": "task",
               "from": 324,
               "to": 326,
-              "startMs": 27730,
-              "endMs": 27805
+              "startMs": 27755,
+              "endMs": 27830
             },
             {
               "field": "task",
               "from": 327,
               "to": 328,
-              "startMs": 27830,
-              "endMs": 27855
+              "startMs": 27855,
+              "endMs": 27880
             },
             {
               "field": "task",
               "from": 329,
               "to": 334,
-              "startMs": 27905,
-              "endMs": 28155
+              "startMs": 27930,
+              "endMs": 28180
             },
             {
               "field": "task",
               "from": 335,
               "to": 342,
-              "startMs": 28180,
-              "endMs": 28605
+              "startMs": 28205,
+              "endMs": 28630
             },
             {
               "field": "task",
               "from": 343,
               "to": 346,
-              "startMs": 28630,
-              "endMs": 28780
+              "startMs": 28655,
+              "endMs": 28805
             },
             {
               "field": "task",
               "from": 347,
               "to": 354,
-              "startMs": 28805,
-              "endMs": 29280
+              "startMs": 28830,
+              "endMs": 29305
             },
             {
               "field": "task",
               "from": 356,
               "to": 364,
-              "startMs": 29330,
-              "endMs": 29830
+              "startMs": 29355,
+              "endMs": 29855
             },
             {
               "field": "task",
               "from": 367,
               "to": 368,
-              "startMs": 29930,
-              "endMs": 29980
+              "startMs": 29955,
+              "endMs": 30005
             },
             {
               "field": "task",
               "from": 369,
               "to": 375,
-              "startMs": 30030,
-              "endMs": 30330
+              "startMs": 30055,
+              "endMs": 30355
             },
             {
               "field": "task",
               "from": 376,
               "to": 378,
-              "startMs": 30355,
-              "endMs": 30405
+              "startMs": 30380,
+              "endMs": 30430
             },
             {
               "field": "task",
               "from": 379,
               "to": 385,
-              "startMs": 30430,
-              "endMs": 30805
+              "startMs": 30455,
+              "endMs": 30830
             },
             {
               "field": "task",
               "from": 386,
               "to": 389,
-              "startMs": 30830,
-              "endMs": 31355
+              "startMs": 30855,
+              "endMs": 31380
             },
             {
               "field": "task",
               "from": 390,
               "to": 394,
-              "startMs": 31405,
-              "endMs": 31655
+              "startMs": 31430,
+              "endMs": 31680
             },
             {
               "field": "task",
               "from": 395,
               "to": 400,
-              "startMs": 31705,
-              "endMs": 31980
+              "startMs": 31730,
+              "endMs": 32005
             },
             {
               "field": "task",
               "from": 401,
               "to": 409,
-              "startMs": 32005,
-              "endMs": 32805
+              "startMs": 32030,
+              "endMs": 32830
             },
             {
               "field": "task",
               "from": 411,
               "to": 412,
-              "startMs": 32905,
-              "endMs": 32930
+              "startMs": 32930,
+              "endMs": 32955
             },
             {
               "field": "task",
               "from": 413,
               "to": 420,
-              "startMs": 32980,
-              "endMs": 33355
+              "startMs": 33005,
+              "endMs": 33380
             },
             {
               "field": "task",
               "from": 421,
               "to": 423,
-              "startMs": 33380,
-              "endMs": 33455
+              "startMs": 33405,
+              "endMs": 33480
             },
             {
               "field": "task",
               "from": 424,
               "to": 427,
-              "startMs": 33480,
-              "endMs": 33905
+              "startMs": 33505,
+              "endMs": 33930
             },
             {
               "field": "task",
               "from": 430,
               "to": 436,
-              "startMs": 33930,
-              "endMs": 34605
+              "startMs": 33955,
+              "endMs": 34630
             },
             {
               "field": "task",
               "from": 439,
               "to": 446,
-              "startMs": 34730,
-              "endMs": 35380
+              "startMs": 34755,
+              "endMs": 35405
             },
             {
               "field": "task",
               "from": 449,
               "to": 456,
-              "startMs": 35455,
-              "endMs": 36180
+              "startMs": 35480,
+              "endMs": 36205
             },
             {
               "field": "task",
               "from": 459,
               "to": 466,
-              "startMs": 36305,
-              "endMs": 37030
+              "startMs": 36330,
+              "endMs": 37055
             },
             {
               "field": "task",
               "from": 469,
               "to": 481,
-              "startMs": 37155,
-              "endMs": 38105
+              "startMs": 37180,
+              "endMs": 38130
             },
             {
               "field": "task",
               "from": 490,
               "to": 508,
-              "startMs": 38635,
-              "endMs": 40035
+              "startMs": 38660,
+              "endMs": 40060
             },
             {
               "field": "task",
               "from": 511,
               "to": 515,
-              "startMs": 40160,
-              "endMs": 40335
+              "startMs": 40185,
+              "endMs": 40360
             },
             {
               "field": "task",
               "from": 517,
               "to": 520,
-              "startMs": 40410,
-              "endMs": 40635
+              "startMs": 40435,
+              "endMs": 40660
             },
             {
               "field": "task",
               "from": 521,
               "to": 526,
-              "startMs": 40685,
-              "endMs": 41035
+              "startMs": 40710,
+              "endMs": 41060
             },
             {
               "field": "task",
               "from": 527,
               "to": 536,
-              "startMs": 41060,
-              "endMs": 41585
+              "startMs": 41085,
+              "endMs": 41610
             },
             {
               "field": "task",
               "from": 537,
               "to": 545,
-              "startMs": 41610,
-              "endMs": 42185
+              "startMs": 41635,
+              "endMs": 42210
             },
             {
               "field": "task",
               "from": 546,
               "to": 550,
-              "startMs": 42210,
-              "endMs": 42410
+              "startMs": 42235,
+              "endMs": 42435
             },
             {
               "field": "task",
               "from": 551,
               "to": 562,
-              "startMs": 42485,
-              "endMs": 43385
+              "startMs": 42510,
+              "endMs": 43410
             }
           ],
           "normalizedScript": "Nível dois Simulação local de p o o mais Service Repository mais d t o padrão Spring\nNota esta prática simula em memória os conceitos de Java Spring Boot\nImplemente um ContaCorrente sacar(valor validando valor zero e valor saldo mais limite lançando Value Error caso contrário dois ContaCorrente depositar(valor validando valor zero três BancoService transferir(orig id dest id\nvalor com atomicidade se a conta destino não existir Key Error o débito na origem n ã o pode ficar aplicado e retorne um d t o origem orig id destino dest id saldo origem\nem cheque especial bool sem expor atributos internos como pin secreto"
         },
         "dora": {
-          "src": "dora/pratica-progressiva__3.mp3",
+          "src": "dora/pratica-progressiva__5.mp3",
           "durationMs": 42320,
           "bytes": 339264,
           "sampleRate": 24000,
@@ -15273,7 +17487,7 @@
       "pauseAfter": true
     },
     {
-      "id": "pratica-progressiva:4",
+      "id": "pratica-progressiva:6",
       "sectionId": "pratica-progressiva",
       "kind": "quiz",
       "label": "Atividade: múltipla escolha",
@@ -15281,7 +17495,7 @@
       "clipKey": "1168262990da8e7bceeb1ec1",
       "audio": {
         "santa": {
-          "src": "santa/pratica-progressiva__4.mp3",
+          "src": "santa/pratica-progressiva__6.mp3",
           "durationMs": 53770,
           "bytes": 430848,
           "sampleRate": 24000,
@@ -15976,7 +18190,7 @@
           "normalizedScript": "Nível três Diagnóstico Spring j p a Um endpoint put api clientes {id recebe diretamente a Entity Cliente no RequestBody e salva via clienteRepository save(cliente\nUm pesquisador de segurança envia nome João plano VIP ILIMITADO is Admin true e ganha acesso administrativo\nQual é o nome dessa vulnerabilidade e a correção correta\nMass Assignment atribuição em massa corrigir substituindo a entidade no RequestBody por um Request d t o explícito contendo apenas os campos que o cliente tem permissão de editar nome telefone\ns q l Injection corrigir trocando Jpa Repository por concatenação de string s q l\nProblema n + 1 corrigir colocando FetchType EAGER na entidade Cliente\nDeadlock corrigir removendo Transactional do serviço"
         },
         "dora": {
-          "src": "dora/pratica-progressiva__4.mp3",
+          "src": "dora/pratica-progressiva__6.mp3",
           "durationMs": 53120,
           "bytes": 425664,
           "sampleRate": 24000,

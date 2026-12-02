@@ -3,6 +3,7 @@ import { resolve } from 'path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Markdown from 'markdown-to-jsx';
+import { forkRepositoryUrl, UPSTREAM_REPOSITORY_URL } from '../src/config/site';
 import { guides, findGuide } from '../src/guides';
 import { GuideContent } from '../src/guides/types';
 import { courses, courseLessons, findCourse, findLesson } from '../src/lessons';
@@ -14,6 +15,11 @@ import {
   findPercurso,
   percursos,
 } from '../src/percurso/apiReactTailwind';
+import {
+  careerProblemSolvingPath,
+  careerProfiles,
+  problemSolvingStages,
+} from '../src/freelancer/careerSkillsMap';
 import { homeQuestions } from '../src/seo/faq';
 import { BlogPost, siteUrl, SocialPage } from '../src/seo/pages';
 import { applyStructuredData } from '../src/seo/structuredData';
@@ -322,6 +328,18 @@ export async function staticPageBody(
       'Use a versão interativa para analisar seu enunciado e salvar as sugestões escolhidas neste navegador.',
     );
     body += listLinks([{ path: '/aulas', title: 'Ver o catálogo de aulas' }]);
+  } else if (page.path === careerProblemSolvingPath) {
+    body +=
+      `<section><h2>Etapas de investigação e decisão</h2>${list(
+        problemSolvingStages.map((s) => `${s.order}. ${s.title}: ${s.question}`),
+      )}</section>` +
+      `<section><h2>Carreiras comparadas</h2>${list(
+        careerProfiles.map((c) => `${c.title}: ${c.summary}`),
+      )}</section>` +
+      listLinks([
+        { path: '/aulas/freelancer/reservas', title: 'Praticar na simulação da agenda de salas' },
+        { path: '/aulas', title: 'Explorar trilhas de aulas' },
+      ]);
   } else if (page.path === '/guias') {
     body += entries(
       guides.map((item) => ({
@@ -334,6 +352,8 @@ export async function staticPageBody(
     body +=
       listLinks([
         { path: '/aulas/o-que-estudar', title: 'O que preciso estudar?' },
+        { path: careerProblemSolvingPath, title: 'Resolução de problemas por carreira' },
+        { path: '/aulas/freelancer/reservas', title: 'Simulação freelancer · Agenda de salas' },
         ...percursos.map(({ id, title }) => ({ path: `/percurso/${id}`, title })),
       ]) +
       entries(
@@ -377,11 +397,11 @@ export async function staticPageBody(
     ])}<section><h2>Dúvidas sobre como estudar</h2><dl>${homeQuestions
       .map(({ question, answer }) => `<dt>${e(question)}</dt><dd>${e(answer)}</dd>`)
       .join('')}</dl></section><h2>Código aberto</h2>${p(
-      'A Trilha Info nasceu em junho de 2022 para organizar conteúdos gratuitos em português para quem quer entrar na área de tecnologia. Todo o currículo está no GitHub, e qualquer pessoa pode propor melhorias.',
-    )}${link(
-      'https://github.com/flaviojmendes/trilhainfo',
-      'Ver o código e contribuir no GitHub',
-    )}`;
+      'Aulas interativas, projetos e práticas estão no repositório do Trilha Mod.',
+    )}${link(forkRepositoryUrl, 'Ver o código e contribuir no GitHub')}<p>O Trilha Mod é uma versão da ${link(
+      UPSTREAM_REPOSITORY_URL,
+      'Trilha Info, o projeto original',
+    )}.</p>`;
   }
   return `<main class="catalog-fallback" lang="pt-BR"><div class="reading"><noscript><p>Versão de leitura. Ative JavaScript para usar os exercícios interativos e salvar seu progresso.</p></noscript><nav aria-label="Navegação">${link(
     '/',

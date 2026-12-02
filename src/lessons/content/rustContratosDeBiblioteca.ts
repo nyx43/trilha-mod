@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'A CLI, a API e um teste usam o catálogo. Cada consumidor precisa distinguir ausência de falha, e trocar a origem dos dados não deve exigir reescrever a regra. Faça o contrato aparecer na assinatura e verifique compatibilidade a partir do código que já chama a biblioteca.',
   sections: [
     {
@@ -33,6 +34,17 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Uma função genérica escolhe a implementação pelo tipo de sua chamada. `&dyn Fonte` permite passar referências de implementações diferentes pelo mesmo parâmetro. Neste laboratório, isso permite revisar as duas fontes no mesmo laço. O trait tem uma assinatura que pode ser chamada por um trait object.',
+        },
+        {
+          type: 'text',
+          text: '`&dyn Fonte` é uma referência a um valor cuja implementação de `Fonte` é escolhida em execução. O chamador usa a operação do trait, e não os detalhes da origem. Leia o resultado de fora para dentro: `Ok(Some(titulo))` encontrou, `Ok(None)` consultou sem encontrar, e `Err` indica falha da operação.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Diante de uma origem indisponível, por que devolver `Ok(None)` seria enganoso?',
+          answer:
+            'O consumidor interpretaria a falha como uma consulta bem-sucedida sem resultado. Manter `Err` permite decidir se deve alertar ou tentar novamente.',
         },
         {
           type: 'code',

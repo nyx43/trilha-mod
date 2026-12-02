@@ -1,20 +1,21 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  hook: 'O primeiro programa tinha o título da aula escrito no arquivo. Agora o programa recebe esse valor do terminal e decide o que fazer quando alguém aperta Enter sem preencher o título.',
+  revision: 2,
+  hook: 'O primeiro programa tinha o título fixo no código. Agora vamos ler do terminal. Antes de usar `std::io` e `read_line`, você vai entender cada peça nova — módulos com `::`, criação de `String::new()`, uma prévia guiada de `&mut entrada` e `.expect(...)`, e por que acentos mudam `len()` vs `chars().count()`.',
   sections: [
     {
       id: 'texto-proprio-e-emprestado',
-      title: 'Crie e mostre texto',
+      title: 'String própria vs fatia &str e .push_str()',
       blocks: [
         {
           type: 'text',
-          text: '`String` guarda texto próprio e pode crescer. `&str` é uma fatia de texto que referencia bytes válidos em UTF-8. Literais entre aspas duplas já são fatias e podem servir de entrada para `String::from`. Use `push_str` para anexar texto a uma `String` mutável.',
+          text: 'Em Rust há dois tipos de texto que funcionam juntos:\n- `&str` (pronuncia-se *string slice*): aponta para texto já pronto em UTF-8 sem ser dono nem poder crescer — literais como `"Rust"` têm tipo `&str`.\n- `String`: guarda texto **próprio** na memória dinâmica (*heap*) e pode crescer durante a execução.\nPara criar uma `String` mutável a partir de um literal usa-se `String::from("Rust")` (ou `String::new()` para começar vazia). O operador `.push_str(" ...")` anexa uma fatia `&str` ao final da `String` (desde que a variável tenha `mut`).',
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'Monte uma linha a partir de duas partes',
+          caption: 'Monte uma linha mutável anexando uma fatia a uma String',
           code: `fn main() {
     let mut titulo = String::from("Rust");
     titulo.push_str(" no terminal");
@@ -34,16 +35,48 @@ export const content: LessonContent = {
     },
     {
       id: 'receber-titulo',
-      title: 'Leia uma linha e valide a entrada',
+      title: 'Módulos (use ::), &mut entrada e validação de linha',
       blocks: [
         {
           type: 'text',
-          text: '`read_line` lê do terminal e anexa o texto ao buffer. O Enter costuma incluir uma quebra de linha. Use `trim` para obter uma fatia sem os espaços das bordas e `is_empty` para verificar se sobrou um título. Nesta aula `expect` encerra a execução com uma mensagem em caso de falha de leitura. Você vai aprender a tratar essa falha na aula de Result.',
+          text: 'Veja cada peça nova antes do código completo:\n- **`use std::io;`**: traz o módulo de entrada/saída (`io`) da biblioteca padrão (`std`) para o arquivo; `::` separa pastas/módulos e funções associadas (como `io::stdin()` ou `String::new()`).\n- **`&mut entrada`**: `read_line` precisa escrever o que o usuário digitou dentro do seu buffer `entrada`! Nas próximas duas aulas (Ownership e Referências) veremos em detalhes, mas guarde a ideia: `&mut` significa "empreste `entrada` com permissão de alteração temporária" (por isso exige `let mut entrada = String::new();`).\n- **`.expect("mensagem")`**: `read_line` devolve um `Result` indicando se ler do teclado deu certo ou falhou. Usar `.expect(...)` agora é um atalho didático provisório que encerra o programa com essa mensagem caso falhe — na aula de `Result` você aprenderá a tratar falhas sem derrubar o app.\n- **`.trim()` e `.is_empty()`**: Enter inclui `\\n` no final; `.trim()` remove espaços e quebras das bordas sem alterar `entrada` (devolve uma `&str`), e `.is_empty()` retorna `true` se não sobrou texto útil.',
+        },
+        {
+          type: 'anatomy',
+          caption: 'Anatomia da leitura segura no terminal até a validação',
+          language: 'rust',
+          parts: [
+            {
+              text: 'use std::io;\n\n',
+              label: 'Importação de módulo (`::`)',
+              note: 'Permite escrever `io::stdin()` em vez de `std::io::stdin()` completo.',
+            },
+            {
+              text: 'let mut entrada = String::new();\n',
+              label: 'Buffer vazio mutável',
+              note: '`String::new()` cria uma `String` vazia pronta para receber texto.',
+            },
+            {
+              text: 'io::stdin().read_line(&mut entrada).expect("falha ao ler o título");\n',
+              label: 'Leitura com empréstimo `&mut` e `.expect`',
+              note: '`stdin()` pega a entrada padrão; `read_line(&mut entrada)` preenche o buffer; `.expect(...)` extrai o resultado provisoriamente.',
+            },
+            {
+              text: 'let titulo = entrada.trim();\n',
+              label: 'Limpeza das bordas (`trim`)',
+              note: 'Remove `\\n` e espaços extras criando uma fatia `&str` limpa.',
+            },
+            {
+              text: 'if titulo.is_empty() { ... }',
+              label: 'Checagem de vazio',
+              note: 'Evita registrar um título que tinha apenas Enter ou espaços em branco.',
+            },
+          ],
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'Rode com cargo run e digite um título',
+          caption: 'Rode com cargo run e teste digitar texto, espaços e Enter vazio',
           code: `use std::io;
 
 fn main() {

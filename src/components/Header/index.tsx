@@ -1,19 +1,23 @@
 import { useAuth0 } from '@auth0/auth0-react';
-import { FaGithub, FaInstagram } from 'react-icons/fa';
+import { FaGithub } from 'react-icons/fa';
 import { Link, NavLink } from 'react-router-dom';
 import Logo from '../Logo';
 import MobileMenu from '../MobileMenu';
 import { MdArrowDropDown } from 'react-icons/md';
 import { DevFlip } from '../../devmode/DevFlip';
 import { logoutSession } from '../../auth/apiSession';
+import { forkRepositoryUrl } from '../../config/site';
+import { personalizedPath } from '../../lessons/personalized';
+import { developmentPath } from '../../lessons/development';
 import { isOfflineApp } from '../../runtime/mode';
+import { StudyInterfaceSwitch } from '../LearningWorkspace/StudyInterfaceSwitch';
 
 export const siteLinks: Array<{ label: string; to: string; end?: boolean }> = [
   { label: 'Trilhas', to: '/#trilhas' },
   { label: 'Aulas', to: '/aulas', end: true },
   { label: 'Estudando', to: '/estudando' },
-  { label: 'O que estudar', to: '/aulas/o-que-estudar' },
-  { label: 'Percurso Web', to: '/percurso/api-react-tailwind' },
+  { label: 'Personalizado', to: personalizedPath },
+  { label: 'Em desenvolvimento', to: developmentPath },
   { label: 'Guias', to: '/guias' },
   { label: 'Blog', to: '/blog' },
 ];
@@ -56,20 +60,11 @@ export default function Header() {
                 <a
                   target="_blank"
                   className="site-icon-link"
-                  href="https://github.com/flaviojmendes/trilhainfo"
+                  href={forkRepositoryUrl}
                   rel="noreferrer"
-                  aria-label="Github"
+                  aria-label="GitHub do Trilha Mod"
                 >
                   <FaGithub aria-hidden="true" />
-                </a>
-                <a
-                  target="_blank"
-                  className="site-icon-link"
-                  href="https://instagram.com/trilhainfo"
-                  rel="noreferrer"
-                  aria-label="Instagram"
-                >
-                  <FaInstagram aria-hidden="true" />
                 </a>
                 {isAuthenticated && (
                   <div className="site-user">
@@ -133,6 +128,7 @@ export default function Header() {
               </>
             )}
           </div>
+          <StudyInterfaceSwitch />
           <MobileMenu />
         </div>
       </DevFlip>

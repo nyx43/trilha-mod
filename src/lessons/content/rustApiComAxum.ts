@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'O cliente quer consultar aulas e saber se um lote pode ser importado. Você vai traduzir esses pedidos em exemplos de requisição e resposta, implementar rotas locais e conferir o que acontece com dados válidos, ausentes e inválidos.',
   sections: [
     {
@@ -44,6 +45,17 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Em um projeto Cargo novo, rode `cargo add axum@0.8`, `cargo add tokio@1 --features macros,rt-multi-thread,net` e `cargo add serde@1 --features derive`. `Path<u32>` interpreta o ID e `Json<Vec<Entrada>>` converte o corpo em um lote. Mantenha os estados de domínio explícitos e converta-os em respostas na borda HTTP.',
+        },
+        {
+          type: 'text',
+          text: 'O roteador escolhe o handler por método e caminho. `Path(id): Path<u32>` abre a estrutura do extrator e fornece um inteiro. `Json(lote): Json<Lote>` converte o corpo para o tipo de entrada. `#[derive(Deserialize)]` gera a conversão usada nessa leitura, e `Serialize` prepara tipos que viram resposta. Coloque o extrator que consome o corpo por último. `127.0.0.1` restringe o laboratório ao próprio computador.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Uma rota `/aulas/abc` e uma rota com número ausente chegam à mesma verificação?',
+          answer:
+            'O texto não passa pela conversão para `u32`. Um número válido chega ao handler, que pode devolver 404 se a aula não existe.',
         },
         {
           type: 'code',
@@ -108,6 +120,16 @@ async fn main() -> std::io::Result<()> {
         {
           type: 'text',
           text: 'Com `cargo run` ativo, execute os comandos abaixo em outro terminal. `-i` mostra os cabeçalhos e a linha de status. No POST, o cabeçalho indica que o corpo enviado usa JSON. Troque o título vazio por um título válido e confirme a resposta 204. A rota de validação mantém o lote em memória durante a requisição. O armazenamento entra na próxima aula.',
+        },
+        {
+          type: 'text',
+          text: 'Nos comandos, `curl -i` mostra status e cabeçalhos; `-H` define um cabeçalho; `-d` envia um corpo e faz o curl usar POST por padrão. As aspas simples do shell preservam as aspas duplas do JSON no exemplo Bash. Pare o servidor local com Ctrl+C ao terminar.',
+        },
+        {
+          type: 'reveal',
+          question: 'Como distinguir corpo aceito pelo extrator de lote aceito pelas regras?',
+          answer:
+            'Envie JSON válido com uma duração inválida e compare com um caso válido. A conversão pode passar e ainda assim o handler recusar a regra de negócio.',
         },
         {
           type: 'code',

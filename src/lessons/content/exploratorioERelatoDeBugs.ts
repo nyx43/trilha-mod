@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Muitos dos bugs mais estranhos não estão em nenhum roteiro: aparecem quando alguém digita um nome com acento, clica duas vezes rápido ou volta pela seta do navegador no meio do pagamento. Encontrar esses problemas é metade do trabalho. A outra metade é contar o que achou de um jeito que a pessoa desenvolvedora consiga reproduzir em cinco minutos, sem se sentir atacada. Esta aula treina as duas.',
   sections: [
     {
@@ -438,6 +439,17 @@ document.getElementById('cadastro').addEventListener('submit', (evento) => {
               note: 'Severidade mede o estrago do bug. Prioridade mede a urgência de corrigir, e normalmente é decidida com produto.',
             },
           ],
+        },
+        {
+          type: 'text',
+          text: 'Informe a versão ou ambiente, a menor sequência reproduzível, a expectativa baseada na regra e o observado. Anexe somente evidência necessária, removendo dados pessoais. Se você suspeita da causa, registre como hipótese separada para que a equipe possa testá-la.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Qual parte de um relato permite que outra pessoa confirme a falha sem assumir a causa?',
+          answer:
+            'A combinação de estado inicial, passos, dados e resultado observado. O título ou a hipótese isolada não permite repetir o caso.',
         },
         {
           type: 'codeTabs',

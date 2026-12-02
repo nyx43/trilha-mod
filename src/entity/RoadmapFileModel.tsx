@@ -6,6 +6,7 @@ export interface RoadmapObjectModel {
 }
 
 export interface RoadmapFileModel {
+  fundamentos: RoadmapObjectModel;
   frontend: RoadmapObjectModel;
   react: RoadmapObjectModel;
   backend: RoadmapObjectModel;

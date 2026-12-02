@@ -1,7 +1,8 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  hook: 'O catálogo guarda durações inteiras, mas pode mostrar quanto de uma sessão cada aula ocupa. Nesta aula você escolhe tipos, atualiza valores e faz uma divisão com casas decimais de propósito.',
+  revision: 2,
+  hook: 'O catálogo guarda durações inteiras, mas pode mostrar quanto de uma sessão cada aula ocupa. Antes de escrever variáveis numéricas ou frações em Rust, você vai entender por que `let` trava mutações por padrão (`E0384`), o que `const`, `+=` e `f64::from` significam e por que dividir inteiros descarta casas decimais.',
   sections: [
     {
       id: 'variaveis-e-constantes',
@@ -9,12 +10,51 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: '`let` cria uma variável que fica imutável por padrão. Use `let mut` quando precisar atribuir um novo valor do mesmo tipo. `const` declara uma constante com tipo explícito e valor calculável antes da execução. Neste projeto, as durações são inteiros em minutos.',
+          text: 'Em Rust, uma variável declarada com `let x = 10;` nasce **imutável** por padrão (sem permissão de escrita `W`). Tentar reatribuir (`x = 20;`) dispara o erro real `error[E0384]: cannot assign twice to immutable variable `x``. Para liberar alteração mantendo o mesmo tipo, adicione `mut` (`let mut`). Já `const LIMITE: u32 = 20;` exige tipo explícito, nome em MAIÚSCULAS e valor conhecido na compilação — nunca muda. O operador `+=` soma direto na variável mutável (`total += 8;` equivale a `total = total + 8;`), e `<=` compara se é menor ou igual, gerando `bool`.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Previsão PRIMM antes de compilar: se esquecermos `mut` em `let total = 7; total += 8;`, o programa roda somando `15` ou barra antes mesmo de executar?',
+          answer:
+            'O `cargo check` barra na compilação com `error[E0384]`: como não houve `mut`, `total` não recebeu permissão de escrita. Só aceita `total += 8;` quando declaramos `let mut total = 7;`.',
+        },
+        {
+          type: 'anatomy',
+          caption: 'Anatomia de `const`, `let mut`, `+=` e comparação booleana `<=`',
+          language: 'rust',
+          parts: [
+            {
+              text: 'const LIMITE: u32 = 20;\n\n',
+              label: 'Constante global (`const`)',
+              note: 'Exige tipo explícito (`: u32`) e valor constante em tempo de compilação.',
+            },
+            {
+              text: 'fn main() {\n    let mut total = 7;\n    ',
+              label: 'Variável mutável (`let mut`)',
+              note: '`mut` libera reatribuição mantendo o mesmo tipo inteiro.',
+            },
+            {
+              text: 'total += 8;\n    ',
+              label: 'Atribuição composta (`+=`)',
+              note: 'Lê `7`, soma `8` e grava `15` de volta em `total`.',
+            },
+            {
+              text: 'let cabe: bool = total <= LIMITE;\n    ',
+              label: 'Comparação para `bool`',
+              note: '`total <= LIMITE` resulta em `true` ou `false`; `: bool` anota esse tipo explicitamente.',
+            },
+            {
+              text: 'println!("Total: {total} min. Cabe: {cabe}.");\n}',
+              label: 'Saída formatada',
+              note: 'Insere o inteiro `15` e o booleano `true` na frase.',
+            },
+          ],
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'Some duas durações e compare com o limite',
+          caption: 'Some duas durações com mutabilidade explícita e compare com a constante',
           code: `const LIMITE: u32 = 20;
 
 fn main() {
@@ -31,7 +71,8 @@ fn main() {
           language: 'rust',
           prompt: 'Complete a declaração para permitir que total seja atualizado.',
           template: 'let [[mut]] total = 7;\ntotal += 8;',
-          explanation: '`mut` autoriza atribuir um novo valor à mesma variável.',
+          explanation:
+            '`mut` autoriza atribuir um novo valor à mesma variável sem provocar `E0384`.',
         },
       ],
     },
@@ -82,12 +123,19 @@ fn main() {
       blocks: [
         {
           type: 'text',
-          text: 'Uma divisão entre inteiros descarta a parte fracionária. Para calcular uma proporção, converta ambos os valores antes da divisão. `f64::from` aceita `u32` e preserva todos os seus valores inteiros. Formate a apresentação com duas casas usando `{proporcao:.2}`.',
+          text: 'Em Rust, dividir dois inteiros (`15 / 20`) descarta tudo depois da vírgula (trunca para `0`) — e não converte automaticamente para decimal como faz o JavaScript! Para calcular uma proporção real sem perder precisão silenciosamente, converta explicitamente cada inteiro com `f64::from(valor)` antes de usar `/`. O operador `::` acessa a função `from` associada ao tipo `f64`. Depois, na macro `println!`, `{proporcao:.2}` significa: "formate `proporcao` com exatas **2 casas decimais**".',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Previsão PRIMM antes de compilar: quanto vale `15 / 20` entre dois `u32` e quanto vale `f64::from(15) / f64::from(20)`?',
+          answer:
+            '`15 / 20` entre inteiros dá `0` (o resto `0.75` é descartado). Já convertendo ambos os lados para `f64` antes da divisão, o resultado é `0.75`.',
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'Compare as duas divisões com os mesmos dados',
+          caption: 'Compare a divisão inteira com a divisão em f64 formatada com :.2',
           code: `fn main() {
     let minutos: u32 = 15;
     let limite: u32 = 20;

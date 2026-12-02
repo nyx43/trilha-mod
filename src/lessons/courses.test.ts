@@ -4,7 +4,13 @@ import { resolve } from 'path';
 import { roadmapCatalogs } from '../../scripts/catalogPlugin';
 import { courses } from './courses';
 import { deriveCourses } from './deriveCourses';
-import { lessons } from '.';
+import { lessonPlace, lessons, lessonUrl } from '.';
+import {
+  isSemesterCourse,
+  personalizedSemesterId,
+  personalizedTailwindId,
+  semesterCourseId,
+} from './personalized';
 
 const file = resolve(__dirname, 'courses.ts');
 const derived = deriveCourses(roadmapCatalogs(), lessons);
@@ -60,4 +66,46 @@ it('organiza dez aulas avançadas de Rust até o projeto final', () => {
   const rustLessonIds = rustModules?.flatMap(({ lessonIds }) => lessonIds);
   expect(rustLessonIds?.every((id) => id.startsWith('rust-'))).toBe(true);
   expect(new Set(rustLessonIds).size).toBe(30);
+});
+
+it('organiza a aula personalizada fora da sequência dos demais cursos', () => {
+  const matchingCourses = derived.filter(({ modules }) =>
+    modules.some(({ lessonIds }) => lessonIds.includes(personalizedTailwindId)),
+  );
+  expect(matchingCourses.map(({ id }) => id)).toEqual([
+    semesterCourseId(personalizedTailwindId),
+    personalizedTailwindId,
+  ]);
+  expect(lessonPlace(personalizedTailwindId)?.course.id).toBe(personalizedTailwindId);
+});
+
+it('abre cada aula do semestre em uma trilha individual, inclusive por links antigos', () => {
+  expect(courses.some(({ id }) => id === personalizedSemesterId)).toBe(false);
+  const semester = courses.filter(({ id }) => isSemesterCourse(id));
+  expect(semester.map(({ id }) => id)).toHaveLength(32);
+  expect(new Set(semester.map(({ id }) => id)).size).toBe(semester.length);
+  for (const course of semester) {
+    const lessonIds = course.modules.flatMap((module) => module.lessonIds);
+    expect(lessonIds).toHaveLength(1);
+    const [lessonId] = lessonIds;
+    expect(lessonPlace(lessonId, personalizedSemesterId)?.course.id).toBe(course.id);
+    expect(lessonUrl(lessonId, personalizedSemesterId)).toBe(
+      `/aula/${lessonId}?trilha=${course.id}`,
+    );
+  }
+});
+
+it('inclui as aulas de apoio ao Kahoot e aos slides nas trilhas de Desenvolvimento Web', () => {
+  const web = courses.filter(
+    ({ id, modules }) =>
+      isSemesterCourse(id) && modules[0].title === 'Desenvolvimento de Softwares para Web',
+  );
+  expect(web.map(({ modules }) => modules[0].lessonIds[0])).toEqual(
+    expect.arrayContaining([
+      'como-a-web-funciona',
+      'node-e-express',
+      'tailwind-na-pratica',
+      'react-effects-e-refs',
+    ]),
+  );
 });

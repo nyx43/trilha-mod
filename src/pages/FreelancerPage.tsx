@@ -2,7 +2,17 @@ import { FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Review, ReviewCriterion, ReviewFields } from '../components/DeliveryReview';
 import MainLayout from '../components/layouts/MainLayout';
-import { bookingScenario } from '../freelancer/bookingScenario';
+import { developmentPath } from '../lessons/development';
+import { bookingEvolution, bookingScenario } from '../freelancer/bookingScenario';
+import {
+  CareerLensId,
+  careerProblemSolvingPath,
+  careerProfiles,
+  ProblemStageId,
+  SeniorityId,
+  seniorityLabels,
+  seniorityReferenceNote,
+} from '../freelancer/careerSkillsMap';
 import { bookingPath, bookingSteps, maxNoteLength, useBookingDraft } from '../freelancer/progress';
 import '../components/Guide/guide.css';
 import '../components/Lesson/lesson.css';
@@ -150,6 +160,82 @@ function ChangeExamples() {
   );
 }
 
+const stepStageFocus: Record<(typeof bookingSteps)[number]['id'], ProblemStageId> = {
+  briefing: 'entender',
+  'primeira-entrega': 'entregar',
+  mudanca: 'projetar',
+  'entrega-final': 'avaliar',
+};
+
+function LensPanel({
+  careerLens,
+  seniorityLevel,
+  stepId,
+  onCareer,
+  onSeniority,
+}: {
+  careerLens: CareerLensId;
+  seniorityLevel: SeniorityId;
+  stepId: (typeof bookingSteps)[number]['id'];
+  onCareer: (career: CareerLensId) => void;
+  onSeniority: (level: SeniorityId) => void;
+}) {
+  const profile = careerProfiles.find(({ id }) => id === careerLens) ?? careerProfiles[0];
+  const stageId = stepStageFocus[stepId];
+  const levelInfo = seniorityLabels[seniorityLevel];
+  const expected = profile.seniority[seniorityLevel];
+
+  return (
+    <section className="freelancer-lens-bar" aria-label="Lente de carreira e senioridade">
+      <div className="freelancer-meta-list">
+        <strong>Lente profissional nesta etapa</strong>
+        <div className="freelancer-chip-group" role="group" aria-label="Escolher carreira">
+          {careerProfiles.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="freelancer-chip"
+              aria-pressed={item.id === profile.id}
+              onClick={() => onCareer(item.id)}
+            >
+              {item.shortTitle}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="freelancer-meta-list">
+        <strong>Responsabilidade simulada</strong>
+        <div className="freelancer-chip-group" role="group" aria-label="Escolher nível">
+          {(Object.keys(seniorityLabels) as SeniorityId[]).map((level) => (
+            <button
+              key={level}
+              type="button"
+              className="freelancer-chip"
+              aria-pressed={level === seniorityLevel}
+              onClick={() => onSeniority(level)}
+            >
+              {seniorityLabels[level].title}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p className="guide-text">
+        <strong>Foco ({profile.shortTitle}):</strong> {profile.stageActions[stageId]}
+      </p>
+      <p className="guide-text">
+        <strong>Nível {levelInfo.title} · Autonomia e entregável:</strong> {expected.autonomy}{' '}
+        <em>Entregável esperado:</em> {expected.deliverables}
+      </p>
+      <p className="guide-text">
+        {seniorityReferenceNote}{' '}
+        <Link to={careerProblemSolvingPath}>Ver mapa completo por carreira e rubrica</Link>
+      </p>
+    </section>
+  );
+}
+
 export default function FreelancerPage() {
   const { etapa } = useParams();
   const navigate = useNavigate();
@@ -201,7 +287,7 @@ export default function FreelancerPage() {
         <nav className="guide-crumbs" aria-label="Você está em">
           <ol>
             <li>
-              <Link to="/aulas">Aulas</Link>
+              <Link to={developmentPath}>Em desenvolvimento</Link>
             </li>
             <li>Simulação freelancer</li>
             <li>Agenda de salas</li>
@@ -240,6 +326,14 @@ export default function FreelancerPage() {
           </p>
         )}
 
+        <LensPanel
+          careerLens={draft.careerLens ?? 'dev'}
+          seniorityLevel={draft.seniorityLevel ?? 'junior'}
+          stepId={step.id}
+          onCareer={(careerLens) => save({ careerLens })}
+          onSeniority={(seniorityLevel) => save({ seniorityLevel })}
+        />
+
         {step.id === 'briefing' && (
           <section className="freelancer-stack" aria-labelledby="freelancer-request">
             <div className="freelancer-panel">
@@ -271,6 +365,64 @@ export default function FreelancerPage() {
                 );
               })}
             </ul>
+            <div className="freelancer-panel">
+              <span className="freelancer-badge">{bookingEvolution.fictionalBadge}</span>
+              <h2>Investigue registros e perspectivas antes de codar</h2>
+              <p className="guide-text">{bookingEvolution.contextSummary}</p>
+              <table className="freelancer-cases">
+                <thead>
+                  <tr>
+                    <th scope="col">Tipo de ocorrência (2 semanas)</th>
+                    <th scope="col">Contagem</th>
+                    <th scope="col">Evidência observada</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {bookingEvolution.operationalRecords.map((item) => (
+                    <tr key={item.period}>
+                      <th scope="row">{item.period}</th>
+                      <td>{item.count}</td>
+                      <td>
+                        {item.detail} ({item.evidenceType})
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>O que cada pessoa envolvida relata</h3>
+              <ul className="freelancer-grid-cards">
+                {bookingEvolution.stakeholders.map((stakeholder) => (
+                  <li key={stakeholder.role} className="freelancer-panel">
+                    <strong>{stakeholder.role}</strong>
+                    <p className="guide-text">{stakeholder.view}</p>
+                  </li>
+                ))}
+              </ul>
+              <h3>Compare alternativas antes de programar</h3>
+              <div
+                className="freelancer-grid-cards"
+                role="group"
+                aria-label="Alternativas de solução"
+              >
+                {bookingEvolution.options.map((option) => (
+                  <div key={option.id} className="freelancer-panel">
+                    <strong>{option.title}</strong>
+                    <p className="guide-text">{option.fit}</p>
+                    <p className="guide-text">{option.tradeoff}</p>
+                    <button
+                      type="button"
+                      className="freelancer-chip"
+                      aria-pressed={draft.chosenOption === option.id}
+                      onClick={() => save({ chosenOption: option.id })}
+                    >
+                      {draft.chosenOption === option.id
+                        ? 'Alternativa selecionada'
+                        : 'Avaliar esta alternativa'}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
             <form
               className="freelancer-form"
               onSubmit={(event) => {
@@ -412,6 +564,61 @@ export default function FreelancerPage() {
               buttonLabel="Registrar entrega final"
               onSubmit={completeStep}
             />
+            <div className="freelancer-panel">
+              <span className="freelancer-badge">{bookingEvolution.fictionalBadge}</span>
+              <h2>Avaliar o efeito após o piloto e decidir</h2>
+              <p className="guide-text">{bookingEvolution.postPilot.baselineNote}</p>
+              <table className="freelancer-cases">
+                <thead>
+                  <tr>
+                    <th scope="col">Indicador</th>
+                    <th scope="col">Antes</th>
+                    <th scope="col">Piloto (2 sem.)</th>
+                    <th scope="col">Leitura crítica</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {bookingEvolution.postPilot.metrics.map((row) => (
+                    <tr key={row.indicator}>
+                      <th scope="row">{row.indicator}</th>
+                      <td>{row.before}</td>
+                      <td>{row.after}</td>
+                      <td>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Limitações e explicações alternativas</h3>
+              <ul className="guide-list">
+                {bookingEvolution.postPilot.limitations.map((limitation) => (
+                  <li key={limitation}>{limitation}</li>
+                ))}
+              </ul>
+              <h3>Decisão recomendada a partir das evidências</h3>
+              <div
+                className="freelancer-chip-group"
+                role="group"
+                aria-label="Decisão após o piloto"
+              >
+                {bookingEvolution.postPilot.decisions.map((decision) => (
+                  <button
+                    key={decision.id}
+                    type="button"
+                    className="freelancer-chip"
+                    aria-pressed={draft.pilotDecision === decision.id}
+                    onClick={() => save({ pilotDecision: decision.id })}
+                  >
+                    {decision.label}
+                  </button>
+                ))}
+              </div>
+              <Note
+                label="Justificativa e próximos passos pós-piloto (opcional)"
+                hint="Explique por que manter, ajustar, ampliar ou abandonar considerando os dados acima e suas limitações."
+                value={draft.pilotNotes ?? ''}
+                onChange={(pilotNotes) => save({ pilotNotes })}
+              />
+            </div>
           </section>
         )}
 
@@ -427,8 +634,8 @@ export default function FreelancerPage() {
             </Link>
           )}
           {submitted && !next && (
-            <Link className="lesson-button-quiet" to="/aulas">
-              Voltar para aulas
+            <Link className="lesson-button-quiet" to={developmentPath}>
+              Voltar para Em desenvolvimento
             </Link>
           )}
         </nav>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   PiArrowRight,
+  PiBookmarkSimple,
   PiBookmarkSimpleFill,
   PiBookOpenText,
   PiCheckBold,
@@ -47,8 +48,7 @@ export default function StudyingPage() {
         if (!lesson) return null;
         const record = store.lessons[lessonId];
         const recent = bookmarks.recentLessons[lessonId];
-        const preferredCourse = recent?.courseId ? findCourse(recent.courseId) : undefined;
-        const place = lessonPlace(lesson.id, preferredCourse?.id);
+        const place = lessonPlace(lesson.id, recent?.courseId);
         return { lesson, record, recent, course: place?.course };
       })
       .filter((item): item is NonNullable<typeof item> => Boolean(item))
@@ -204,7 +204,11 @@ export default function StudyingPage() {
                         }
                         onClick={() => toggleSavedLesson(lesson.id, course?.id)}
                       >
-                        <PiBookmarkSimpleFill aria-hidden="true" />
+                        {isSaved ? (
+                          <PiBookmarkSimpleFill aria-hidden="true" />
+                        ) : (
+                          <PiBookmarkSimple aria-hidden="true" />
+                        )}
                         <span>{isSaved ? 'Salva' : 'Salvar'}</span>
                       </button>
                     </li>

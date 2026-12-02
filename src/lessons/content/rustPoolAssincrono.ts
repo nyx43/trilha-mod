@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Uma importação pode receber milhares de registros. Combine um canal limitado com uma quantidade máxima de tarefas e trate encerramento como parte do fluxo, para que a equipe consiga verificar o que terminou e o que ainda aguarda processamento.',
   sections: [
     {
@@ -32,6 +33,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Num projeto novo, rode `cargo add tokio@1 --features macros,rt-multi-thread,sync,time`. Quando o `JoinSet` atinge duas tarefas, `join_next` coleta uma delas. O canal sinaliza fim quando os produtores fecham e a fila termina. Depois disso, colete os resultados restantes. Ordenamos os IDs apenas na apresentação, pois as tarefas podem concluir em ordens diferentes.',
+        },
+        {
+          type: 'text',
+          text: '`mpsc::channel` cria uma fila limitada. `send(...).await` espera vaga; `recv().await` produz `None` quando emissores fecharam e a fila esvaziou. `JoinSet` acompanha as tarefas do grupo. `join_next` coleta uma tarefa terminada e pode devolver erro se ela entrou em panic ou foi abortada. Faça a coleta final depois de sair do laço da fila.',
+        },
+        {
+          type: 'reveal',
+          question: 'O último envio aceito garante que seu resultado já foi coletado?',
+          answer:
+            'Não. A mensagem pode estar na fila ou em execução. Drene a recepção e depois colete as tarefas ainda registradas.',
         },
         {
           type: 'code',

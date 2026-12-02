@@ -1,20 +1,28 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  hook: 'Uma busca pode voltar vazia e a duração digitada pode ser inválida. Essas duas situações pedem respostas diferentes. Você vai representá-las nos tipos e escolher onde apresentar cada mensagem.',
+  revision: 2,
+  hook: "Rust não tem `null` nem exceções invisíveis. Quando um dado pode faltar (`Option<T>`) ou uma operação pode falhar (`Result<T, E>`), o compilador obriga você a tratar os dois casos. Antes de ler códigos com turbofish (`::<u32>`), `|_|`, `&'static str` e `?`, você vai desmontar cada símbolo.",
   sections: [
     {
       id: 'ausencia-com-option',
-      title: 'Represente a ausência de um valor',
+      title: 'Represente a ausência de um valor com Option<T>',
       blocks: [
         {
           type: 'text',
-          text: '`Option<T>` tem dois casos: `Some(valor)` e `None`. Ao usar `first` numa fatia, você recebe uma referência ao primeiro valor, se existir. Use `match` para lidar com as duas possibilidades, inclusive a lista vazia.',
+          text: 'Em outras linguagens, acessar um item ausente retorna `null`/`undefined` e pode quebrar mais tarde. Em Rust, `Option<T>` é um `enum` com apenas duas variantes:\n- **`Some(valor)`**: encontrou ou existe um dado do tipo `T` ali dentro;\n- **`None`**: está ausente (ex.: primeira aula de uma fatia vazia).\nMétodos seguros como `.first()` retornam `Option<&u32>`: o compilador não deixa você somar nem imprimir direto sem passar por `match` (ou `if let`) cobrindo o caso `None`.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Previsão PRIMM antes de executar: na chamada `mostrar_primeira(&[]);` passando uma fatia vazia, o programa quebra por índice inválido ou imprime `Catálogo vazio`?',
+          answer:
+            'Imprime `Catálogo vazio` sem quebrar! `duracoes.first()` devolve `None` em listas vazias em vez de acessar índice `0` diretamente.',
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'A mesma função aceita listas vazias e preenchidas',
+          caption: 'A mesma função trata fatias preenchidas (`Some`) e vazias (`None`)',
           code: `fn mostrar_primeira(duracoes: &[u32]) {
     match duracoes.first() {
         Some(minutos) => println!("Primeira aula: {minutos} minutos"),
@@ -83,11 +91,33 @@ fn main() {
     },
     {
       id: 'propagar-com-interrogacao',
-      title: 'Propague o erro e decida na borda do programa',
+      title: "Desmontando `::<u32>`, closure `|_|`, `&'static str` e `?`",
       blocks: [
         {
           type: 'text',
-          text: '`map_err` traduz o erro de conversão para a mensagem deste programa. O operador `?` extrai o valor em caso de sucesso ou retorna a falha da função imediatamente. A função continua depois do `?` apenas quando há um número válido. Deixe `main` decidir como apresentar a mensagem.',
+          text: 'Antes do próximo exemplo, entenda quatro notações novas peça por peça:\n- **Turbofish `.parse::<u32>()`**: `.parse()` sabe converter texto em vários tipos numéricos. Os dois pontos seguidos de `::<u32>` (apelidado de *turbofish*) dizem explicitamente: "converta este texto para `u32`".\n- **Closure mínima `|_| "..."`**: uma função anônima curta escrita entre barras verticais `|parametro| corpo`. O `_` (*wildcard*) indica "recebo o erro original do `parse`, mas não vou usar o objeto — só troco pela mensagem em português" dentro de `.map_err(...)`.\n- **`&\'static str`**: significa uma fatia de texto literal gravada direto dentro do binário, viva do início ao fim do programa (como `"use um número inteiro sem sinal"`).\n- **Operador `?` (no fim da expressão)**: atalho seguro sobre `Result`: se deu `Ok(valor)`, entrega `valor` para a variável; se deu `Err(erro)`, interrompe a função imediatamente retornando esse `Err` para quem chamou (só funciona em funções que retornam `Result` ou `Option`!).',
+        },
+        {
+          type: 'anatomy',
+          caption: 'Anatomia da validação e propagação de erro com `?`',
+          language: 'rust',
+          parts: [
+            {
+              text: "fn ler_duracao(entrada: &str) -> Result<u32, &'static str> {\n    ",
+              label: 'Contrato de retorno `Result<T, E>`',
+              note: "Promete devolver um inteiro `u32` em `Ok`, ou uma mensagem literal fixa (`&'static str`) em `Err`.",
+            },
+            {
+              text: 'let minutos = entrada.trim().parse::<u32>()\n        .map_err(|_| "use um número inteiro sem sinal")?;\n    ',
+              label: 'Turbofish + closure + operador `?`',
+              note: '`trim()` limpa bordas; `parse::<u32>()` tenta virar `u32`; `map_err(|_| ...)` traduz o erro técnico; `?` devolve `Err(...)` na hora se falhar, ou extrai o número para `minutos`.',
+            },
+            {
+              text: 'if minutos == 0 {\n        return Err("a duração precisa ser maior que zero");\n    }\n    Ok(minutos)\n}',
+              label: 'Regra de negócio + retorno `Ok`',
+              note: 'Com o número válido em mãos, rejeita `0` com `return Err(...)`; se passar, embrulha `minutos` em `Ok`.',
+            },
+          ],
         },
         {
           type: 'code',

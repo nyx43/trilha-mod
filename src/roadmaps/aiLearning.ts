@@ -18,6 +18,14 @@ interface AIPractice {
 }
 
 const practices: Record<Specialty, AIPractice> = {
+  fundamentos: {
+    task: 'explicar o comportamento de um código pequeno, um erro de caminho ou uma asserção antes de alterar o arquivo',
+    context: 'caminho atual (cwd), trecho curto sem dados privados e mensagem de erro completa',
+    verification:
+      'saída prevista bate com a observada no terminal e as asserções de borda continuam passando',
+    challenge:
+      'Preveja a saída antes de rodar e peça uma variação curta para testar seu entendimento.',
+  },
   frontend: {
     task: 'revisar um componente de interface e propor uma melhoria pequena de semântica, responsividade ou tratamento de erro',
     context: 'arquivos da interface que já existirem, comportamento esperado e problema observado',

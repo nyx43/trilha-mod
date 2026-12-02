@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'A normalização do catálogo passou a copiar todos os títulos em uma importação. Escolha uma interface que empreste os dados que já servem e produza um valor próprio somente quando a transformação exigir.',
   sections: [
     {
@@ -36,6 +37,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'A regra abaixo remove espaços das bordas e converte somente maiúsculas ASCII. Ela mantém os demais valores Unicode. `trim` devolve uma fatia, então entradas sem maiúsculas ASCII podem continuar emprestadas. Quando há conversão, `to_ascii_lowercase` produz uma String própria.',
+        },
+        {
+          type: 'text',
+          text: "`Cow<'_, str>` pode guardar uma referência ou um texto próprio. `trim` recorta a fatia sem copiar. Procure maiúsculas nos bytes ASCII antes de escolher o ramo. `to_ascii_lowercase` cria uma string com a alteração necessária; caracteres fora de ASCII permanecem. `Cow::Borrowed` mantém a ligação com a entrada, e `Cow::Owned` carrega a string produzida.",
+        },
+        {
+          type: 'reveal',
+          question: 'Qual variante espera para `  ação  ` e `  AÇÃO  `?',
+          answer:
+            'A primeira só recorta e fica emprestada. Na segunda, pelo menos o A inicial muda; sai uma string própria. Letras acentuadas maiúsculas permanecem neste contrato ASCII.',
         },
         {
           type: 'code',

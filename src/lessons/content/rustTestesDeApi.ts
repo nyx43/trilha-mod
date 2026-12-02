@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Um endpoint pode devolver a mensagem prevista e ainda deixar dados alterados. Automatize o contrato HTTP e a verificação do estado observado depois de cada resposta.',
   sections: [
     {
@@ -39,6 +40,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Crie o pacote com `cargo new catalogo --lib`. Use `cargo add axum@0.8`, `cargo add serde@1 --features derive`, `cargo add tokio@1 --dev --features macros,rt` e `cargo add tower@0.5 --dev --features util`. Cole o exemplo em `src/lib.rs` e execute `cargo test`. A origem de dados do laboratório é um mapa em memória.',
+        },
+        {
+          type: 'text',
+          text: '`ServiceExt::oneshot` entrega uma requisição ao roteador em memória e aguarda uma resposta, sem abrir porta. O construtor da requisição define método, caminho, cabeçalho e corpo do teste. Use um estado novo por caso. Verifique separadamente status e efeito persistido: uma resposta de erro ainda pode esconder uma escrita parcial.',
+        },
+        {
+          type: 'reveal',
+          question: 'Por que conferir só o status do lote inválido é insuficiente?',
+          answer:
+            'O handler pode devolver erro depois de gravar o primeiro item. Consulte o estado e compare com a fotografia inicial para comprovar atomicidade.',
         },
         {
           type: 'code',

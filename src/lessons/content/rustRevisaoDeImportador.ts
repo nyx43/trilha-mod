@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Um assistente sugeriu trocar todo o catálogo pelo lote recém-importado. A proposta compila e passa no caso de catálogo vazio. Examine o que ela altera quando já existem dados e prove a correção com uma entrada que a própria proposta deixou de testar.',
   sections: [
     {
@@ -38,6 +39,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'No teste abaixo, a aula registrada tem progresso e o lote tem um título novo. O segundo teste verifica um registro ausente e executa o mesmo lote duas vezes. Em um projeto criado com `cargo new catalogo --lib`, cole o código em `src/lib.rs`. Rode `cargo test`. Troque temporariamente o corpo da função por `*catalogo = novas` e veja as expectativas que falham.',
+        },
+        {
+          type: 'text',
+          text: 'No laço do lote, cada ID percorre dois caminhos. `iter_mut().find(...)` devolve uma referência mutável ao primeiro registro cujo ID coincide. Com `if let Some(atual)`, altere só o título e preserve o resto. Sem correspondência, `push` insere uma aula nova. A busca não cria uma cópia do registro encontrado.',
+        },
+        {
+          type: 'reveal',
+          question: 'Que estado o teste precisa conferir além do título novo?',
+          answer:
+            'O progresso do mesmo ID e o tamanho do catálogo. Atribuir um vetor novo pode imprimir o título certo e ainda apagar dados ou duplicar registros.',
         },
         {
           type: 'code',

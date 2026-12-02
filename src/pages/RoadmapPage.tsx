@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import MainLayout from '../components/layouts/MainLayout';
 import LearningWorkspace from '../components/LearningWorkspace';
+import { useStudyInterface } from '../learning/useStudyInterface';
 import { loadCatalog, roadmapTitles } from '../learning/loaders';
 import { RoadmapCatalog } from '../learning/types';
 import { useCatalogMetadata } from '../learning/useCatalogMetadata';
@@ -14,6 +15,7 @@ import { exportLocalNotesMarkdown } from '../offline/localStore';
 import { exportTextFile } from '../offline/backup';
 
 export default function RoadmapPage() {
+  const { minimal } = useStudyInterface();
   const offline = isOfflineApp();
   const { isAuthenticated, getAccessTokenSilently } = useAuth0();
   const { name } = useParams<{ name: string }>();
@@ -66,6 +68,7 @@ export default function RoadmapPage() {
         <LearningWorkspace
           key={catalog.id}
           catalog={catalog}
+          minimal={minimal}
           onExportNotes={offline || isAuthenticated ? exportNotes : undefined}
         />
       ) : state.name === name && state.error ? (

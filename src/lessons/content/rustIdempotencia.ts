@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'O cliente recebeu um timeout e enviou a mesma importação de novo. A primeira tentativa pode já ter confirmado. Modele uma chave de operação para reconhecer repetições e deixe o banco provar se o efeito e a confirmação aconteceram juntos.',
   sections: [
     {
@@ -33,6 +34,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Use `cargo add sqlx@0.8 --no-default-features --features runtime-tokio,sqlite` e `cargo add tokio@1 --features macros,rt-multi-thread`. Primeiro tente inserir a chave, protegida pelo banco. `rows_affected` indica se ela já existia. Uma falha ao escrever a aula reverte também a reserva da chave.',
+        },
+        {
+          type: 'text',
+          text: 'Uma restrição de unicidade protege a chave. A tentativa de inserção indica se esta execução reservou uma chave nova. Se ela já existe, leia os dados guardados e compare os parâmetros antes de decidir. A reserva e a escrita precisam pertencer à mesma transação para que uma falha deixe as duas sem efeito.',
+        },
+        {
+          type: 'reveal',
+          question: 'E se o cliente repetir a chave depois de perder a resposta original?',
+          answer:
+            'Com os mesmos dados, a operação já registrada pode ser reconhecida sem duplicar o efeito. Com dados diferentes, trate como conflito de contrato.',
         },
         {
           type: 'code',

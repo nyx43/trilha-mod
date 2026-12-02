@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'O catálogo já importa dados. Agora outro desenvolvedor precisa revisar sua mudança e o cliente quer conferir os resultados antes de usar a versão nova. Nesta aula, você prepara uma entrega com evidências de aceitação, testes reproduzíveis e um roteiro de volta.',
   sections: [
     {
@@ -59,6 +60,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Registre a versão do Rust, os comandos para preparar o banco e os dados usados. Para um aplicativo Cargo, inclua `Cargo.lock` no repositório e use `--locked` nas verificações que resolvem dependências. Rode no computador e use a mesma sequência na integração contínua. Instale os componentes `rustfmt` e `clippy` da ferramenta Rust usada no projeto.',
+        },
+        {
+          type: 'text',
+          text: '`set -eu` em um shell compatível encerra a sequência em falhas simples e acusa variáveis não definidas. `cargo fmt --all -- --check` verifica a formatação sem reescrever. `clippy --all-targets -- -D warnings` inclui alvos como testes e promove avisos a erros. `--locked` exige que o Cargo possa usar o lockfile sem atualizá-lo. Execute da pasta que contém o manifesto e registre qual etapa falhou.',
+        },
+        {
+          type: 'reveal',
+          question: 'Se a formatação passar e o teste de lote falhar, o que já foi demonstrado?',
+          answer:
+            'A formatação atende ao padrão. O comportamento do lote ainda falhou; isole o caso, compare o estado do banco e repita a matriz depois da correção.',
         },
         {
           type: 'code',

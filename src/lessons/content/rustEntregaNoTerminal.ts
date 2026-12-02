@@ -1,7 +1,8 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  hook: 'Você já sabe selecionar aulas que cabem no tempo disponível. Agora outra pessoa precisa rodar o programa, mudar o limite e verificar se o resultado respeita o combinado. Entregue uma interface de terminal com mensagens e testes reproduzíveis.',
+  revision: 2,
+  hook: 'Você já modela dados, trata erros (`Result`/`Option`) e escreve testes. Agora vai fechar o módulo iniciante entregando um programa real de linha de comando (CLI) reproduzível — decompondo `--` no Cargo, `env::args().skip(1)`, `ExitCode`, `eprintln!` e `let ... else` antes de rodar tudo no terminal.',
   sections: [
     {
       id: 'contrato-do-terminal',
@@ -42,16 +43,50 @@ export const content: LessonContent = {
     },
     {
       id: 'adaptador-de-terminal',
-      title: 'Leia argumentos e chame uma função de seleção',
+      title: 'Desmontando `env::args`, `--`, `let ... else`, `eprintln!` e `ExitCode`',
       blocks: [
         {
           type: 'text',
-          text: 'O `--` em `cargo run -- 20` separa as opções do Cargo dos argumentos do programa. `env::args()` inclui o nome do executável como primeiro item. `skip(1)` deixa os argumentos do usuário. `main` lê a entrada e apresenta o resultado. A função `selecionar` recebe dados e limite para que os testes possam chamá-la diretamente.',
+          text: 'Antes de compilar `src/main.rs`, veja cada peça da fronteira CLI (sem atalhos avançados ainda — os métodos de iteradores em cadeia ficarão para o módulo intermediário):\n- **`use std::{env, process::ExitCode};`**: chaves `{...}` agrupam duas importações vindas de `std` em uma única linha.\n- **`--` em `cargo run -- 20`**: avisa onde terminam as opções do Cargo e começam os argumentos entregues ao seu programa.\n- **`env::args().skip(1)`**: `env::args()` entrega o nome do executável como item 0; `.skip(1)` pula o item 0 e deixa só o que o usuário digitou.\n- **`let ... else`**: tenta casar um padrão (aqui `(Some(limite), None)`, isto é: exatamente 1 argumento válido e nenhum extra); se não bater, entra no bloco `else { ... }` **obrigado** a retornar ou sair da função.\n- **`eprintln!(...)` + `ExitCode::FAILURE`**: `eprintln!` envia a mensagem de erro para `stderr` (separada da saída útil `stdout`), e retornar `ExitCode::FAILURE` devolve código de saída diferente de `0` para o terminal e pipelines.\n- **`selecionar(aulas, limite)`**: mantém a regra num laço `for` explícito e testável com entrada e saída emprestadas (`&[Aula]` → `Vec<&Aula>`).',
+        },
+        {
+          type: 'anatomy',
+          caption: 'Anatomia da separação entre entrada CLI (main) e regra pura (selecionar)',
+          language: 'rust',
+          parts: [
+            {
+              text: 'use std::{env, process::ExitCode};\n\n',
+              label: 'Importação agrupada',
+              note: 'Traz `env` para ler argumentos e `ExitCode` para devolver status `0` ou falha.',
+            },
+            {
+              text: 'fn selecionar(aulas: &[Aula], limite: u32) -> Vec<&Aula> {\n    let mut encontradas = Vec::new();\n    for aula in aulas {\n        if aula.minutos <= limite {\n            encontradas.push(aula);\n        }\n    }\n    encontradas\n}\n\n',
+              label: 'Regra de negócio pura e legível',
+              note: 'Usa laço `for` já visto nas aulas anteriores: fácil de depurar e testar isoladamente.',
+            },
+            {
+              text: 'let mut argumentos = env::args().skip(1);\n',
+              label: 'Argumentos após o executável',
+              note: '`.next()` devolve `Option<String>` com o próximo argumento ou `None` se faltou.',
+            },
+            {
+              text: 'let (Some(limite), None) = (limite, argumentos.next()) else {\n    eprintln!("Uso: catalogo <limite em minutos>");\n    return ExitCode::FAILURE;\n};',
+              label: 'Validação com `let ... else`',
+              note: 'Exige exatamente 1 número válido e nenhum argumento sobrando; em qualquer falha escreve em `stderr` e devolve status de erro.',
+            },
+          ],
+        },
+        {
+          type: 'reveal',
+          question:
+            'Previsão PRIMM antes de executar: se você rodar `cargo run -- 20 30` (passando dois números em vez de um), o programa usa o 20 e ignora o 30 ou entra no `else` com mensagem de uso e status de falha?',
+          answer:
+            'Entra no `else` e devolve `ExitCode::FAILURE`! Porque `argumentos.next()` devolve `Some("30")`, que **não** casa com `(Some(limite), None)`. Validar argumentos extras evita silenciar erros de digitação do usuário.',
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'Programa completo em src/main.rs',
+          caption: 'Programa completo em src/main.rs usando apenas recursos deste módulo',
           code: `use std::{env, process::ExitCode};
 
 struct Aula {
@@ -60,12 +95,22 @@ struct Aula {
 }
 
 fn selecionar(aulas: &[Aula], limite: u32) -> Vec<&Aula> {
-    aulas.iter().filter(|aula| aula.minutos <= limite).collect()
+    let mut encontradas = Vec::new();
+    for aula in aulas {
+        if aula.minutos <= limite {
+            encontradas.push(aula);
+        }
+    }
+    encontradas
 }
 
 fn main() -> ExitCode {
     let mut argumentos = env::args().skip(1);
-    let limite = argumentos.next().and_then(|texto| texto.parse::<u32>().ok());
+    let primeiro = argumentos.next();
+    let limite = match primeiro {
+        Some(texto) => texto.trim().parse::<u32>().ok(),
+        None => None,
+    };
     let (Some(limite), None) = (limite, argumentos.next()) else {
         eprintln!("Uso: catalogo <limite em minutos>");
         return ExitCode::FAILURE;
@@ -88,7 +133,7 @@ fn main() -> ExitCode {
         },
         {
           type: 'text',
-          text: 'O `and_then` só tenta converter quando um argumento existe. `ok()` mantém o número se a conversão der certo e usa `None` para texto inválido. Para esta interface, os dois casos mostram a mesma mensagem de uso. O padrão `(Some(limite), None)` aceita um limite válido e nenhum segundo argumento. Na seleção, `iter` percorre referências, `filter` escolhe as aulas e `collect` junta o resultado num vetor.',
+          text: 'No `match primeiro`, tentamos converter apenas se o primeiro argumento existe; `.ok()` transforma o `Result<u32, _>` do `.parse::<u32>()` em `Option<u32>` (descartando o detalhe técnico do parse porque a CLI mostra a mesma mensagem de uso). Depois `let (Some(limite), None)` garante exatamente 1 número válido.',
         },
         {
           type: 'fill',
@@ -103,16 +148,16 @@ fn main() -> ExitCode {
     },
     {
       id: 'revisao-e-regressao',
-      title: 'Prove os critérios e deixe um roteiro para outra pessoa',
+      title: 'Prove os critérios com cargo test e deixe um roteiro reproduzível',
       blocks: [
         {
           type: 'text',
-          text: 'Os testes abaixo chamam a regra com dados controlados. Cole depois de `main`. Verifique o que o filtro devolve e confira separadamente os comandos da tabela para testar a interface. A anotação `#[test]` permite que Cargo descubra e rode essas funções.',
+          text: 'Nos testes de regressão abaixo, cole após `main` e rode `cargo test`. Repare que escrevemos um pequeno laço `for` para montar `titulos: Vec<&str>` — mantendo tudo dentro dos recursos estudados neste módulo antes dos adaptadores funcionais do módulo intermediário.',
         },
         {
           type: 'code',
           language: 'rust',
-          caption: 'Acrescente estes testes ao arquivo do terminal',
+          caption: 'Acrescente estes testes ao fim de src/main.rs',
           code: `#[test]
 fn preserva_a_ordem_e_inclui_o_limite() {
     let aulas = [
@@ -120,7 +165,11 @@ fn preserva_a_ordem_e_inclui_o_limite() {
         Aula { titulo: "B", minutos: 12 },
         Aula { titulo: "C", minutos: 21 },
     ];
-    let titulos: Vec<&str> = selecionar(&aulas, 20).iter().map(|aula| aula.titulo).collect();
+    let selecionadas = selecionar(&aulas, 20);
+    let mut titulos = Vec::new();
+    for aula in selecionadas {
+        titulos.push(aula.titulo);
+    }
     assert_eq!(titulos, vec!["A", "B"]);
 }
 

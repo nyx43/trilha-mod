@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Uma equipe com 900 testes pode estar menos protegida que outra com 200. Se a suíte leva 40 minutos, falha “de vez em quando” e ninguém sabe o que ela cobre, as pessoas param de olhar para o vermelho, e é aí que o bug passa. Decidir o que testar, em que nível, e como a CI mostra o resultado é o que transforma testes soltos em uma rede de segurança de verdade. É também uma das perguntas favoritas em entrevistas de QA: “como você montaria a estratégia de testes deste produto?”.',
   sections: [
     {
@@ -133,6 +134,17 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: '**Cobertura de código** é a porcentagem do código que foi executada enquanto os testes rodavam. A cobertura de **linhas** conta quais linhas rodaram; a de **ramos** (branches) conta se cada caminho de um `if` foi seguido, tanto o “sim” quanto o “não”.',
+        },
+        {
+          type: 'text',
+          text: 'Cobertura conta o código que foi executado, e uma asserção comprova a expectativa que foi escrita. Compare a execução de uma condição com a verificação do efeito. Um teste de mutação altera temporariamente a regra para descobrir se as asserções percebem a diferença.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Se a condição de frete muda de inclusiva para exclusiva, qual entrada revela a regressão?',
+          answer:
+            'O valor exatamente no limite. Um conjunto que cobre as linhas com valores muito acima e muito abaixo pode deixar esse defeito passar.',
         },
         {
           type: 'terminal',

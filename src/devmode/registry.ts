@@ -1,3 +1,4 @@
+import { forkRepositoryApiUrl } from '../config/site';
 import { DevComponentId } from './titles';
 
 export type SourceLanguage = 'tsx' | 'typescript' | 'css';
@@ -49,8 +50,6 @@ const progressSnapshot = source(
   'src/learning/progressSnapshot.ts',
   () => import('../learning/progressSnapshot.ts?raw'),
 );
-
-const github = 'https://api.github.com/repos/flaviojmendes/trilhainfo';
 
 export const registry: Record<DevComponentId, DevEntry> = {
   hero: {
@@ -126,7 +125,7 @@ export const registry: Record<DevComponentId, DevEntry> = {
       'Mostra números do projeto e caminhos para participar, incluindo as estrelas do GitHub.',
     notes: [
       'O número de estrelas vem da API pública do GitHub, sem autenticação. Ela aceita 60 requisições por hora por IP, por isso o resultado fica em cache por 12 horas.',
-      'O cache mora no `localStorage`, na chave `trilha:github-stars`, junto com o horário da consulta.',
+      'A chave `trilha:github-stars` no `localStorage` registra o repositório e o horário da consulta.',
       'Se a API falhar, o item some em vez de mostrar um erro: o resto do card continua útil.',
       'Um `AbortController` cancela a requisição se o componente sair da tela antes da resposta.',
     ],
@@ -144,11 +143,11 @@ export const registry: Record<DevComponentId, DevEntry> = {
     endpoints: [
       {
         method: 'GET',
-        url: github,
-        match: /api\.github\.com\/repos\/flaviojmendes\/trilhainfo/,
+        url: forkRepositoryApiUrl,
+        match: new RegExp('^' + forkRepositoryApiUrl.replace(/\./g, '\\.') + '$'),
         when: 'Quando o card aparece e não há cache válido.',
         detail: 'Usa só o campo `stargazers_count` da resposta.',
-        replay: github,
+        replay: forkRepositoryApiUrl,
       },
     ],
   },

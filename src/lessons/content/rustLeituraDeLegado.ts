@@ -1,6 +1,7 @@
 import type { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Você recebe um leitor antigo que funciona com os dados de teste e encerra quando chega uma linha incompleta. Comece reproduzindo a falha. Depois siga a entrada linha por linha e descubra por quanto tempo os dados devolvidos continuam válidos.',
   sections: [
     {
@@ -10,6 +11,16 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'O leitor usa linhas no formato `minutos:título`. Separe um caso que funciona e um que falha. Registre a entrada, o resultado esperado e o que você observou. Rode com `RUST_BACKTRACE=1 cargo run` em um shell como Bash para ver os quadros da pilha. Procure o quadro que aponta para seu código.',
+        },
+        {
+          type: 'text',
+          text: "Antes de rodar, siga a cadeia. `split_once(':')` busca o primeiro separador e devolve `Some((antes, depois))` quando encontra, ou `None` quando falta. `unwrap()` extrai a dupla ou encerra o programa com panic. Só depois `.1` escolhe o segundo campo e `trim()` retira espaços das bordas. No Bash, `RUST_BACKTRACE=1` define a variável de ambiente só para o comando seguinte.",
+        },
+        {
+          type: 'reveal',
+          question: 'Qual linha chega a `trim` no programa abaixo?',
+          answer:
+            'A linha com separador. Na outra, `unwrap` encontra `None` e interrompe a execução antes de escolher o segundo campo.',
         },
         {
           type: 'code',
@@ -93,6 +104,16 @@ fn main() {
         {
           type: 'text',
           text: "No leitor original, há uma única referência na entrada. Rust consegue inferir que a fatia retornada fica limitada ao empréstimo dessa entrada. Quando uma função pode devolver uma fatia de dois textos diferentes, indique uma duração comum com `'a`. O compilador verifica se ambos os empréstimos duram o bastante para cada uso do retorno.",
+        },
+        {
+          type: 'text',
+          text: "Leia `<'a>` como o nome da relação entre empréstimos. `&'a str` liga a entrada ou a saída a essa relação. O retorno precisa caber no trecho em que ambas as entradas permanecem válidas. `map(|(_, titulo)| ...)` transforma o conteúdo de `Some`: a função curta entre barras recebe a dupla, descarta o primeiro campo com `_` e limpa o título. `filter` elimina título vazio e `unwrap_or` usa a alternativa quando sobra `None`.",
+        },
+        {
+          type: 'reveal',
+          question: 'O que muda entre as entradas `15: Cargo ` e `15:   `?',
+          answer:
+            'A primeira devolve a fatia `Cargo`. Na segunda, `trim` produz texto vazio, `filter` o descarta e o retorno vem do texto padrão.',
         },
         {
           type: 'code',

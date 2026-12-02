@@ -1,6 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Em boa parte dos processos para vagas de entrada, em frontend, backend, dados, DevOps ou QA, chega a hora do desafio técnico: um pequeno projeto para fazer em casa ou um exercício ao vivo com a equipe. É a etapa em que você mais se parece com quem já trabalha ali, e por isso é a que mais conta. Nesta aula você aprende a ler o enunciado, cortar escopo, entregar algo que se explica sozinho e aproveitar a conversa final para avaliar a empresa também.',
   sections: [
     {
@@ -73,6 +74,17 @@ export const content: LessonContent = {
       id: 'ler-o-enunciado',
       title: 'Ler o enunciado e cuidar do tempo',
       blocks: [
+        {
+          type: 'text',
+          text: 'Antes de abrir o editor para programar um desafio de casa (**take-home**), separe o texto em quatro gavetas: **entrada e saída esperadas**, **regras obrigatórias** (sem elas a entrega é reprovada), **tratamento de falhas/limites** e **diferenciais opcionais**. Só depois de isolar o mínimo obrigatório você decide o que cabe no tempo estimado.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Previsão antes de ler o exemplo real abaixo: se um enunciado pede “validar 8 dígitos com ou sem hífen, tratar CEP inexistente e entrega com README” e traz “Histórico e Docker” como diferenciais, qual item derruba a avaliação se ficar pela metade?',
+          answer:
+            'Deixar de tratar CEP inválido/inexistente ou entregar sem README de execução. Diferenciais sem o núcleo obrigatório funcionando e testável contam contra em vez de ajudar.',
+        },
         {
           type: 'code',
           language: 'text',

@@ -1,6 +1,7 @@
 import { loadCatalog } from '../learning/loaders';
 import { courseLessons, courses, lessons, lessonsByGroup } from '.';
 import { COURSE_COUNT, LESSON_COUNT } from './counts';
+import { isSemesterCourse, personalizedSemesterId } from './personalized';
 import { LessonBlock, LessonContent, scoredBlockTypes } from './types';
 import { parseFill } from './tools';
 
@@ -110,7 +111,10 @@ describe('Aulas', () => {
   });
 
   it('ensinam assuntos que existem em alguma trilha', async () => {
-    const catalogs = await Promise.all(courses.map((course) => loadCatalog(course.id)));
+    const catalogIds = new Set(
+      courses.map(({ id }) => (isSemesterCourse(id) ? personalizedSemesterId : id)),
+    );
+    const catalogs = await Promise.all([...catalogIds].map(loadCatalog));
     const groups = new Set(catalogs.flatMap((catalog) => Object.keys(catalog?.groups || {})));
     expect(Object.keys(lessonsByGroup()).filter((groupId) => !groups.has(groupId))).toEqual([]);
   });

@@ -95,3 +95,108 @@ export const bookingScenario = {
     { reservation: 'Sala B, 14:30–15:30', before: 'Aceita', after: 'Aceita' },
   ],
 } as const;
+
+export const bookingEvolution = {
+  fictionalBadge: 'Dados fictícios para estudo',
+  contextSummary:
+    'Registros simulados de duas semanas no estúdio (64 pedidos totais) revelam que o pedido inicial mistura três problemas diferentes. Separe fato observado de hipótese antes de escolher código ou mudança de processo.',
+  operationalRecords: [
+    {
+      period: 'Sem. 1–2 · Conflito simultâneo',
+      count: '4 ocorrências (6,3%)',
+      detail: 'Duas atendentes agendaram a Sala A no mesmo horário em planilhas locais diferentes.',
+      evidenceType: 'Fato registrado na agenda',
+    },
+    {
+      period: 'Sem. 1–2 · Atraso por preparo',
+      count: '7 ocorrências (10,9%)',
+      detail: 'Sala ocupada até 15:00 e novo grupo entrando às 15:00 causava espera na recepção.',
+      evidenceType: 'Observação da instrutora e recepção',
+    },
+    {
+      period: 'Sem. 1–2 · Confirmação tardia',
+      count: '3 ocorrências (4,7%)',
+      detail:
+        'Pedido enviado por WhatsApp à noite só era lido no dia seguinte quando outra sala já tinha sido prometida.',
+      evidenceType: 'Hipótese sustentada por mensagens',
+    },
+  ],
+  stakeholders: [
+    {
+      role: 'Recepção (executa no dia a dia)',
+      view: 'Precisa ver rapidamente o que está livre sem alternar entre três abas nem decorar regras de cor.',
+    },
+    {
+      role: 'Instrutoras (usam o espaço)',
+      view: 'Precisam de 10 minutos entre aulas para arrumar o estúdio sem interromper o atendimento na porta.',
+    },
+    {
+      role: 'Coordenação (paga e decide)',
+      view: 'Quer reduzir retrabalho em 15 dias sem contratar ferramenta cara nem depender de suporte técnico constante.',
+    },
+  ],
+  options: [
+    {
+      id: 'processo-agenda',
+      title: '1. Ajuste de processo + agenda única compartilhada',
+      fit: 'Baixo custo · implantação imediata (1–2 dias)',
+      tradeoff:
+        'Ataca rapidamente o preparo de 10 min por norma interna, mas não impede digitação humana em horário conflitante.',
+    },
+    {
+      id: 'formulario-planilha',
+      title: '2. Formulário + planilha com validação simples',
+      fit: 'Custo baixo · protótipo em 3–5 dias',
+      tradeoff:
+        'Centraliza pedidos noturnos com histórico, porém exige conferência contra concorrência simultânea e falha com edição manual.',
+    },
+    {
+      id: 'app-web-dedicado',
+      title: '3. Aplicação web dedicada (API + banco + regra de conflito)',
+      fit: 'Custo/manutenção maiores · bloqueio automático confiável',
+      tradeoff:
+        'Impede sobreposição e garante intervalo de 10 min no servidor; só compensa se houver persistência real e plano de contingência.',
+    },
+    {
+      id: 'piloto-1-semana',
+      title: '4. Piloto controlado de 1 semana antes de construir',
+      fit: 'Reduz incerteza · coleta linha de base',
+      tradeoff:
+        'Atrasa a construção final em 7 dias, mas prova se confirmação tardia ou preparo domina antes de investir em software.',
+    },
+  ],
+  postPilot: {
+    baselineNote:
+      'Dados fictícios para estudo comparando duas semanas antes do piloto (64 pedidos) e duas semanas durante o piloto (58 pedidos) com bloqueio automático + intervalo de 10 min:',
+    metrics: [
+      {
+        indicator: 'Reservas com sobreposição direta',
+        before: '4 em 64 (6,3%)',
+        after: '0 em 58 (0,0%)',
+        note: 'Eliminado pela trava no servidor.',
+      },
+      {
+        indicator: 'Atrasos por falta de preparo',
+        before: '7 em 64 (10,9%)',
+        after: '1 em 58 (1,7%)',
+        note: 'Restou 1 caso por troca de sala combinada verbalmente fora da ferramenta.',
+      },
+      {
+        indicator: 'Pedidos perdidos por demora no WhatsApp',
+        before: '3 em 64 (4,7%)',
+        after: '3 em 58 (5,2%)',
+        note: 'Não caiu: o formulário único ainda não envia confirmação automática noturna.',
+      },
+    ],
+    limitations: [
+      'Volume ligeiramente menor nas semanas do piloto (58 vs 64 pedidos) por feriado local.',
+      'Combinações verbais fora da agenda continuam criando pontos cegos se não forem registradas.',
+    ],
+    decisions: [
+      { id: 'manter', label: 'Manter como está e monitorar mais 2 semanas' },
+      { id: 'ajustar', label: 'Ajustar: registrar trocas de sala e envio de confirmação' },
+      { id: 'ampliar', label: 'Ampliar para todas as unidades após corrigir o fluxo de WhatsApp' },
+      { id: 'abandonar', label: 'Abandonar a aplicação e retornar para agenda simples' },
+    ],
+  },
+} as const;

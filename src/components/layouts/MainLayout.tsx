@@ -1,16 +1,21 @@
 import { Link } from 'react-router-dom';
+import { forkRepositoryUrl } from '../../config/site';
 import { DevFlip } from '../../devmode/DevFlip';
 import { DevModeToggle } from '../../devmode/DevModeControls';
 import { getContentVersion, isOfflineApp } from '../../runtime/mode';
+import { personalizedPath } from '../../lessons/personalized';
+import { developmentPath } from '../../lessons/development';
 import Header from '../Header';
+import { useStudyInterface } from '../../learning/useStudyInterface';
 
 type Props = {
   children?: React.ReactNode;
 };
 
 export default function MainLayout({ children }: Props) {
+  const { minimal } = useStudyInterface();
   return (
-    <div className="site-shell">
+    <div className="site-shell" data-interface={minimal ? 'minimal' : 'classic'}>
       <a href="#main-content" className="site-skip-link">
         Pular para o conteúdo
       </a>
@@ -40,10 +45,10 @@ export default function MainLayout({ children }: Props) {
                   <Link to="/estudando">Estudando</Link>
                 </li>
                 <li>
-                  <Link to="/aulas/o-que-estudar">O que estudar</Link>
+                  <Link to={personalizedPath}>Personalizado</Link>
                 </li>
                 <li>
-                  <Link to="/percurso/api-react-tailwind">Percurso Web</Link>
+                  <Link to={developmentPath}>Em desenvolvimento</Link>
                 </li>
                 <li>
                   <Link to="/guias">Guias</Link>
@@ -52,12 +57,8 @@ export default function MainLayout({ children }: Props) {
                   <Link to="/blog">Blog</Link>
                 </li>
                 <li>
-                  <a
-                    href="https://github.com/flaviojmendes/trilhainfo"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Código no Github
+                  <a href={forkRepositoryUrl} target="_blank" rel="noreferrer">
+                    Código no GitHub
                   </a>
                 </li>
               </ul>

@@ -54,6 +54,16 @@ As 11 aulas de 26.2 têm 445 clipes por voz, em Santa e Dora. O catálogo de nar
 | `Aula 5 - Capture the Bug - desafios Django.zip`, `_[V2 - 2026] ... (2).pdf`, `_[V2 - 2026] ... (8).pdf` (Monólito × Microsserviços), `_[V2 - 2026] ... (6).pdf` (Lab React + Django), `catalogo-games-main.zip` | Arquitetura MVT/DRF no Django, integração full-stack React + Django (`catalogo-games`), desafios de depuração (*Capture the Bug*), decisão Monólito Modular vs Microsserviços. | **Criar** | [`web-django-arquitetura-e-depuracao`](../src/lessons/content/webDjangoDepuracao.ts) (+ continuidade para CORS, N+1 ORM, paginação, validação server-side e observabilidade) |
 | `_[V2 - 2026] ... .pdf` (RabbitMQ), `UGB-rabbitmq-main.zip` | Comunicação síncrona vs assíncrona, AMQP, Producer → Exchange (Direct/Topic/Fanout) → Queue → Consumer, desacoplamento. | **Criar** | [`web-mensageria-rabbitmq-e-eventos`](../src/lessons/content/webMensageriaRabbitmq.ts) (+ continuidade para ACK/NACK, Dead Letter Queue, idempotência, Transactional Outbox e Redis cache) |
 
+#### Revisão da prova de dezembro
+
+| Material | Onde estudar e praticar |
+| --- | --- |
+| Kahoot, questões de Node/NPM e camadas. Aula 2, pp. 33–43. | [Node.js e Express](../src/lessons/content/nodeEExpress.ts) tem a sequência de comandos e um cadastro rastreado por Controller, Service e Repository. |
+| Kahoot, questões de CRUD. Aulas 3 e 4, pp. 24–30 e 33–46. | [API REST e contratos](../src/lessons/content/apiRestEContratos.ts) mapeia as quatro operações a um único recurso e apresenta os princípios REST trabalhados nos slides. |
+| Kahoot, questões de Tailwind. Slides de Tailwind, pp. 5–17. | [Tailwind na prática](../src/lessons/content/tailwindNaPratica.ts) trabalha a escala de espaçamento, o pixel imediatamente anterior ao breakpoint e o uso de valores arbitrários. |
+| Kahoot, questões de arquitetura. Slides da aula 8, pp. 3–17. React, pp. 11–15, e Lab React + Django, pp. 3–5. | [Django e arquitetura](../src/lessons/content/webDjangoDepuracao.ts) compara autonomia de deploy e escala. A seção do laboratório progride de GET a POST e DELETE e verifica a atualização pelo estado. [Effects e refs](../src/lessons/content/reactEffectsERefs.ts) detalha dependências e limpeza. |
+| Kahoot, questões de comunicação, filas e ACK. Slides de RabbitMQ, pp. 4–30 e 32–38. | [Mensageria assíncrona](../src/lessons/content/webMensageriaRabbitmq.ts) começa pelo fluxo da mensagem, segue para as contas de fila e FIFO em paralelo e distingue as duas confirmações. Os exercícios de ACK e as variações numéricas são complementos aos slides. |
+
 ---
 
 ### 2.4 `[26.2] ENGENHARIA DE REQUISITOS DE SOFTWARES` — 26 arquivos

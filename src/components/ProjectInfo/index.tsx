@@ -21,7 +21,6 @@ const featured = ['urlToPage', 'httpApis', 'sqlJoins', 'testTypes', 'gitDaily', 
   .map(findGuide)
   .filter((guide): guide is GuideMeta => Boolean(guide));
 
-const repository = UPSTREAM_REPOSITORY_URL;
 const trails = Object.keys(roadmapTitles).length;
 
 const ways: Array<{
@@ -88,9 +87,11 @@ export default function ProjectInfo() {
               <p className="home-eyebrow">Código aberto</p>
               <h2 id="open-title">Feita em código aberto, por quem estuda e ensina</h2>
               <p>
-                A Trilha Info nasceu em junho de 2022 para organizar conteúdos gratuitos em
-                português para quem quer entrar na área de tecnologia. Todo o currículo está no
-                GitHub, e qualquer pessoa pode propor melhorias.
+                O Trilha Mod é uma versão da{' '}
+                <a href={UPSTREAM_REPOSITORY_URL} target="_blank" rel="noreferrer">
+                  Trilha Info, o projeto original
+                </a>
+                . Aulas interativas, projetos e práticas estão no repositório do Trilha Mod.
               </p>
               <dl className="open-stats">
                 <div>
@@ -117,14 +118,19 @@ export default function ProjectInfo() {
                 </div>
               </dl>
               <div className="open-actions">
-                <a className="open-primary" href={repository} target="_blank" rel="noreferrer">
+                <a
+                  className="open-primary"
+                  href={forkRepositoryUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   <PiGithubLogo aria-hidden="true" />
                   Ver no GitHub
                   <span className="sr-only"> (abre em nova aba)</span>
                 </a>
                 <a
                   className="open-secondary"
-                  href={`${repository}`}
+                  href={forkRepositoryUrl}
                   target="_blank"
                   rel="noreferrer"
                 >

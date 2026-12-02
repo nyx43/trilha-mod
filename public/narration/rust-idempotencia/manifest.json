@@ -9,14 +9,14 @@
     "santa",
     "dora"
   ],
-  "generatedAt": "2026-11-25T03:01:00.928808+00:00",
+  "generatedAt": "2026-11-30T10:47:17.261432+00:00",
   "totalDurationMs": {
-    "santa": 220900,
-    "dora": 213900
+    "santa": 258730,
+    "dora": 250155
   },
   "totalBytes": {
-    "santa": 1784640,
-    "dora": 1728576
+    "santa": 2089344,
+    "dora": 2020608
   },
   "clips": [
     {
@@ -3579,13 +3579,1344 @@
     {
       "id": "reservar-e-confirmar:1",
       "sectionId": "reservar-e-confirmar",
+      "kind": "prose",
+      "label": "Parágrafo",
+      "textHash": "e1c2980f1aa248131483a2cec6dffc316cfa25128c34a5fc376dbaeb3023f117",
+      "clipKey": "4bf6ff2843bb5f67e245ef61",
+      "audio": {
+        "santa": {
+          "src": "santa/reservar-e-confirmar__1.mp3",
+          "durationMs": 22210,
+          "bytes": 178368,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 3,
+              "startMs": 285,
+              "endMs": 460
+            },
+            {
+              "field": "text",
+              "from": 4,
+              "to": 13,
+              "startMs": 510,
+              "endMs": 1110
+            },
+            {
+              "field": "text",
+              "from": 14,
+              "to": 16,
+              "startMs": 1135,
+              "endMs": 1210
+            },
+            {
+              "field": "text",
+              "from": 17,
+              "to": 26,
+              "startMs": 1235,
+              "endMs": 1935
+            },
+            {
+              "field": "text",
+              "from": 27,
+              "to": 34,
+              "startMs": 1985,
+              "endMs": 2460
+            },
+            {
+              "field": "text",
+              "from": 35,
+              "to": 36,
+              "startMs": 2510,
+              "endMs": 2560
+            },
+            {
+              "field": "text",
+              "from": 37,
+              "to": 42,
+              "startMs": 2660,
+              "endMs": 3160
+            },
+            {
+              "field": "text",
+              "from": 44,
+              "to": 45,
+              "startMs": 3715,
+              "endMs": 3765
+            },
+            {
+              "field": "text",
+              "from": 46,
+              "to": 55,
+              "startMs": 3815,
+              "endMs": 4490
+            },
+            {
+              "field": "text",
+              "from": 56,
+              "to": 58,
+              "startMs": 4515,
+              "endMs": 4590
+            },
+            {
+              "field": "text",
+              "from": 59,
+              "to": 67,
+              "startMs": 4615,
+              "endMs": 5090
+            },
+            {
+              "field": "text",
+              "from": 68,
+              "to": 74,
+              "startMs": 5115,
+              "endMs": 5890
+            },
+            {
+              "field": "text",
+              "from": 75,
+              "to": 77,
+              "startMs": 5990,
+              "endMs": 6065
+            },
+            {
+              "field": "text",
+              "from": 78,
+              "to": 82,
+              "startMs": 6090,
+              "endMs": 6290
+            },
+            {
+              "field": "text",
+              "from": 83,
+              "to": 91,
+              "startMs": 6315,
+              "endMs": 6940
+            },
+            {
+              "field": "text",
+              "from": 92,
+              "to": 100,
+              "startMs": 6990,
+              "endMs": 7515
+            },
+            {
+              "field": "text",
+              "from": 101,
+              "to": 104,
+              "startMs": 7540,
+              "endMs": 7690
+            },
+            {
+              "field": "text",
+              "from": 105,
+              "to": 110,
+              "startMs": 7790,
+              "endMs": 8090
+            },
+            {
+              "field": "text",
+              "from": 111,
+              "to": 115,
+              "startMs": 8140,
+              "endMs": 8615
+            },
+            {
+              "field": "text",
+              "from": 117,
+              "to": 119,
+              "startMs": 9170,
+              "endMs": 9245
+            },
+            {
+              "field": "text",
+              "from": 120,
+              "to": 123,
+              "startMs": 9270,
+              "endMs": 9445
+            },
+            {
+              "field": "text",
+              "from": 124,
+              "to": 126,
+              "startMs": 9495,
+              "endMs": 9620
+            },
+            {
+              "field": "text",
+              "from": 127,
+              "to": 133,
+              "startMs": 9645,
+              "endMs": 10295
+            },
+            {
+              "field": "text",
+              "from": 135,
+              "to": 139,
+              "startMs": 10420,
+              "endMs": 10670
+            },
+            {
+              "field": "text",
+              "from": 140,
+              "to": 142,
+              "startMs": 10695,
+              "endMs": 10795
+            },
+            {
+              "field": "text",
+              "from": 143,
+              "to": 148,
+              "startMs": 10845,
+              "endMs": 11145
+            },
+            {
+              "field": "text",
+              "from": 149,
+              "to": 158,
+              "startMs": 11195,
+              "endMs": 11945
+            },
+            {
+              "field": "text",
+              "from": 159,
+              "to": 160,
+              "startMs": 11995,
+              "endMs": 12020
+            },
+            {
+              "field": "text",
+              "from": 161,
+              "to": 168,
+              "startMs": 12070,
+              "endMs": 12520
+            },
+            {
+              "field": "text",
+              "from": 169,
+              "to": 171,
+              "startMs": 12545,
+              "endMs": 12645
+            },
+            {
+              "field": "text",
+              "from": 172,
+              "to": 182,
+              "startMs": 12695,
+              "endMs": 13270
+            },
+            {
+              "field": "text",
+              "from": 183,
+              "to": 188,
+              "startMs": 13320,
+              "endMs": 13645
+            },
+            {
+              "field": "text",
+              "from": 189,
+              "to": 191,
+              "startMs": 13670,
+              "endMs": 13745
+            },
+            {
+              "field": "text",
+              "from": 192,
+              "to": 199,
+              "startMs": 13795,
+              "endMs": 14545
+            },
+            {
+              "field": "text",
+              "from": 201,
+              "to": 202,
+              "startMs": 15100,
+              "endMs": 15175
+            },
+            {
+              "field": "text",
+              "from": 203,
+              "to": 210,
+              "startMs": 15225,
+              "endMs": 15775
+            },
+            {
+              "field": "text",
+              "from": 211,
+              "to": 212,
+              "startMs": 15825,
+              "endMs": 15875
+            },
+            {
+              "field": "text",
+              "from": 213,
+              "to": 214,
+              "startMs": 15900,
+              "endMs": 15950
+            },
+            {
+              "field": "text",
+              "from": 215,
+              "to": 222,
+              "startMs": 15975,
+              "endMs": 16500
+            },
+            {
+              "field": "text",
+              "from": 223,
+              "to": 231,
+              "startMs": 16550,
+              "endMs": 17025
+            },
+            {
+              "field": "text",
+              "from": 232,
+              "to": 241,
+              "startMs": 17075,
+              "endMs": 17650
+            },
+            {
+              "field": "text",
+              "from": 242,
+              "to": 243,
+              "startMs": 17675,
+              "endMs": 18100
+            },
+            {
+              "field": "text",
+              "from": 244,
+              "to": 249,
+              "startMs": 18175,
+              "endMs": 18500
+            },
+            {
+              "field": "text",
+              "from": 250,
+              "to": 259,
+              "startMs": 18550,
+              "endMs": 19150
+            },
+            {
+              "field": "text",
+              "from": 260,
+              "to": 264,
+              "startMs": 19200,
+              "endMs": 19325
+            },
+            {
+              "field": "text",
+              "from": 265,
+              "to": 268,
+              "startMs": 19350,
+              "endMs": 19400
+            },
+            {
+              "field": "text",
+              "from": 269,
+              "to": 272,
+              "startMs": 19425,
+              "endMs": 19575
+            },
+            {
+              "field": "text",
+              "from": 273,
+              "to": 278,
+              "startMs": 19650,
+              "endMs": 19950
+            },
+            {
+              "field": "text",
+              "from": 279,
+              "to": 284,
+              "startMs": 20000,
+              "endMs": 20550
+            },
+            {
+              "field": "text",
+              "from": 285,
+              "to": 287,
+              "startMs": 20650,
+              "endMs": 20825
+            },
+            {
+              "field": "text",
+              "from": 288,
+              "to": 292,
+              "startMs": 20875,
+              "endMs": 21100
+            },
+            {
+              "field": "text",
+              "from": 293,
+              "to": 296,
+              "startMs": 21175,
+              "endMs": 21400
+            },
+            {
+              "field": "text",
+              "from": 297,
+              "to": 303,
+              "startMs": 21425,
+              "endMs": 22025
+            }
+          ],
+          "normalizedScript": "Uma restrição de unicidade protege a chave\nA tentativa de inserção indica se esta execução reservou uma chave nova\nSe ela já existe leia os dados guardados e compare os parâmetros antes de decidir\nA reserva e a escrita precisam pertencer à mesma transação para que uma falha deixe as duas sem efeito"
+        },
+        "dora": {
+          "src": "dora/reservar-e-confirmar__1.mp3",
+          "durationMs": 21560,
+          "bytes": 173184,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "text",
+              "from": 0,
+              "to": 3,
+              "startMs": 285,
+              "endMs": 460
+            },
+            {
+              "field": "text",
+              "from": 4,
+              "to": 13,
+              "startMs": 510,
+              "endMs": 1085
+            },
+            {
+              "field": "text",
+              "from": 14,
+              "to": 16,
+              "startMs": 1110,
+              "endMs": 1185
+            },
+            {
+              "field": "text",
+              "from": 17,
+              "to": 26,
+              "startMs": 1210,
+              "endMs": 1910
+            },
+            {
+              "field": "text",
+              "from": 27,
+              "to": 34,
+              "startMs": 1960,
+              "endMs": 2410
+            },
+            {
+              "field": "text",
+              "from": 35,
+              "to": 36,
+              "startMs": 2460,
+              "endMs": 2510
+            },
+            {
+              "field": "text",
+              "from": 37,
+              "to": 42,
+              "startMs": 2585,
+              "endMs": 3060
+            },
+            {
+              "field": "text",
+              "from": 44,
+              "to": 45,
+              "startMs": 3615,
+              "endMs": 3665
+            },
+            {
+              "field": "text",
+              "from": 46,
+              "to": 55,
+              "startMs": 3715,
+              "endMs": 4390
+            },
+            {
+              "field": "text",
+              "from": 56,
+              "to": 58,
+              "startMs": 4415,
+              "endMs": 4490
+            },
+            {
+              "field": "text",
+              "from": 59,
+              "to": 67,
+              "startMs": 4515,
+              "endMs": 4990
+            },
+            {
+              "field": "text",
+              "from": 68,
+              "to": 74,
+              "startMs": 5015,
+              "endMs": 5740
+            },
+            {
+              "field": "text",
+              "from": 75,
+              "to": 77,
+              "startMs": 5840,
+              "endMs": 5915
+            },
+            {
+              "field": "text",
+              "from": 78,
+              "to": 82,
+              "startMs": 5940,
+              "endMs": 6140
+            },
+            {
+              "field": "text",
+              "from": 83,
+              "to": 91,
+              "startMs": 6165,
+              "endMs": 6765
+            },
+            {
+              "field": "text",
+              "from": 92,
+              "to": 100,
+              "startMs": 6815,
+              "endMs": 7240
+            },
+            {
+              "field": "text",
+              "from": 101,
+              "to": 104,
+              "startMs": 7265,
+              "endMs": 7415
+            },
+            {
+              "field": "text",
+              "from": 105,
+              "to": 110,
+              "startMs": 7490,
+              "endMs": 7740
+            },
+            {
+              "field": "text",
+              "from": 111,
+              "to": 115,
+              "startMs": 7790,
+              "endMs": 8240
+            },
+            {
+              "field": "text",
+              "from": 117,
+              "to": 119,
+              "startMs": 8795,
+              "endMs": 8870
+            },
+            {
+              "field": "text",
+              "from": 120,
+              "to": 123,
+              "startMs": 8895,
+              "endMs": 9070
+            },
+            {
+              "field": "text",
+              "from": 124,
+              "to": 126,
+              "startMs": 9120,
+              "endMs": 9245
+            },
+            {
+              "field": "text",
+              "from": 127,
+              "to": 133,
+              "startMs": 9270,
+              "endMs": 9970
+            },
+            {
+              "field": "text",
+              "from": 135,
+              "to": 139,
+              "startMs": 10120,
+              "endMs": 10345
+            },
+            {
+              "field": "text",
+              "from": 140,
+              "to": 142,
+              "startMs": 10370,
+              "endMs": 10445
+            },
+            {
+              "field": "text",
+              "from": 143,
+              "to": 148,
+              "startMs": 10495,
+              "endMs": 10795
+            },
+            {
+              "field": "text",
+              "from": 149,
+              "to": 158,
+              "startMs": 10845,
+              "endMs": 11495
+            },
+            {
+              "field": "text",
+              "from": 159,
+              "to": 160,
+              "startMs": 11545,
+              "endMs": 11570
+            },
+            {
+              "field": "text",
+              "from": 161,
+              "to": 168,
+              "startMs": 11620,
+              "endMs": 12020
+            },
+            {
+              "field": "text",
+              "from": 169,
+              "to": 171,
+              "startMs": 12045,
+              "endMs": 12145
+            },
+            {
+              "field": "text",
+              "from": 172,
+              "to": 182,
+              "startMs": 12195,
+              "endMs": 12770
+            },
+            {
+              "field": "text",
+              "from": 183,
+              "to": 188,
+              "startMs": 12820,
+              "endMs": 13145
+            },
+            {
+              "field": "text",
+              "from": 189,
+              "to": 191,
+              "startMs": 13170,
+              "endMs": 13245
+            },
+            {
+              "field": "text",
+              "from": 192,
+              "to": 199,
+              "startMs": 13295,
+              "endMs": 13995
+            },
+            {
+              "field": "text",
+              "from": 201,
+              "to": 202,
+              "startMs": 14550,
+              "endMs": 14625
+            },
+            {
+              "field": "text",
+              "from": 203,
+              "to": 210,
+              "startMs": 14675,
+              "endMs": 15200
+            },
+            {
+              "field": "text",
+              "from": 211,
+              "to": 212,
+              "startMs": 15250,
+              "endMs": 15300
+            },
+            {
+              "field": "text",
+              "from": 213,
+              "to": 214,
+              "startMs": 15325,
+              "endMs": 15375
+            },
+            {
+              "field": "text",
+              "from": 215,
+              "to": 222,
+              "startMs": 15400,
+              "endMs": 15950
+            },
+            {
+              "field": "text",
+              "from": 223,
+              "to": 231,
+              "startMs": 16000,
+              "endMs": 16475
+            },
+            {
+              "field": "text",
+              "from": 232,
+              "to": 241,
+              "startMs": 16500,
+              "endMs": 17075
+            },
+            {
+              "field": "text",
+              "from": 242,
+              "to": 243,
+              "startMs": 17100,
+              "endMs": 17750
+            },
+            {
+              "field": "text",
+              "from": 244,
+              "to": 249,
+              "startMs": 17850,
+              "endMs": 18150
+            },
+            {
+              "field": "text",
+              "from": 250,
+              "to": 259,
+              "startMs": 18200,
+              "endMs": 18800
+            },
+            {
+              "field": "text",
+              "from": 260,
+              "to": 264,
+              "startMs": 18850,
+              "endMs": 18975
+            },
+            {
+              "field": "text",
+              "from": 265,
+              "to": 268,
+              "startMs": 19000,
+              "endMs": 19050
+            },
+            {
+              "field": "text",
+              "from": 269,
+              "to": 272,
+              "startMs": 19075,
+              "endMs": 19225
+            },
+            {
+              "field": "text",
+              "from": 273,
+              "to": 278,
+              "startMs": 19275,
+              "endMs": 19575
+            },
+            {
+              "field": "text",
+              "from": 279,
+              "to": 284,
+              "startMs": 19625,
+              "endMs": 20100
+            },
+            {
+              "field": "text",
+              "from": 285,
+              "to": 287,
+              "startMs": 20175,
+              "endMs": 20325
+            },
+            {
+              "field": "text",
+              "from": 288,
+              "to": 292,
+              "startMs": 20375,
+              "endMs": 20575
+            },
+            {
+              "field": "text",
+              "from": 293,
+              "to": 296,
+              "startMs": 20625,
+              "endMs": 20800
+            },
+            {
+              "field": "text",
+              "from": 297,
+              "to": 303,
+              "startMs": 20825,
+              "endMs": 21375
+            }
+          ],
+          "normalizedScript": "Uma restrição de unicidade protege a chave\nA tentativa de inserção indica se esta execução reservou uma chave nova\nSe ela já existe leia os dados guardados e compare os parâmetros antes de decidir\nA reserva e a escrita precisam pertencer à mesma transação para que uma falha deixe as duas sem efeito"
+        }
+      }
+    },
+    {
+      "id": "reservar-e-confirmar:2",
+      "sectionId": "reservar-e-confirmar",
+      "kind": "reveal",
+      "label": "Pergunta para refletir (resposta oculta)",
+      "textHash": "b43db0701884e3ff1175da3f0a837bff964d26da8dbbd982a4ab56cd54a8a079",
+      "clipKey": "92325800823faabfc3aba21c",
+      "audio": {
+        "santa": {
+          "src": "santa/reservar-e-confirmar__2.mp3",
+          "durationMs": 4995,
+          "bytes": 40704,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "question",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "question",
+              "from": 2,
+              "to": 4,
+              "startMs": 410,
+              "endMs": 485
+            },
+            {
+              "field": "question",
+              "from": 5,
+              "to": 6,
+              "startMs": 510,
+              "endMs": 560
+            },
+            {
+              "field": "question",
+              "from": 7,
+              "to": 14,
+              "startMs": 610,
+              "endMs": 1085
+            },
+            {
+              "field": "question",
+              "from": 15,
+              "to": 22,
+              "startMs": 1135,
+              "endMs": 1660
+            },
+            {
+              "field": "question",
+              "from": 23,
+              "to": 24,
+              "startMs": 1710,
+              "endMs": 1760
+            },
+            {
+              "field": "question",
+              "from": 25,
+              "to": 30,
+              "startMs": 1835,
+              "endMs": 2110
+            },
+            {
+              "field": "question",
+              "from": 31,
+              "to": 37,
+              "startMs": 2160,
+              "endMs": 2860
+            },
+            {
+              "field": "question",
+              "from": 38,
+              "to": 40,
+              "startMs": 2910,
+              "endMs": 3035
+            },
+            {
+              "field": "question",
+              "from": 41,
+              "to": 47,
+              "startMs": 3085,
+              "endMs": 3410
+            },
+            {
+              "field": "question",
+              "from": 48,
+              "to": 49,
+              "startMs": 3435,
+              "endMs": 3460
+            },
+            {
+              "field": "question",
+              "from": 50,
+              "to": 58,
+              "startMs": 3485,
+              "endMs": 4060
+            },
+            {
+              "field": "question",
+              "from": 59,
+              "to": 67,
+              "startMs": 4085,
+              "endMs": 4810
+            }
+          ],
+          "normalizedScript": "E se o cliente repetir a chave depois de perder a resposta original"
+        },
+        "dora": {
+          "src": "dora/reservar-e-confirmar__2.mp3",
+          "durationMs": 4620,
+          "bytes": 37632,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "question",
+              "from": 0,
+              "to": 1,
+              "startMs": 310,
+              "endMs": 360
+            },
+            {
+              "field": "question",
+              "from": 2,
+              "to": 4,
+              "startMs": 410,
+              "endMs": 485
+            },
+            {
+              "field": "question",
+              "from": 5,
+              "to": 6,
+              "startMs": 510,
+              "endMs": 535
+            },
+            {
+              "field": "question",
+              "from": 7,
+              "to": 14,
+              "startMs": 585,
+              "endMs": 1060
+            },
+            {
+              "field": "question",
+              "from": 15,
+              "to": 22,
+              "startMs": 1110,
+              "endMs": 1635
+            },
+            {
+              "field": "question",
+              "from": 23,
+              "to": 24,
+              "startMs": 1685,
+              "endMs": 1735
+            },
+            {
+              "field": "question",
+              "from": 25,
+              "to": 30,
+              "startMs": 1810,
+              "endMs": 2060
+            },
+            {
+              "field": "question",
+              "from": 31,
+              "to": 37,
+              "startMs": 2110,
+              "endMs": 2685
+            },
+            {
+              "field": "question",
+              "from": 38,
+              "to": 40,
+              "startMs": 2735,
+              "endMs": 2810
+            },
+            {
+              "field": "question",
+              "from": 41,
+              "to": 47,
+              "startMs": 2860,
+              "endMs": 3185
+            },
+            {
+              "field": "question",
+              "from": 48,
+              "to": 49,
+              "startMs": 3210,
+              "endMs": 3235
+            },
+            {
+              "field": "question",
+              "from": 50,
+              "to": 58,
+              "startMs": 3260,
+              "endMs": 3760
+            },
+            {
+              "field": "question",
+              "from": 59,
+              "to": 67,
+              "startMs": 3785,
+              "endMs": 4435
+            }
+          ],
+          "normalizedScript": "E se o cliente repetir a chave depois de perder a resposta original"
+        }
+      },
+      "pauseAfter": true
+    },
+    {
+      "id": "reservar-e-confirmar:2:answer",
+      "sectionId": "reservar-e-confirmar",
+      "kind": "revealed-answer",
+      "label": "Resposta revelada",
+      "textHash": "096069a689570e7e096744663ef5ed71fb9b4f27e7b930df4fc227ba05b0b841",
+      "clipKey": "01581196d5b1eac50f90915c",
+      "audio": {
+        "santa": {
+          "src": "santa/reservar-e-confirmar__2__answer.mp3",
+          "durationMs": 10625,
+          "bytes": 85632,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "answer",
+              "from": 0,
+              "to": 3,
+              "startMs": 310,
+              "endMs": 435
+            },
+            {
+              "field": "answer",
+              "from": 4,
+              "to": 6,
+              "startMs": 485,
+              "endMs": 585
+            },
+            {
+              "field": "answer",
+              "from": 7,
+              "to": 13,
+              "startMs": 635,
+              "endMs": 1035
+            },
+            {
+              "field": "answer",
+              "from": 14,
+              "to": 19,
+              "startMs": 1085,
+              "endMs": 1760
+            },
+            {
+              "field": "answer",
+              "from": 21,
+              "to": 22,
+              "startMs": 1860,
+              "endMs": 1885
+            },
+            {
+              "field": "answer",
+              "from": 23,
+              "to": 31,
+              "startMs": 1910,
+              "endMs": 2460
+            },
+            {
+              "field": "answer",
+              "from": 32,
+              "to": 34,
+              "startMs": 2510,
+              "endMs": 2635
+            },
+            {
+              "field": "answer",
+              "from": 35,
+              "to": 45,
+              "startMs": 2660,
+              "endMs": 3285
+            },
+            {
+              "field": "answer",
+              "from": 46,
+              "to": 50,
+              "startMs": 3360,
+              "endMs": 3660
+            },
+            {
+              "field": "answer",
+              "from": 51,
+              "to": 54,
+              "startMs": 3710,
+              "endMs": 3835
+            },
+            {
+              "field": "answer",
+              "from": 55,
+              "to": 66,
+              "startMs": 3885,
+              "endMs": 4710
+            },
+            {
+              "field": "answer",
+              "from": 67,
+              "to": 70,
+              "startMs": 4785,
+              "endMs": 5010
+            },
+            {
+              "field": "answer",
+              "from": 71,
+              "to": 79,
+              "startMs": 5060,
+              "endMs": 5560
+            },
+            {
+              "field": "answer",
+              "from": 80,
+              "to": 81,
+              "startMs": 5585,
+              "endMs": 5610
+            },
+            {
+              "field": "answer",
+              "from": 82,
+              "to": 88,
+              "startMs": 5635,
+              "endMs": 6210
+            },
+            {
+              "field": "answer",
+              "from": 90,
+              "to": 93,
+              "startMs": 6765,
+              "endMs": 6940
+            },
+            {
+              "field": "answer",
+              "from": 94,
+              "to": 99,
+              "startMs": 6990,
+              "endMs": 7315
+            },
+            {
+              "field": "answer",
+              "from": 100,
+              "to": 110,
+              "startMs": 7365,
+              "endMs": 8290
+            },
+            {
+              "field": "answer",
+              "from": 112,
+              "to": 117,
+              "startMs": 8390,
+              "endMs": 8765
+            },
+            {
+              "field": "answer",
+              "from": 118,
+              "to": 122,
+              "startMs": 8815,
+              "endMs": 9015
+            },
+            {
+              "field": "answer",
+              "from": 123,
+              "to": 131,
+              "startMs": 9065,
+              "endMs": 9565
+            },
+            {
+              "field": "answer",
+              "from": 132,
+              "to": 134,
+              "startMs": 9590,
+              "endMs": 9715
+            },
+            {
+              "field": "answer",
+              "from": 135,
+              "to": 143,
+              "startMs": 9765,
+              "endMs": 10440
+            }
+          ],
+          "normalizedScript": "Com os mesmos dados a operação já registrada pode ser reconhecida sem duplicar o efeito\nCom dados diferentes trate como conflito de contrato"
+        },
+        "dora": {
+          "src": "dora/reservar-e-confirmar__2__answer.mp3",
+          "durationMs": 10075,
+          "bytes": 81216,
+          "sampleRate": 24000,
+          "words": [
+            {
+              "field": "answer",
+              "from": 0,
+              "to": 3,
+              "startMs": 310,
+              "endMs": 435
+            },
+            {
+              "field": "answer",
+              "from": 4,
+              "to": 6,
+              "startMs": 485,
+              "endMs": 585
+            },
+            {
+              "field": "answer",
+              "from": 7,
+              "to": 13,
+              "startMs": 635,
+              "endMs": 985
+            },
+            {
+              "field": "answer",
+              "from": 14,
+              "to": 19,
+              "startMs": 1035,
+              "endMs": 1710
+            },
+            {
+              "field": "answer",
+              "from": 21,
+              "to": 22,
+              "startMs": 1810,
+              "endMs": 1835
+            },
+            {
+              "field": "answer",
+              "from": 23,
+              "to": 31,
+              "startMs": 1860,
+              "endMs": 2385
+            },
+            {
+              "field": "answer",
+              "from": 32,
+              "to": 34,
+              "startMs": 2435,
+              "endMs": 2560
+            },
+            {
+              "field": "answer",
+              "from": 35,
+              "to": 45,
+              "startMs": 2585,
+              "endMs": 3210
+            },
+            {
+              "field": "answer",
+              "from": 46,
+              "to": 50,
+              "startMs": 3285,
+              "endMs": 3585
+            },
+            {
+              "field": "answer",
+              "from": 51,
+              "to": 54,
+              "startMs": 3635,
+              "endMs": 3760
+            },
+            {
+              "field": "answer",
+              "from": 55,
+              "to": 66,
+              "startMs": 3785,
+              "endMs": 4560
+            },
+            {
+              "field": "answer",
+              "from": 67,
+              "to": 70,
+              "startMs": 4635,
+              "endMs": 4835
+            },
+            {
+              "field": "answer",
+              "from": 71,
+              "to": 79,
+              "startMs": 4860,
+              "endMs": 5310
+            },
+            {
+              "field": "answer",
+              "from": 80,
+              "to": 81,
+              "startMs": 5335,
+              "endMs": 5360
+            },
+            {
+              "field": "answer",
+              "from": 82,
+              "to": 88,
+              "startMs": 5385,
+              "endMs": 5935
+            },
+            {
+              "field": "answer",
+              "from": 90,
+              "to": 93,
+              "startMs": 6490,
+              "endMs": 6665
+            },
+            {
+              "field": "answer",
+              "from": 94,
+              "to": 99,
+              "startMs": 6715,
+              "endMs": 7015
+            },
+            {
+              "field": "answer",
+              "from": 100,
+              "to": 110,
+              "startMs": 7065,
+              "endMs": 7965
+            },
+            {
+              "field": "answer",
+              "from": 112,
+              "to": 117,
+              "startMs": 8065,
+              "endMs": 8415
+            },
+            {
+              "field": "answer",
+              "from": 118,
+              "to": 122,
+              "startMs": 8440,
+              "endMs": 8615
+            },
+            {
+              "field": "answer",
+              "from": 123,
+              "to": 131,
+              "startMs": 8665,
+              "endMs": 9090
+            },
+            {
+              "field": "answer",
+              "from": 132,
+              "to": 134,
+              "startMs": 9115,
+              "endMs": 9190
+            },
+            {
+              "field": "answer",
+              "from": 135,
+              "to": 143,
+              "startMs": 9215,
+              "endMs": 9890
+            }
+          ],
+          "normalizedScript": "Com os mesmos dados a operação já registrada pode ser reconhecida sem duplicar o efeito\nCom dados diferentes trate como conflito de contrato"
+        }
+      }
+    },
+    {
+      "id": "reservar-e-confirmar:3",
+      "sectionId": "reservar-e-confirmar",
       "kind": "code-caption",
       "label": "Legenda de código",
       "textHash": "e215af1f44254b7527f094dbb8bedb3a82351c3821223abe682f91204e0e11dc",
       "clipKey": "add71b9465b3517e6282d3f7",
       "audio": {
         "santa": {
-          "src": "santa/reservar-e-confirmar__1.mp3",
+          "src": "santa/reservar-e-confirmar__3.mp3",
           "durationMs": 4020,
           "bytes": 32832,
           "sampleRate": 24000,
@@ -3664,7 +4995,7 @@
           "normalizedScript": "Repita uma operação tente um conflito e provoque uma falha"
         },
         "dora": {
-          "src": "dora/reservar-e-confirmar__1.mp3",
+          "src": "dora/reservar-e-confirmar__3.mp3",
           "durationMs": 3870,
           "bytes": 31680,
           "sampleRate": 24000,
@@ -3745,7 +5076,7 @@
       }
     },
     {
-      "id": "reservar-e-confirmar:2",
+      "id": "reservar-e-confirmar:4",
       "sectionId": "reservar-e-confirmar",
       "kind": "fill",
       "label": "Atividade: completar lacunas",
@@ -3753,7 +5084,7 @@
       "clipKey": "0e4e61f1fe8b4b190c8d6c8f",
       "audio": {
         "santa": {
-          "src": "santa/reservar-e-confirmar__2.mp3",
+          "src": "santa/reservar-e-confirmar__4.mp3",
           "durationMs": 4945,
           "bytes": 40320,
           "sampleRate": 24000,
@@ -3853,7 +5184,7 @@
           "normalizedScript": "Complete a cláusula que mantém a reserva anterior quando a chave já existe"
         },
         "dora": {
-          "src": "dora/reservar-e-confirmar__2.mp3",
+          "src": "dora/reservar-e-confirmar__4.mp3",
           "durationMs": 4720,
           "bytes": 38400,
           "sampleRate": 24000,

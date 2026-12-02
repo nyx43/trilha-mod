@@ -47,19 +47,23 @@ export function useLessonSection(ids: string[], savedIndex: number, showAll: boo
   };
 }
 
+interface LessonSectionLinksProps {
+  sections: { id: string; title: string }[];
+  navigation: ReturnType<typeof useLessonSection>;
+  reached: number;
+  showAll: boolean;
+  done: boolean;
+  onSelect?: () => void;
+}
+
 export function LessonSectionLinks({
   sections,
   navigation,
   reached,
   showAll,
   done,
-}: {
-  sections: { id: string; title: string }[];
-  navigation: ReturnType<typeof useLessonSection>;
-  reached: number;
-  showAll: boolean;
-  done: boolean;
-}) {
+  onSelect,
+}: LessonSectionLinksProps) {
   return (
     <ol>
       {sections.map(({ id, title }, index) => {
@@ -71,6 +75,7 @@ export function LessonSectionLinks({
                 to={navigation.toSection(id)}
                 data-done={passed || undefined}
                 aria-current={index === navigation.index ? 'step' : undefined}
+                onClick={onSelect}
               >
                 <span aria-hidden="true">
                   {passed ? <PiCheckBold /> : String(index + 1).padStart(2, '0')}
@@ -90,6 +95,23 @@ export function LessonSectionLinks({
         );
       })}
     </ol>
+  );
+}
+
+export function LessonSectionDisclosure(props: LessonSectionLinksProps) {
+  const details = useRef<HTMLDetailsElement>(null);
+  return (
+    <details ref={details} className="study-disclosure lesson-mobile-toc">
+      <summary>Seções da aula</summary>
+      <nav aria-label="Seções da aula">
+        <LessonSectionLinks
+          {...props}
+          onSelect={() => {
+            if (details.current) details.current.open = false;
+          }}
+        />
+      </nav>
+    </details>
   );
 }
 

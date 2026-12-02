@@ -30,6 +30,7 @@ const idsAre = (ids: number[]) =>
   )}';`;
 
 export const content: LessonContent = {
+  revision: 2,
   hook: 'Quase todo sistema que você usa guarda dados num banco: o extrato do Pix, o histórico do iFood, a fila do SUS. Para perguntar coisas a esse banco, “quanto vendemos ontem?”, “quais pedidos ficaram sem entregar?”, existe uma língua que tem mais de 40 anos e continua em todo lugar: o **SQL**. Quem faz backend escreve SQL para a aplicação, quem trabalha com dados vive dentro dele e quem testa usa para conferir se o sistema gravou o que devia.',
   sections: [
     {
@@ -100,6 +101,17 @@ export const content: LessonContent = {
         {
           type: 'text',
           text: 'Raramente você quer a tabela inteira. O `WHERE` filtra as linhas: só entram no resultado as que fazem a condição ser verdadeira. Textos e datas vão entre **aspas simples**; números, sem aspas.',
+        },
+        {
+          type: 'text',
+          text: 'Leia a consulta em partes. `FROM pedidos` escolhe a tabela. `WHERE` decide quais linhas entram, e `SELECT` estabelece as colunas do resultado. Aspas simples delimitam valores de texto. Com `AND`, as duas condições precisam ser verdadeiras. Para procurar ausência, use `IS NULL` em vez de comparar `= NULL`.',
+        },
+        {
+          type: 'reveal',
+          question:
+            'Um pedido em Recife com valor exatamente igual ao limite entra numa condição com `>`?',
+          answer:
+            'Ele fica de fora. Use `>=` apenas quando o enunciado incluir o limite; teste sempre um valor igual e outro logo acima.',
         },
         {
           type: 'code',
